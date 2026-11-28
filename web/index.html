@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sphere-Envelope UAV Evolver v5</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/" } }
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Sphere-Envelope UAV Evolver <span class="ver">v5</span></div>
+  <div class="pill" id="matlabPill" title="MATLAB executable status reported by the local server">MATLAB: checking…</div>
+  <div class="pill" id="runPill" title="State of the current run">idle</div>
+  <div class="gen" id="genCounter"></div>
+  <div class="controls">
+    <label class="toggle" title="Fast mode: run with a reduced population and generation count (from config/defaults.json fastMode) for quick testing. Your settings are not changed.">
+      <input type="checkbox" id="fastMode"> Fast mode
+    </label>
+    <input id="runName" placeholder="Run name" maxlength="80" title="Optional label shown in the Runs list">
+    <button id="btnStart" class="primary" title="Validate the inputs and start a new MATLAB run">Start</button>
+    <button id="btnPause" disabled title="Pause after the current generation (MATLAB waits)">Pause</button>
+    <button id="btnResume" disabled title="Continue a paused run, or relaunch an aborted run from its last checkpoint">Resume</button>
+    <button id="btnStop" class="danger" disabled title="Stop after the current generation and export results">Stop</button>
+  </div>
+</header>
+<div id="banner" class="banner hidden" role="alert"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <details open><summary>Vehicle model</summary>
+      <select id="vehicleModel" title="Physics model MATLAB uses to decode and score designs. Airship: buoyant helium ellipsoid, battery-electric thruster nodes, lift from buoyancy. Fixed-wing: the ellipsoid is the fuselage, plus an evolved wing and fuel-burning piston engines; lift from the wing. Each model has its own gene set, so switching resets the Gene bounds table."></select></details>
+    <details open><summary>Seed designs (reference UAVs)</summary>
+      <div class="seed-help muted">Ticked designs become the first individuals of generation 1 (clipped to the gene bounds). Hover for published figures.</div>
+      <div id="seedList" class="seed-list"></div></details>
+    <details open><summary>EA parameters</summary><div class="form" id="formEa"></div>
+      <div class="rate-sum" id="rateSum"></div></details>
+    <details><summary>Operator internals</summary><div class="form" id="formOps"></div></details>
+    <details open><summary>Mission requirements</summary><div class="form" id="formMission"></div>
+      <div class="profiles">
+        <select id="profileSelect" title="Mission profiles saved in this browser"><option value="">— saved profiles —</option></select>
+        <button id="btnProfileLoad" title="Load the selected mission profile">Load</button>
+        <button id="btnProfileDelete" title="Delete the selected mission profile">Delete</button>
+        <input id="profileName" placeholder="Profile name" maxlength="60">
+        <button id="btnProfileSave" title="Save the current mission requirements + weights as a named profile">Save profile</button>
+        <button id="btnProfileExport" title="Download the current mission profile as JSON">Export</button>
+        <label class="filebtn" title="Load a mission profile JSON file">Import<input type="file" id="profileFile" accept=".json,application/json"></label>
+      </div>
+    </details>
+    <details><summary>Fitness weights &amp; penalties</summary><div class="form" id="formWeights"></div></details>
+    <details><summary>Gene bounds</summary><div id="formGenes"></div></details>
+    <details open><summary>Configuration</summary>
+      <div class="row-buttons">
+        <button id="btnCfgExport" title="Download the full configuration (EA, genes, mission, weights) as JSON">Export config</button>
+        <label class="filebtn" title="Load a full configuration JSON file">Import config<input type="file" id="cfgFile" accept=".json,application/json"></label>
+        <button id="btnCfgReset" title="Restore MATLAB defaults from config/defaults.json">Reset to defaults</button>
+      </div>
+    </details>
+  </aside>
+
+  <main>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="live" role="tab">Live run</button>
+      <button class="tab" data-tab="best" role="tab">Best design</button>
+      <button class="tab" data-tab="runs" role="tab">Runs &amp; comparison</button>
+    </nav>
+
+    <section class="tabpane active" id="tab-live">
+      <div class="live-grid">
+        <div class="card view3d-card">
+          <div class="card-h">Current best design (3D) <span class="muted" id="liveGeomInfo"></span>
+            <button class="small" id="btnFitLive" title="Re-frame the camera on the design">Fit</button></div>
+          <div class="view3d" id="view3dLive"></div>
+          <div class="legend3d"><span class="sw env"></span>Envelope (airship) <span class="sw node"></span>Node = thruster / engine (arrow = thrust) <span class="sw cb"></span>Centre of buoyancy (airship) <span class="sw cg"></span>CG</div>
+          <div class="legend3d"><span class="muted">Fixed-wing:</span> <span class="sw wing"></span>Fuselage / wing / tails / nacelles <span class="sw ail"></span>Aileron <span class="sw flap"></span>Flap <span class="sw elev"></span>Elevator <span class="sw rud"></span>Rudder <span class="sw prop"></span>Propeller disc</div>
+        </div>
+        <div class="card"><div class="card-h">Convergence (fitness, lower is better, log scale)</div><canvas id="chartConv"></canvas></div>
+        <div class="card"><div class="card-h">Population diversity</div><canvas id="chartDiv"></canvas></div>
+        <div class="card"><div class="card-h">Live best: predicted vs requested</div><table class="tbl" id="livePerf"></table></div>
+        <div class="card log-card"><div class="card-h">MATLAB console <button class="small" id="btnClearLog">Clear</button></div><pre class="log" id="log"></pre></div>
+      </div>
+    </section>
+
+    <section class="tabpane" id="tab-best">
+      <div class="best-head"><span id="bestTitle" class="muted">No finished run selected yet. Run the EA or open a run from the Runs tab.</span></div>
+      <div class="best-grid">
+        <div class="card view3d-card">
+          <div class="card-h">Best design (drag to rotate, wheel to zoom) <button class="small" id="btnFitBest">Fit</button>
+            <button class="small" id="btnShot" title="Download the current 3D view as PNG">PNG</button></div>
+          <div class="view3d" id="view3dBest"></div>
+        </div>
+        <div class="card"><div class="card-h">Achieved vs requested</div><canvas id="chartPerf"></canvas><table class="tbl" id="perfTable"></table></div>
+        <div class="card"><div class="card-h">Decoded geometry &amp; genome</div><table class="tbl" id="paramTable"></table></div>
+        <div class="card"><div class="card-h">Seed designs: published vs this model's prediction</div><div class="scroll-x"><table class="tbl" id="seedTable"><tr><td class="muted">No seed designs in this run.</td></tr></table></div></div>
+        <div class="card"><div class="card-h">Exports (generated by MATLAB)</div><div class="exports" id="exports"></div>
+          <div class="card-h" style="margin-top:12px">Convergence of this run</div><canvas id="chartBestConv"></canvas></div>
+      </div>
+    </section>
+
+    <section class="tabpane" id="tab-runs">
+      <div class="card"><div class="card-h">Saved runs <button class="small" id="btnRefreshRuns">Refresh</button>
+        <span class="muted">Tick runs to compare (up to 8); click a name to inspect it.</span></div>
+        <table class="tbl runs" id="runsTable"></table></div>
+      <div class="card"><div class="card-h">Comparison: best fitness vs generation (log)</div><canvas id="chartCompare"></canvas></div>
+      <div class="card"><div class="card-h">Comparison table</div><div class="scroll-x"><table class="tbl" id="compareTable"></table></div></div>
+    </section>
+  </main>
+</div>
+<div id="tooltip" class="tooltip hidden"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

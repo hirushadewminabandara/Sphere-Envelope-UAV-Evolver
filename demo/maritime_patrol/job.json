@@ -1,0 +1,137 @@
+{
+ "name": "demo maritime patrol seeded (RQ-4B, TB-001, CH-5, Wing Loong II)",
+ "createdUtc": "2026-11-28T18:25:34.668Z",
+ "config": {
+  "ea": {
+   "popSize": 100,
+   "generations": 1000,
+   "crossoverPct": 70,
+   "replicationPct": 10,
+   "mutationPct": 20,
+   "seed": 42,
+   "tournamentSize": 3,
+   "sbxEta": 15,
+   "mutationSigma": 0.1,
+   "mutationGeneProb": 0.3,
+   "liveDelayMs": 10,
+   "checkpointEvery": 25
+  },
+  "vehicleModel": "fixedwing",
+  "mission": {
+   "altitude_m": 15240,
+   "range_km": 15000,
+   "speed_ms": 102.9,
+   "payload_kg": 500,
+   "endurance_h": 30,
+   "windSpeed_ms": 8,
+   "minThrustToWeight": 0.2,
+   "maxGrossMass_kg": 8000,
+   "minStabilityMargin": 0.05
+  },
+  "weights": {
+   "altitude": 1,
+   "range": 1,
+   "speed": 1,
+   "payload": 1.5,
+   "endurance": 1
+  },
+  "fitness": {
+   "overshootFactor": 0,
+   "penaltyWeight": 10,
+   "massWeight": 0.1
+  },
+  "genes": [
+   {
+    "name": "radius",
+    "lb": 0.2,
+    "ub": 1.5
+   },
+   {
+    "name": "thickness",
+    "lb": 0.5,
+    "ub": 5
+   },
+   {
+    "name": "rx",
+    "lb": 2,
+    "ub": 12
+   },
+   {
+    "name": "ry",
+    "lb": 0.6,
+    "ub": 1.6
+   },
+   {
+    "name": "rz",
+    "lb": 0.6,
+    "ub": 1.6
+   },
+   {
+    "name": "nNodes",
+    "lb": 1.5,
+    "ub": 2.49
+   },
+   {
+    "name": "engineSpan",
+    "lb": 0.12,
+    "ub": 0.6
+   },
+   {
+    "name": "nodePower",
+    "lb": 20000,
+    "ub": 400000
+   },
+   {
+    "name": "fuelFrac",
+    "lb": 0.05,
+    "ub": 0.65
+   },
+   {
+    "name": "wingSpan",
+    "lb": 5,
+    "ub": 45
+   },
+   {
+    "name": "aspectRatio",
+    "lb": 6,
+    "ub": 30
+   },
+   {
+    "name": "turboAlt",
+    "lb": 0,
+    "ub": 16000
+   },
+   {
+    "name": "hTailVol",
+    "lb": 0.3,
+    "ub": 1
+   },
+   {
+    "name": "vTailVol",
+    "lb": 0.02,
+    "ub": 0.12
+   },
+   {
+    "name": "cgX",
+    "lb": -0.1,
+    "ub": 0.1
+   },
+   {
+    "name": "cgY",
+    "lb": -0.1,
+    "ub": 0.1
+   },
+   {
+    "name": "cgZ",
+    "lb": -0.3,
+    "ub": 0.3
+   }
+  ],
+  "seedDesigns": [
+   "rq4b",
+   "tb001",
+   "ch5",
+   "wingloong2"
+  ]
+ }
+}

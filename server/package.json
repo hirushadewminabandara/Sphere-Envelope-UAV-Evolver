@@ -1,0 +1,17 @@
+{
+  "name": "uav-evolver-server",
+  "version": "5.0.0",
+  "private": true,
+  "description": "Local web bridge for the MATLAB Sphere-Envelope UAV Evolver",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-bridge.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "ea": {
+    "popSize": 100,
+    "generations": 1000,
+    "crossoverPct": 70,
+    "replicationPct": 10,
+    "mutationPct": 20,
+    "seed": 42,
+    "tournamentSize": 3,
+    "sbxEta": 15,
+    "mutationSigma": 0.1,
+    "mutationGeneProb": 0.3,
+    "liveDelayMs": 10,
+    "checkpointEvery": 25
+  },
+  "fastMode": {
+    "popSize": 40,
+    "generations": 100
+  },
+  "vehicleModel": "airship",
+  "models": {
+    "airship": {
+      "label": "Buoyant airship (helium, battery-electric)",
+      "genes": [
+        {
+          "name": "radius",
+          "label": "Sphere radius R",
+          "unit": "m",
+          "lb": 0.5,
+          "ub": 5.0,
+          "help": "Base radius of the envelope sphere before axial scaling."
+        },
+        {
+          "name": "thickness",
+          "label": "Shell thickness t",
+          "unit": "mm",
+          "lb": 0.05,
+          "ub": 2.0,
+          "help": "Envelope laminate thickness. Heavier when thick; penalised when thinner than the hoop-stress minimum."
+        },
+        {
+          "name": "rx",
+          "label": "Axial scale rx (forward)",
+          "unit": "-",
+          "lb": 0.6,
+          "ub": 2.5,
+          "help": "Semi-axis a = R*rx along flight direction. Higher fineness lowers drag."
+        },
+        {
+          "name": "ry",
+          "label": "Axial scale ry (lateral)",
+          "unit": "-",
+          "lb": 0.6,
+          "ub": 1.6,
+          "help": "Semi-axis b = R*ry (span-wise)."
+        },
+        {
+          "name": "rz",
+          "label": "Axial scale rz (vertical)",
+          "unit": "-",
+          "lb": 0.6,
+          "ub": 1.6,
+          "help": "Semi-axis c = R*rz (vertical)."
+        },
+        {
+          "name": "nNodes",
+          "label": "Number of thruster nodes",
+          "unit": "-",
+          "lb": 3,
+          "ub": 12,
+          "help": "Rounded to the nearest integer when decoded. Nodes are spaced evenly on one latitude ring."
+        },
+        {
+          "name": "nodeLat",
+          "label": "Node ring latitude",
+          "unit": "deg",
+          "lb": -60,
+          "ub": 60,
+          "help": "Latitude of the thruster ring on the ellipsoid. Thrust line far from the CG costs trim efficiency."
+        },
+        {
+          "name": "nodePhase",
+          "label": "Node azimuth phase",
+          "unit": "frac",
+          "lb": 0,
+          "ub": 1,
+          "help": "Azimuth offset of the first node as a fraction of the node spacing (360/n deg). Front-facing nodes suffer hull interference."
+        },
+        {
+          "name": "nodePower",
+          "label": "Power per thruster",
+          "unit": "W",
+          "lb": 50,
+          "ub": 3000,
+          "help": "Installed shaft power per node. More power = more thrust and speed, but more motor mass. [extension gene]"
+        },
+        {
+          "name": "battFrac",
+          "label": "Battery mass fraction",
+          "unit": "-",
+          "lb": 0.05,
+          "ub": 0.9,
+          "help": "Fraction of the sea-level spare lift allocated to battery; the rest is payload capacity. [extension gene]"
+        },
+        {
+          "name": "cgX",
+          "label": "CG offset x (fraction of a)",
+          "unit": "-",
+          "lb": -0.3,
+          "ub": 0.3,
+          "help": "Longitudinal CG offset from the centre of buoyancy, as a fraction of semi-axis a. Causes pitch-trim drag."
+        },
+        {
+          "name": "cgY",
+          "label": "CG offset y (fraction of b)",
+          "unit": "-",
+          "lb": -0.3,
+          "ub": 0.3,
+          "help": "Lateral CG offset, fraction of b. Causes roll/yaw-trim drag."
+        },
+        {
+          "name": "cgZ",
+          "label": "CG offset z (fraction of c)",
+          "unit": "-",
+          "lb": -0.6,
+          "ub": 0.3,
+          "help": "Vertical CG offset, fraction of c. Must be below the centre of buoyancy by the stability margin."
+        }
+      ]
+    },
+    "fixedwing": {
+      "label": "Fixed-wing (conventional layout, piston engines, fuel)",
+      "genes": [
+        {
+          "name": "radius",
+          "label": "Fuselage radius R",
+          "unit": "m",
+          "lb": 0.2,
+          "ub": 1.5,
+          "help": "Fuselage maximum radius before width/height scaling. The fuselage is a rounded nose, a constant section and a tapered tail cone."
+        },
+        {
+          "name": "thickness",
+          "label": "Skin thickness t",
+          "unit": "mm",
+          "lb": 0.5,
+          "ub": 5.0,
+          "help": "Composite fuselage skin thickness. Heavier when thick; penalised below the minimum gauge / pressure-load thickness."
+        },
+        {
+          "name": "rx",
+          "label": "Axial scale rx (length)",
+          "unit": "-",
+          "lb": 2.0,
+          "ub": 12.0,
+          "help": "Fuselage half-length a = R*rx (length 2a). Longer = longer tail arm (smaller tail), more fuel volume, more wetted area."
+        },
+        {
+          "name": "ry",
+          "label": "Axial scale ry (width)",
+          "unit": "-",
+          "lb": 0.6,
+          "ub": 1.6,
+          "help": "Fuselage half-width b = R*ry."
+        },
+        {
+          "name": "rz",
+          "label": "Axial scale rz (height)",
+          "unit": "-",
+          "lb": 0.6,
+          "ub": 1.6,
+          "help": "Fuselage half-height c = R*rz."
+        },
+        {
+          "name": "nNodes",
+          "label": "Number of engines",
+          "unit": "-",
+          "lb": 2,
+          "ub": 4,
+          "help": "Rounded when decoded. Even = wing-mounted pairs; odd = wing pairs + a nose engine (3 = nose + twin)."
+        },
+        {
+          "name": "engineSpan",
+          "label": "Engine span station",
+          "unit": "frac",
+          "lb": 0.12,
+          "ub": 0.6,
+          "help": "Wing-engine position as a fraction of the semi-span. Outboard relieves wing bending but needs a bigger fin for engine-out; too close and the propeller disc overlaps the fuselage."
+        },
+        {
+          "name": "nodePower",
+          "label": "Power per engine",
+          "unit": "W",
+          "lb": 20000,
+          "ub": 400000,
+          "help": "Rated sea-level shaft power per piston engine. More power = speed/ceiling, but heavier engines."
+        },
+        {
+          "name": "fuelFrac",
+          "label": "Fuel fraction",
+          "unit": "-",
+          "lb": 0.05,
+          "ub": 0.65,
+          "help": "Fuel mass / take-off mass. Drives Breguet range and endurance; must fit in fuselage + wing tanks."
+        },
+        {
+          "name": "wingSpan",
+          "label": "Wing span",
+          "unit": "m",
+          "lb": 5,
+          "ub": 45,
+          "help": "Wing span b_w. Large span = high L/D, heavier wing."
+        },
+        {
+          "name": "aspectRatio",
+          "label": "Wing aspect ratio",
+          "unit": "-",
+          "lb": 6,
+          "ub": 30,
+          "help": "AR = span^2 / area. High AR lowers induced drag but raises wing mass."
+        },
+        {
+          "name": "turboAlt",
+          "label": "Turbo critical altitude",
+          "unit": "m",
+          "lb": 0,
+          "ub": 16000,
+          "help": "Turbocharger holds full power up to this altitude; above it power lapses with density. Higher = heavier engine."
+        },
+        {
+          "name": "hTailVol",
+          "label": "Horizontal tail volume V_H",
+          "unit": "-",
+          "lb": 0.3,
+          "ub": 1.0,
+          "help": "V_H = S_h*l_t/(S*MAC). Sets the static margin; bigger = more stable but heavier and more drag."
+        },
+        {
+          "name": "vTailVol",
+          "label": "Vertical tail volume V_V",
+          "unit": "-",
+          "lb": 0.02,
+          "ub": 0.12,
+          "help": "V_V = S_v*l_t/(S*b). Fin + rudder must hold the aircraft straight with the critical engine out."
+        },
+        {
+          "name": "cgX",
+          "label": "CG offset x (fraction of a)",
+          "unit": "-",
+          "lb": -0.1,
+          "ub": 0.1,
+          "help": "Longitudinal CG offset from the wing aerodynamic centre, fraction of fuselage half-length. Sets the static margin."
+        },
+        {
+          "name": "cgY",
+          "label": "CG offset y (fraction of b)",
+          "unit": "-",
+          "lb": -0.1,
+          "ub": 0.1,
+          "help": "Lateral CG offset, fraction of b. Causes roll/yaw-trim drag."
+        },
+        {
+          "name": "cgZ",
+          "label": "CG offset z (fraction of c)",
+          "unit": "-",
+          "lb": -0.3,
+          "ub": 0.3,
+          "help": "Vertical CG offset, fraction of c. Mismatch with the under-wing engine thrust line costs trim efficiency."
+        }
+      ]
+    }
+  },
+  "mission": {
+    "altitude_m": 3000,
+    "range_km": 290,
+    "speed_ms": 14,
+    "payload_kg": 25,
+    "endurance_h": 10,
+    "windSpeed_ms": 8,
+    "minThrustToWeight": 0.2,
+    "maxGrossMass_kg": 600,
+    "minStabilityMargin": 0.08
+  },
+  "weights": {
+    "altitude": 1.0,
+    "range": 1.0,
+    "speed": 1.0,
+    "payload": 1.5,
+    "endurance": 1.0
+  },
+  "fitness": {
+    "overshootFactor": 1.0,
+    "penaltyWeight": 10.0,
+    "massWeight": 0.0
+  }
+}

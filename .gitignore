@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Runtime / Job execution logs and run outputs
+runs/*
+!runs/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+npm-debug.log*
+
+# MATLAB temporary & crash files
+*.asv
+*.m~
+matlab_crash_dump*

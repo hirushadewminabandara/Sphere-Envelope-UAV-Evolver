@@ -1,0 +1,28 @@
+{
+  "label": "Airship: 3 km, 290 km, 14 m/s, 25 kg (default)",
+  "_note": "The default airship mission.",
+  "vehicleModel": "airship",
+  "mission": {
+    "altitude_m": 3000,
+    "range_km": 290,
+    "speed_ms": 14,
+    "payload_kg": 25,
+    "endurance_h": 10,
+    "windSpeed_ms": 8,
+    "minThrustToWeight": 0.2,
+    "maxGrossMass_kg": 600,
+    "minStabilityMargin": 0.08
+  },
+  "weights": {
+    "altitude": 1.0,
+    "range": 1.0,
+    "speed": 1.0,
+    "payload": 1.5,
+    "endurance": 1.0
+  },
+  "fitness": {
+    "overshootFactor": 1.0,
+    "penaltyWeight": 10.0,
+    "massWeight": 0.0
+  }
+}

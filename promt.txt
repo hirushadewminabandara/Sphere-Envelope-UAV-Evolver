@@ -1,0 +1,106 @@
+Project: Sphere-Envelope UAV Evolver v5 — Evolutionary Algorithm (EA/GP) Project 001
+Host: You are an AI agent running behind an MCP server with MATLAB connected as a tool. You have my permission to call MATLAB (run scripts, evaluate code, inspect outputs) and to create files on the local machine. Build the full deliverable below, end-to-end. Ask me via MCP any question where this spec is genuinely ambiguous — but do not ask about anything already pinned down here.
+
+1. Architecture (fixed)
+MATLAB is the simulation/compute engine. All EA logic, genome decoding, fitness evaluation, and UAV performance simulation must run in MATLAB. Do not port the EA to JavaScript/Python.
+
+HTML live web UI is the human interface. It runs as a local live web server (e.g., http://localhost:<port>) opened in a browser. It collects inputs, sends them to MATLAB, and renders results in real time.
+
+You design and build the MATLAB↔web bridge (e.g., Python/Node local server calling MATLAB Engine, or MATLAB writing JSON state that the server polls, or MATLAB's HTTP facilities). Choose one, document it, justify it briefly in the README, and make it robust (handles MATLAB errors, restart, stale state). The only hard constraint: compute stays in MATLAB; the browser only displays and sends inputs.
+
+2. Evolutionary algorithm (MATLAB side)
+Core config, exposed as editable parameters in the UI and as defaults in MATLAB:
+
+Population size: 100
+
+Generations: 1000
+
+Crossover: 70%
+
+Replication (elitist cloning): 10%
+
+Mutation: 20%
+
+Fixed random seed by default for reproducibility; seed is user-editable.
+
+Requirements:
+
+Genome: real-valued vector encoding the sphere-envelope UAV geometry. Genes (with documented lb/ub bounds): sphere radius, shell thickness, ellipsoid axial scaling rx/ry/rz, number and placement of surface nodes/thrusters, CG offset. Document the full encoding in the README.
+
+Initial population: 100 random individuals within bounds.
+
+Natural selection: rank by fitness each generation; tournament selection with elitism preserving the best.
+
+Operators per generation: crossover (SBX or arithmetic, 70%), replication of elites (10%), Gaussian/polynomial mutation (20%). Rates must sum to 100%.
+
+Generational loop: 1000 generations; log best fitness, mean fitness, std-dev, and a diversity metric each generation to MATLAB and to the UI.
+
+Reproducibility: fixed seed ⇒ identical runs.
+
+3. Mission-requirement → geometry mapping (fitness)
+The user supplies mission requirements in the UI: maximum altitude, maximum range, maximum speed, payload, endurance, and any others you judge necessary. The EA's job is to evolve the geometry that best meets those requested capabilities.
+
+Implement a simple, documented analytical performance model in MATLAB mapping a candidate geometry → predicted altitude, range, speed, endurance, payload capability (buoyancy, drag, thrust-to-weight, basic aerodynamics). Keep it modular so a higher-fidelity model can replace it later; mark it clearly in the README.
+
+Fitness = weighted deviation between predicted performance and the user's requested capabilities, plus constraint penalties for infeasible designs. Weights are user-editable from the UI.
+
+Output of a run: the best decoded geometry (radius, thickness, rx/ry/rz, node layout, CG offset), its predicted performance vs. requested capabilities, and the fitness/convergence history.
+
+4. HTML live web UI (comprehensive)
+Build a single-page local web app. Requirements:
+
+Inputs (all editable, with sensible defaults and validation):
+
+EA parameters: population size, generations, crossover %, replication %, mutation %, random seed.
+
+Gene bounds (lb/ub per gene).
+
+Operator internals: SBX η, mutation σ.
+
+Fitness weights.
+
+All mission requirements: max altitude, max range, max speed, payload, endurance, etc.
+
+Ability to load/save a config (JSON import/export) and save/load mission profiles.
+
+Live displays during a run:
+
+Convergence plot (best & mean fitness vs. generation), updating live.
+
+Population diversity metric over time.
+
+3D view of the current best sphere-envelope UAV, updating every generation (use Three.js or equivalent; render sphere/ellipsoid + surface node/thruster positions + CG marker; orbit/zoom controls).
+
+Log/console pane streaming per-generation stats and MATLAB messages.
+
+Run controls: Start / Pause / Stop / Resume buttons (the UI must be able to pause and resume mid-run; the MATLAB side must support this, e.g., by running generation-by-generation on request or via a control file/flag).
+
+Post-run (all required):
+
+Interactive inspection of the best design: rotate/zoom 3D UAV, full parameter table.
+
+Achieved-vs-requested performance comparison (table + simple chart).
+
+Export buttons: .mat, .csv, figures, best genome, and a run report (HTML or PDF with parameter table, performance comparison, convergence plots).
+
+Comparison view across multiple saved runs.
+
+A "fast mode" toggle (reduced generations/population) for quick testing.
+
+General UI: dark mode optional but preferred; tooltips/help text on parameters; clear error display if MATLAB is unreachable or a run fails.
+
+5. Deliverables
+All MATLAB files (EA engine, fitness/performance model, bridge glue), fully runnable, R-latest MATLAB compatible, base MATLAB preferred (note any toolbox used).
+
+All HTML/CSS/JS files for the live UI, plus the local server (Python/Node/other) and startup instructions.
+
+A README.md covering: architecture & bridge choice, genome encoding, performance model and its limitations, fitness definition, operator settings, how to run, how to change the optimisation target, and reproducibility notes.
+
+A demo run (with default seed) showing: convergence figure, 3D best design, parameter table, achieved-vs-requested comparison.
+
+6. Working agreement
+If anything in this spec is ambiguous or conflicts with what you find in the connected MATLAB environment, ask me via MCP before proceeding — do not silently substitute.
+
+Do not weaken the fixed requirements: MATLAB computes, HTML displays, EA rates 70/10/20, population 100, 1000 generations, live 3D, Start/Pause/Stop/Resume, full exports.
+
+Work incrementally: scaffold MATLAB EA → validate it runs → build bridge → build UI → wire live updates → add exports/report → demo run. Report progress at each stage.
