@@ -1,6 +1,7 @@
 # X (Twitter) Publishing Kit: Sphere-Envelope UAV Evolver
 
 This folder contains high-resolution visuals and copy optimized for X (Twitter).
+> **Note for all posts:** All captions explicitly state that the project is **under active development 🚧**.
 
 ---
 
@@ -23,7 +24,9 @@ This folder contains high-resolution visuals and copy optimized for X (Twitter).
 
 > What happens when you let an Evolutionary Algorithm design a Long-Endurance Maritime Patrol UAV from scratch?
 >
-> In just 1,000 generations, it synthesized this twin-engine aircraft:
+> 🚧 *(Project currently under active development)*
+>
+> In 1,000 generations, it synthesized this twin-engine configuration:
 > ✈️ 15,000 km ferry range
 > ☁️ 50,000 ft (15,240 m) ceiling
 > ⏱️ 43 hrs loiter endurance
@@ -33,14 +36,12 @@ This folder contains high-resolution visuals and copy optimized for X (Twitter).
 >
 > #Aerospace #UAV #GenerativeDesign #MATLAB #Engineering
 
-*(Character count: ~380 chars for X Premium, or trim the bullet points for standard 280 chars)*
-
 ---
 
 ### Tweet 2 / 5 (Aerodynamics & Geometry)
 **Attach image:** `02_cad_engineering_3view.png`
 
-> All aerodynamic sizing runs in MATLAB:
+> All aerodynamic sizing runs natively in MATLAB (currently under active development 🛠️):
 >
 > 🔹 Span: 23.2 m (Aspect Ratio 30 sailplane wing)
 > 🔹 Wing Area: 18.0 m²
@@ -49,14 +50,14 @@ This folder contains high-resolution visuals and copy optimized for X (Twitter).
 >
 > The EA autonomously traded induced drag against wing mass. 📐
 >
-> #Aviation
+> #Aviation #Engineering
 
 ---
 
 ### Tweet 3 / 5 (Propulsion & Engine-Out Physics)
 **Attach image:** `03_3d_rear_aerodynamics.png`
 
-> Realistic multidisciplinary physics constraints:
+> Multidisciplinary physics models (under ongoing development & refinement ⚙️):
 >
 > • 2x 74 kW turbocharged piston engines with Gagg–Ferrar lapse modeling up to 13.6 km
 > • Breguet range & loiter fuel integration
@@ -69,7 +70,7 @@ This folder contains high-resolution visuals and copy optimized for X (Twitter).
 ### Tweet 4 / 5 (Real-World Benchmarking)
 **Attach image:** `04_benchmark_seeds.png`
 
-> To test robustness, we seeded Gen 1 with published specs from operational aircraft:
+> As part of our active development & benchmarking, we seeded Gen 1 with published specs from operational aircraft:
 > 🦅 RQ-4B Global Hawk
 > 🦂 TB-001 Scorpion
 > 🌈 CASC CH-5
@@ -82,13 +83,13 @@ This folder contains high-resolution visuals and copy optimized for X (Twitter).
 ### Tweet 5 / 5 (Open-Source Code & Call to Action)
 **Attach image:** `05_convergence_optimization.png`
 
-> The entire system is open-source:
+> The system is open-source and under active development:
 >
 > 💻 Compute: MATLAB (base MATLAB, zero toolboxes)
 > 🌐 UI: Node.js + Three.js WebGL live dashboard
 > 🔄 Per-run resilient file-bridge protocol
 >
-> Check out the full source code and documentation on GitHub:
+> 🚧 Feedback, issues & ideas are welcome as we keep developing:
 > 🔗 https://github.com/hirushadewminabandara/Sphere-Envelope-UAV-Evolver
 >
 > Star ⭐ & share if you find this interesting!
@@ -105,9 +106,10 @@ This folder contains high-resolution visuals and copy optimized for X (Twitter).
 
 ### Post Text:
 
-> I built an Evolutionary Design System in MATLAB & WebGL that evolves complete UAV geometries from scratch! 🛩️🧬
+> I’m developing an Evolutionary Design System in MATLAB & WebGL that evolves complete UAV geometries from scratch! 🛩️🧬
+> 🚧 *(Currently under active development)*
 >
-> Given high-level requirements (50,000 ft ceiling, 15,000 km range, 500 kg payload), the algorithm generated this twin-engine Maritime Patrol drone in 1,000 generations:
+> Given mission requirements (50,000 ft ceiling, 15,000 km range, 500 kg payload), the algorithm synthesized this twin-engine Maritime Patrol drone in 1,000 generations:
 >
 > • Wingspan: 23.2 m (AR 30, L/D 29.5)
 > • Power: 2x 74 kW turbo piston engines
@@ -115,7 +117,8 @@ This folder contains high-resolution visuals and copy optimized for X (Twitter).
 > • Gross Mass: 2,102 kg (fully enclosed fuel + payload)
 > • Validated against RQ-4B, TB-001, CH-5, and Wing Loong II
 >
-> 📂 100% open-source: https://github.com/hirushadewminabandara/Sphere-Envelope-UAV-Evolver
+> 📂 Follow the development & check out the code:
+> https://github.com/hirushadewminabandara/Sphere-Envelope-UAV-Evolver
 >
 > #Aerospace #UAV #GenerativeDesign #Aviation #Engineering #MATLAB #ThreeJS
 
@@ -132,8 +135,8 @@ This folder contains high-resolution visuals and copy optimized for X (Twitter).
 > ⏱️ 43 hrs loiter
 > ⚖️ 2,100 kg MTOW
 >
-> Open source on GitHub:
-> https://github.com/hirushadewminabandara/Sphere-Envelope-UAV-Evolver
+> 🚧 (Currently under active development)
+> 🔗 https://github.com/hirushadewminabandara/Sphere-Envelope-UAV-Evolver
 >
 > #Aerospace #UAV #MATLAB
 
@@ -142,4 +145,4 @@ This folder contains high-resolution visuals and copy optimized for X (Twitter).
 ## Pro-Tips for Posting on X
 1. **Best Posting Times**: 8:00 AM – 10:00 AM or 5:00 PM – 7:00 PM (EST / UTC-5) on weekdays (Tue–Thu usually have highest tech engagement).
 2. **Tag Relevant Accounts**: In thread replies, consider mentioning relevant tech/aerospace hashtags or communities (#AeroTwitter, #MathWorks, #ThreeJS).
-3. **Engage with Comments**: Reply to early questions about the aerodynamics, Breguet range calculations, or MATLAB bridge setup within the first 60 minutes.
+3. **Engage with Comments**: Since it's under active development, invite engineers and enthusiasts to share feedback, suggestions for airfoil models, or engine sizing parameters!
