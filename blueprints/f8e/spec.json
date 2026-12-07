@@ -1,0 +1,116 @@
+{
+ "id": "f8e",
+ "name": "Vought F-8E Crusader",
+ "short": "F-8E",
+ "era": "Cold War",
+ "year": 1964,
+ "origin": "USA",
+ "role": "Carrier fighter",
+ "archetype_note": "'Last of the gunfighters'; variable-incidence wing for carrier approach, single J57.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~1,200 built; USN carrier service 1957-70s, France to 1999",
+  "source_url": "https://en.wikipedia.org/wiki/Vought_F-8_Crusader"
+ },
+ "published": {
+  "length_m": 16.61,
+  "span_m": 10.87,
+  "height_m": 4.8,
+  "wingArea_m2": 32.45,
+  "aspectRatio": 3.64,
+  "emptyMass_kg": 8170,
+  "grossMass_kg": 13154,
+  "mtow_kg": 15875,
+  "engineCount": 1,
+  "engineThrust_kN": 80.1,
+  "engines": "1 x P&W J57-P-20",
+  "maxSpeed_kmh": 1975,
+  "cruiseSpeed_kmh": 1060,
+  "range_km": 1060,
+  "ferryRange_km": 2446,
+  "ceiling_m": 17000,
+  "climb_ms": 130.0,
+  "wingLoading_kgm2": 405.4,
+  "airfoil": "NACA 65A004.8",
+  "cgFromNose_m": 7.2
+ },
+ "mass": {
+  "structure": 4100,
+  "propulsion": 1700,
+  "systems": 800,
+  "armament": 350,
+  "equipment": 520,
+  "fuel": 700,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.021,
+  "oswald": 0.72,
+  "CLmax": 1.25,
+  "L_Dmax": 12.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.4,
+  "height_m": 1.5,
+  "z_wing_m": -0.25,
+  "tail": "single fin + tailplane",
+  "wing": "swept high-mounted wing (one-piece incidence; fixed in mesh)",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 42.0,
+  "dihedral_deg": -3.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia F-8 Crusader spec block",
+   "url": "https://en.wikipedia.org/wiki/Vought_F-8_Crusader",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Variable-incidence wing fixed at cruise position",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~1,200 built; USN carrier service 1957-70s, France to 1999 (https://en.wikipedia.org/wiki/Vought_F-8_Crusader)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25956,
+  "vertices": 12980,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 29.7638,
+  "surface_area_m2": 132.031,
+  "bbox_m": [
+   16.393,
+   10.869,
+   2.94
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0891,
+  "thin_surface_padding_m": 0.2227,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8980,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

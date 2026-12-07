@@ -3,6 +3,7 @@
 // MATLAB frame: x forward, y lateral, z up  ->  three.js: (x, z, -y).
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { STLLoader } from 'three/addons/loaders/STLLoader.js';
 
 const toThree = (p) => new THREE.Vector3(p[0], p[2], -p[1]);
 const arr = (v) => [].concat(v ?? []); // jsonencode collapses 1-element arrays to scalars
@@ -73,9 +74,10 @@ export class Viewer3D {
     const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.25, side: THREE.DoubleSide, ...extra });
     this.mats = { structure: std(0xc9ccd3), disc: new THREE.MeshBasicMaterial({ color: 0xf0efec, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false }),
       ring: new THREE.MeshBasicMaterial({ color: 0xf0efec, side: THREE.DoubleSide }) };
+    this.meshMat = std(0xb9bdc6, { roughness: 0.6 }); // blueprint STL showcase
     for (const [k, c] of Object.entries(SURF_COLOR)) this.mats[k] = std(c, { metalness: 0.1 });
     this.discGeo = new THREE.CircleGeometry(1, 48); this.ringGeo = new THREE.RingGeometry(0.97, 1, 64);
-    this.shared = new Set([...Object.values(this.mats), this.discGeo, this.ringGeo]);
+    this.shared = new Set([...Object.values(this.mats), this.meshMat, this.discGeo, this.ringGeo]);
     this.scene.add(this.envelope, this.wire, this.cg, this.cb, this.nodes, this.wing, this.aircraft);
     this.envelope.visible = this.wire.visible = this.cg.visible = this.cb.visible = this.wing.visible = false;
     this.lastSize = 0;
@@ -169,6 +171,28 @@ export class Viewer3D {
     this.axes.scale.setScalar(size * 0.4);
     this.grid.position.y = box.min.y - size * 0.15;
     if (Math.abs(size - this.lastSize) > 0.35 * Math.max(this.lastSize, 1e-6)) this.fit(size);
+  }
+
+  /** Load an arbitrary STL for the blueprint showcase; replaces the current design. */
+  async loadMesh(url, { color = 0xb9bdc6 } = {}) {
+    const token = (this.meshToken = (this.meshToken || 0) + 1);
+    const geo = await new STLLoader().loadAsync(url);
+    if (token !== this.meshToken) { geo.dispose(); return; } // a newer selection won
+    geo.rotateX(-Math.PI / 2); // MATLAB (x fwd, y lateral, z up) -> three (x, z, -y)
+    geo.computeVertexNormals();
+    this.clearAircraft();
+    this.envelope.visible = this.wire.visible = this.cb.visible = this.wing.visible = this.nodes.visible = false;
+    this.meshMat.color.set(color);
+    this.aircraft.add(new THREE.Mesh(geo, this.meshMat));
+    this.aircraft.visible = true;
+    const box = new THREE.Box3().setFromObject(this.aircraft);
+    const dim = box.getSize(new THREE.Vector3());
+    const size = Math.max(dim.x, dim.y, dim.z, 0.1) / 2;
+    this.box = box; this.size = size; this.hasLayout = true;
+    this.cg.visible = false;
+    this.axes.scale.setScalar(size * 0.4);
+    this.grid.position.y = box.min.y - size * 0.15;
+    this.fit(size);
   }
 
   fit(size = this.size || this.lastSize || 5) {

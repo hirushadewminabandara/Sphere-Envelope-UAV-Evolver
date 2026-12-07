@@ -15,6 +15,9 @@ cmdCache = 'run';
 gen = 0;
 
 try
+    % A previous failed attempt may have left error.json behind; the UI treats
+    % its presence as the current run's failure state.
+    if isfile(F('error.json')), delete(F('error.json')); end
     writeState('starting', 0, 'MATLAB started', true);
     job = jsondecode(fileread(F('job.json')));
     if isfield(job, 'config'), cfg = uav_config(job.config); else, cfg = uav_config(); end
@@ -58,6 +61,9 @@ end
         gen = g;
         line = stats;
         line.design = uav_design_summary(pop(1, :), cfg);
+        if isfield(stats, 'includeRcs') && ~stats.includeRcs
+            line.design = rmfield(line.design, 'stealth');   % polar view refreshes every 10 gens
+        end
         fid = fopen(F('progress.jsonl'), 'a', 'n', 'UTF-8');
         fprintf(fid, '%s\n', jsonencode(line));
         fclose(fid);

@@ -6,17 +6,21 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
-const { spawn, execFileSync } = require('child_process');
+const { spawn, execFileSync, execFile } = require('child_process');
+const { promisify } = require('util');
+const execFileAsync = promisify(execFile);
 
 const ROOT = path.resolve(__dirname, '..');
 const WEB = path.join(ROOT, 'web');
 const RUNS = path.join(ROOT, 'runs');
 const MATLAB_DIR = path.join(ROOT, 'matlab');
 const MISSIONS = path.join(ROOT, 'missions');
+const UPLOADS = path.join(ROOT, 'uploads');
+const BLUEPRINTS = path.join(ROOT, 'blueprints');
 const THREE = path.join(__dirname, 'node_modules', 'three');
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = '127.0.0.1';
-const MAX_BODY = 256 * 1024;
+const MAX_BODY = 48 * 1024 * 1024;   // blueprint uploads (base64)
 const POLL_MS = 200;
 const STALE_S = 20;          // heartbeat older than this => MATLAB is gone
 const STOP_KILL_MS = 120000; // force-kill if MATLAB ignores stop this long
@@ -26,11 +30,19 @@ const FILES = {
   'progress.jsonl': 'text/plain', 'log.txt': 'text/plain', 'result.mat': 'application/octet-stream',
   'history.csv': 'text/csv', 'best_genome.csv': 'text/csv', 'performance.csv': 'text/csv',
   'final_population.csv': 'text/csv', 'convergence.png': 'image/png', 'diversity.png': 'image/png',
-  'best_design.png': 'image/png', 'performance.png': 'image/png', 'report.html': 'text/html',
+  'best_design.png': 'image/png', 'performance.png': 'image/png', 'report.html': 'text/html', 'report.pdf': 'application/pdf',
+  'rcs.png': 'image/png', 'rcs_heatmap.png': 'image/png',
 };
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+// Assets a blueprint page may request. The whitelist is the path-traversal guard:
+// the request name is never used as a path unless it appears here.
+const BP_ASSETS = {
+  'model.stl': 'model/stl', 'model_rcs.stl': 'model/stl',
+  'render.png': 'image/png', 'drawing.png': 'image/png', 'spec.json': 'application/json',
+};
 
 fs.mkdirSync(RUNS, { recursive: true });
+fs.mkdirSync(UPLOADS, { recursive: true });
 
 // ---------- helpers ---------------------------------------------------------
 function findMatlab() {
@@ -50,6 +62,28 @@ function findMatlab() {
   return { exe: 'matlab', found: false };
 }
 const MATLAB = findMatlab();
+
+function toolStatus() {
+  const exe = (p) => { try { return fs.existsSync(p); } catch { return false; } };
+  const la = process.env.LOCALAPPDATA || '';
+  const pf = process.env.ProgramFiles || 'C:\\Program Files';
+  const onPath = (name) => { try { return execFileSync(process.platform === 'win32' ? 'where' : 'which', [name], { encoding: 'utf8' }).trim().split(/\r?\n/)[0]; } catch { return ''; } };
+  const tool = (name, paths, mcp) => {
+    const found = paths.find(exe) || onPath(name);
+    return { name, found: !!found, path: found || '', mcp };
+  };
+  return [
+    tool('Hertzon (RCS)', [path.join(la, 'Programs', 'Hertzon', '.venv', 'Scripts', 'hertzon-cli.exe'), path.join(pf, 'Hertzon', '.venv', 'Scripts', 'hertzon-cli.exe')], 'Hertzon MCP'),
+    tool('OpenVSP', ['C:\\OpenVSP\\vsp.exe'], 'openvsp-mcp'),
+    tool('SU2', ['C:\\SU2\\bin\\SU2_CFD.exe'], 'su2-mcp'),
+    tool('OpenFOAM', ['C:\\OpenFOAM\\bin\\foamRun', 'C:\\blueCFD-Core\\msys64\\usr\\bin\\foamRun'], 'Foam-Agent MCP'),
+    tool('XFOIL', ['C:\\XFOIL\\xfoil.exe'], 'xfoil-mcp'),
+    tool('JSBSim', ['C:\\JSBSim\\JSBSim.exe'], 'jsbsim-mcp'),
+    tool('ANSYS Student', [path.join(pf, 'ANSYS Inc')], 'ansys-fluent-mcp'),
+    tool('Abaqus Student', ['C:\\SIMULIA\\Abaqus\\Commands'], 'not supported (student 6.14)'),
+    tool('Dakota', ['C:\\Dakota\\7.0.0\\bin\\dakota.exe', 'C:\\Dakota\\bin\\dakota.exe'], 'none (file interface)'),
+  ];
+}
 
 const readJson = (file) => { try { return JSON.parse(fs.readFileSync(file, 'utf8').replace(/^\uFEFF/, '')); } catch { return null; } };
 const writeJson = (file, obj) => fs.writeFileSync(file, JSON.stringify(obj, null, 1));
@@ -214,7 +248,20 @@ function readProgress(id) {
 async function api(req, res, parts) {
   const [, , resource, id, sub, name] = parts; // ['', 'api', resource, id, sub, name]
   if (resource === 'health') {
-    return send(res, 200, { ok: true, matlabExe: MATLAB.exe, matlabFound: MATLAB.found, active: active ? { id: active.id, ...runStatus(active.id) } : null });
+    return send(res, 200, { ok: true, matlabExe: MATLAB.exe, matlabFound: MATLAB.found,
+      tools: toolStatus(), active: active ? { id: active.id, ...runStatus(active.id) } : null });
+  }
+  if (resource === 'blueprint' && req.method === 'POST') {
+    const body = await readBody(req);
+    const name = String(body.name || 'blueprint').replace(/[^\w.() -]/g, '').slice(0, 100);
+    const ext = (path.extname(name) || '.json').toLowerCase();
+    if (!['.json', '.stl', '.step', '.stp', '.obj'].includes(ext)) return send(res, 400, { error: 'Blueprint must be .json, .stl, .step/.stp or .obj' });
+    const buf = Buffer.from(String(body.data || ''), 'base64');
+    if (!buf.length) return send(res, 400, { error: 'Empty blueprint upload' });
+    if (buf.length > 24 * 1024 * 1024) return send(res, 413, { error: 'Blueprint larger than 24 MB' });
+    const file = path.join(UPLOADS, `${Date.now()}-${crypto.randomBytes(3).toString('hex')}${ext}`);
+    fs.writeFileSync(file, buf);
+    return send(res, 201, { ok: true, path: file, name, bytes: buf.length });
   }
   if (resource === 'defaults') return send(res, 200, readJson(path.join(ROOT, 'config', 'defaults.json')));
   if (resource === 'missions') {
@@ -226,6 +273,30 @@ async function api(req, res, parts) {
     }));
   }
   if (resource === 'references') return send(res, 200, readJson(path.join(ROOT, 'config', 'reference_designs.json')) || { designs: [] });
+  if (resource === 'blueprints') {
+    if (req.method !== 'GET') return send(res, 405, { error: 'Method not allowed' });
+    const catalog = path.join(BLUEPRINTS, 'catalog_encoded.json');
+    if (!id) {
+      if (!fs.existsSync(catalog)) return send(res, 404, { error: 'Blueprint catalog not built yet (run write_catalog_encoded in MATLAB)' });
+      return send(res, 200, readJson(catalog) || { blueprints: [] });
+    }
+    if (!/^[a-z0-9_-]{1,32}$/i.test(id)) return send(res, 400, { error: 'Invalid blueprint id' });
+    const dir = path.resolve(BLUEPRINTS, id);
+    if (!dir.startsWith(BLUEPRINTS + path.sep) || !fs.existsSync(dir) || !fs.statSync(dir).isDirectory()) return send(res, 404, { error: 'No such blueprint' });
+    if (!sub) {
+      const bp = (readJson(catalog)?.blueprints || []).find((b) => b.id === id);
+      return bp ? send(res, 200, bp) : send(res, 404, { error: 'Blueprint is not in the catalog' });
+    }
+    if (sub === 'asset') {
+      const asset = decodeURIComponent(name || '');
+      if (!Object.prototype.hasOwnProperty.call(BP_ASSETS, asset)) return send(res, 404, { error: 'Asset not available' });
+      const file = path.join(dir, asset);
+      if (!fs.existsSync(file)) return send(res, 404, { error: `${asset} not produced yet` });
+      res.writeHead(200, { 'Content-Type': BP_ASSETS[asset], 'Content-Disposition': `inline; filename="${id}_${asset}"`, 'Cache-Control': 'no-store' });
+      return fs.createReadStream(file).pipe(res);
+    }
+    return send(res, 404, { error: 'Unknown endpoint' });
+  }
   if (resource === 'events') {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive' });
     res.write(`event: hello\ndata: ${JSON.stringify({ active: active ? { id: active.id, ...runStatus(active.id) } : null, matlabFound: MATLAB.found })}\n\n`);
@@ -265,7 +336,15 @@ async function api(req, res, parts) {
   if (sub === 'progress') return send(res, 200, readProgress(id));
   if (sub === 'files') {
     if (!Object.prototype.hasOwnProperty.call(FILES, name)) return send(res, 404, { error: 'File not available' });
-    const file = path.join(runDir(id), name);
+    let file = path.join(runDir(id), name);
+    if (name === 'report.pdf' && !fs.existsSync(file)) {
+      if (!fs.existsSync(path.join(runDir(id), 'report.html'))) return send(res, 404, { error: 'report.html not produced yet' });
+      try {
+        await execFileAsync(process.execPath, [path.join(__dirname, 'export_report_pdf.js'), runDir(id)], { timeout: 120000, windowsHide: true });
+      } catch (e) {
+        return send(res, 500, { error: `PDF export failed: ${e.message}` });
+      }
+    }
     if (!fs.existsSync(file)) return send(res, 404, { error: `${name} not produced yet` });
     const inline = new URL(req.url, 'http://x').searchParams.has('inline');
     res.writeHead(200, { 'Content-Type': FILES[name], 'Content-Disposition': `${inline ? 'inline' : 'attachment'}; filename="${id}_${name}"` });

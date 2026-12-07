@@ -1,0 +1,116 @@
+{
+ "id": "p63c",
+ "name": "Bell P-63C Kingcobra",
+ "short": "P-63C",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "USA",
+ "role": "Fighter",
+ "archetype_note": "Larger successor to the P-39, mid engine, laminar wing; mostly Lend-Lease to the USSR.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~3,300 built; majority flown by Soviet VVS 1944-45",
+  "source_url": "https://en.wikipedia.org/wiki/Bell_P-63_Kingcobra"
+ },
+ "published": {
+  "length_m": 9.96,
+  "span_m": 11.68,
+  "height_m": 3.85,
+  "wingArea_m2": 23.04,
+  "aspectRatio": 5.92,
+  "emptyMass_kg": 2980,
+  "grossMass_kg": 4480,
+  "mtow_kg": 4763,
+  "engineCount": 1,
+  "enginePower_kW": 1081.0,
+  "engines": "1 x Allison V-1710-117 (mid-fuselage)",
+  "maxSpeed_kmh": 655,
+  "cruiseSpeed_kmh": 570,
+  "range_km": 725,
+  "ferryRange_km": 1450,
+  "ceiling_m": 13100,
+  "climb_ms": 16.0,
+  "wingLoading_kgm2": 194.4,
+  "airfoil": "NACA 23015-like (est)",
+  "cgFromNose_m": 4.3
+ },
+ "mass": {
+  "structure": 1500,
+  "propulsion": 560,
+  "systems": 230,
+  "armament": 200,
+  "equipment": 140,
+  "fuel": 350,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.79,
+  "CLmax": 1.5,
+  "L_Dmax": 11.3,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.1,
+  "height_m": 1.15,
+  "z_wing_m": 0.0,
+  "tail": "single fin + tailplane",
+  "wing": "low tapered wing",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia P-63 Kingcobra spec block",
+   "url": "https://en.wikipedia.org/wiki/Bell_P-63_Kingcobra",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mid-fuselage engine represented as nose piston in generic mesh",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~3,300 built; majority flown by Soviet VVS 1944-45 (https://en.wikipedia.org/wiki/Bell_P-63_Kingcobra)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25936,
+  "vertices": 12970,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 11.8894,
+  "surface_area_m2": 86.831,
+  "bbox_m": [
+   10.406,
+   11.714,
+   2.497
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0595,
+  "thin_surface_padding_m": 0.1487,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8992,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

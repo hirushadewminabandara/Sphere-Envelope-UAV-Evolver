@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P-38 head-on RCS: does the anecdote survive a full-wave solve?</title><style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef1f5; color: #1b1f24;
+  font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+main { max-width: 980px; margin: 0 auto; background: #fff; padding: 34px 46px 60px;
+  box-shadow: 0 0 0 1px #d9dee6; }
+h1 { font-size: 27px; margin: 0 0 2px; }
+h2 { font-size: 17px; margin: 30px 0 8px; padding-bottom: 4px; border-bottom: 1px solid #dde2e9; }
+h3 { font-size: 14px; margin: 18px 0 6px; }
+.sub { color: #5a6472; margin: 0 0 18px; }
+.note { color: #5a6472; font-size: 12.5px; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid #e3e7ed; vertical-align: top; }
+th { color: #495260; font-weight: 600; background: #f7f9fb; }
+td.n, th.n { text-align: right; }
+tr.total td { font-weight: 700; border-top: 1px solid #aab3bf; }
+ul { margin: 6px 0; padding-left: 20px; }
+li { margin: 4px 0; }
+a { color: #1f6fd0; }
+.figrow { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.figrow figure { margin: 0; flex: 1 1 300px; }
+.figrow img { width: 100%; border: 1px solid #d9dee6; border-radius: 4px; }
+figcaption { color: #5a6472; font-size: 12px; margin-top: 3px; }
+.badge { display: inline-block; background: #eaf1fb; color: #1f5da8; border-radius: 999px;
+  padding: 1px 9px; font-size: 12px; margin-right: 6px; }
+.warn { background: #fff6e5; border-left: 3px solid #c98500; padding: 8px 12px; margin: 12px 0; }
+.ok { color: #0a7a0a; } .bad { color: #b02020; }
+pre { background: #f5f7fa; border: 1px solid #e1e6ec; padding: 8px 10px; overflow-x: auto; font-size: 12px; }
+@media print { body { background: #fff; } main { box-shadow: none; padding: 0; max-width: none; }
+  h2 { break-after: avoid; } table, figure { break-inside: avoid; } }
+</style></head>
+<body><main>
+<h1>P-38 head-on RCS: does the anecdote survive a full-wave solve?</h1>
+<p class="sub">Hertzon 0.4.12 · reconstructed P-38L · nose-on comparison with the other WWII seeds</p>
+<p class="note">Question: does a full-wave solve of the reconstructed P-38L support the anecdote that the twin-boom fighter had a small head-on radar signature? The comparison below is at nose-on (0°), vertical polarisation, horizontal incidence, on the same reconstruction pipeline as the other six seeds.</p>
+<h2>Head-on results</h2>
+<table class="">
+<tr><th>Blueprint</th><th>σ (m²)</th><th>σ (dBsm)</th><th>Case</th></tr>
+<tr><td>P-38L Lightning</td><td>3.348</td><td>5.248</td><td>3 GHz, ka 10</td></tr>
+<tr><td>Spitfire Mk Vb</td><td>5.884</td><td>7.696</td><td>3 GHz, ka 10</td></tr>
+<tr><td>B-17G Flying Fortress</td><td>39.92</td><td>16.01</td><td>3 GHz, ka 10</td></tr>
+<tr><td>MiG-15bis</td><td>6.405</td><td>8.065</td><td>3 GHz, ka 10</td></tr>
+<tr><td>F-104G Starfighter</td><td>5.345</td><td>7.279</td><td>3 GHz, ka 10</td></tr>
+<tr><td>F-16C Block 50</td><td>4.224</td><td>6.258</td><td>3 GHz, ka 10</td></tr>
+<tr><td>RQ-170 Sentinel</td><td>4.166</td><td>6.197</td><td>3 GHz, ka 10</td></tr>
+<tr><td>B-52G</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>B-58A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Tu-95MS</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Tu-16</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Tu-22</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Vulcan B.2</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Victor K.2</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>B-1B</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>SR-71A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>U-2R</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>C-130H</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>C-141B</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Il-76MD</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F-86F</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>MiG-17F</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>MiG-21MF</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F-4E</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F-105D</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F-8E</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>A-4E</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>A-6E</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F-111A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Su-7B</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Su-22M4</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>MiG-23ML</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>MiG-25RB</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>MiG-29A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Su-27S</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F-14A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F-15C</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F/A-18C</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Harrier GR.3</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Yak-38</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F-22A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F-35A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Typhoon</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Rafale C</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>JAS 39C</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Su-35S</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Su-57</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>J-20A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F/A-18E</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F-15E</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>B-2A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>B-21</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Tu-160</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>C-17</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>A400M</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>C-5M</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>XB-70A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Tornado IDS</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Mirage IVA</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>MQ-1B</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>MQ-9A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>RQ-4B</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>X-47B</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>nEUROn</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>TB2</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>TB3</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Akinci</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>MQ-25</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>B-24J</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>B-29A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Lancaster B.I</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Halifax B.III</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>He 111H-6</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Ju 88A-4</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>G4M1</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Il-2M3</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Il-4</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>C-47A</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Ju 52/3m</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Li-2</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>P-51D</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Hurricane IIC</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Bf 109G-6</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Fw 190A-8</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>A6M5</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Ki-43-II</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Yak-9</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>La-7</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>P-47D</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>P-40N</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F4U-1D</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>F6F-5</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Me 262A-1a</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Meteor F.3</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>He 162A-2</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>Ta 152H-1</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>J2M3</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>N1K2-J</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>P-39Q</td><td>–</td><td>–</td><td>pending</td></tr>
+<tr><td>P-63C</td><td>–</td><td>–</td><td>pending</td></tr>
+</table>
+<h3>P-38 frequency comparison</h3>
+<table class="">
+<tr><th>Case</th><th>σ (m²)</th><th>σ (dBsm)</th></tr>
+<tr><td>3 GHz, S-band (ka 10 similarity)</td><td>3.348</td><td>5.248</td></tr>
+<tr><td>0.2 GHz, VHF (true size, ka 15.25)</td><td>15.81</td><td>11.99</td></tr>
+</table>
+<p>The VHF solve is <b>4.721×</b> the S-band value (6.741 dB) at the same nose-on aspect. That is the expected physics: at λ = 1.5 m the whole airframe is a resonant scatterer, while at S-band the return is dominated by smaller features.</p>
+<h2>Interpretation</h2>
+<p>At 3 GHz the P-38 model returns <b>3.348 m²</b> nose-on, versus <b>5.884 m²</b> for the Spitfire (-2.449 dB) and <b>39.92 m²</b> for the B-17 (-10.76 dB). The gap to the heavy bomber is far outside the numerical uncertainty described below, so the reconstruction does support a robust relative claim: the twin-boom fighter is a much smaller head-on scatterer than a B-17. The gap to the Spitfire is only a couple of dB and is <i>not</i> significant at this resolution, so "smaller than a contemporary single-engine fighter" is suggestive rather than proven. It does not support an absolute "stealth" claim — 3.3 m² (5.2 dBsm) is a large target by modern standards.</p>
+<p>The VHF result changes the story. At 0.2 GHz the P-38 returns <b>15.81 m²</b> (11.99 dBsm), which is <b>not</b> a small signature in absolute terms. The wartime anecdote is usually about metric early-warning radar, and at that wavelength the airframe is electrically large enough that the whole shape radiates; the fine twin-boom geometry matters much less. The honest conclusion is band-dependent: relatively low at S-band, not low at VHF.</p>
+<h2>Why the model may over- or under-predict</h2><ul><li><b>No propellers.</b> The P-38's three-blade props and spinners are omitted, so the true head-on return would be higher; a static prop disc is a strong reflector.</li><li><b>No landing gear, radiators, exhausts, guns or antennas.</b> These are omitted in the clean configuration; each adds edge and cavity scattering.</li><li><b>Smooth surfaces.</b> The reconstruction is a smooth parametric solid; real panel gaps, rivets and control-surface gaps add diffraction that a smooth PEC model misses.</li><li><b>Electrical scaling.</b> The 3 GHz runs solve a ka = 10 scale model and scale σ by (R_eq/r_model)²; this is a similarity approximation, not a direct 15 m solve. The 0.2 GHz run is at true size and is the more physically direct number.</li><li><b>Adaptive convergence (measured, not assumed).</b> The B-17 0° production solve refined twice and its two passes differ by <b>3.16 dB</b>. A dedicated P-38 0° study on a decimated copy (about 2k triangles, so the refined mesh fit in RAM) also completed two passes and moved <b>5.14 dB</b>. Most other production solves stopped after one pass because the solver estimated the next pass needed 6–9 GB, more than the free memory on this 15.7 GB workstation (one run stopped at 5.8 GB requested versus 6.0 GB free). <code>converged:false</code> therefore means "not verified", not "diverged". Treat the 3 GHz numbers as accurate to roughly <b>±3–5 dB</b>: differences smaller than that — including the P-38/Spitfire gap — are not significant. The 0.2 GHz P-38 run used a 72k-tetrahedron mesh and is the more direct number.</li><li><b>PEC, VV, horizontal incidence.</b> The real aircraft is not a perfect conductor and the polarisation/scattering geometry of a real radar engagement varies.</li></ul>
+<h2>Sources</h2><ul>
+<li><a href="https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning">Lockheed P-38 Lightning — Specifications (P-38L)</a><br><span class="note">CC BY-SA 4.0 (text); facts re-used, no text copied</span></li>
+<li><a href="https://www.hq.nasa.gov/pao/History/SP-468/app-a2.htm">NASA SP-468, Quest for Performance: The Evolution of Modern Aircraft, Appendix A</a><br><span class="note">Public domain (NASA)</span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Lockheed_P-38L_Lightning_3-view_line_drawing.png">Lockheed P-38L Lightning 3-view line drawing (Wikimedia Commons)</a><br><span class="note">Public domain (US Government work)</span></li>
+<li><a href="https://commons.wikimedia.org/wiki/File:Lockheed_P-38_Lightning_3-view.svg">Lockheed P-38 Lightning 3-view (Wikimedia Commons SVG)</a><br><span class="note">Public domain dedication / free licence — see file page</span></li>
+<li><a href="https://www.meshy.ai/posts/0197324e-6618-758a-ac4c-90bb268a8b9a">Meshy.ai P-38 community model page (checked, not used)</a><br><span class="note">Page returned HTTP 403 to automated access; download terms could not be verified, so not used</span></li>
+<li><a href="https://cgtrader.com/3d-models/aircraft/military-aircraft/lockheed-p-38-lightning-9776aa1f-9bee-41e6-8b02-775ca3931687">CGTrader P-38 model listing (checked, not used)</a><br><span class="note">Royalty-free commercial licence, not CC0; not used</span></li>
+<li><a href="https://sketchfab.com/3d-models/lockheed-p-38-lightning-5d4cc313068e470292de518ea28f2f30">Sketchfab P-38 models (checked, not used)</a><br><span class="note">Per-model licence; downloads require an account and were not verifiable, so not used</span></li>
+</ul>
+<p class="note">Numbers are generated from <code>blueprints/rcs_baselines.json</code>; re-run <code>python blueprints/build_docs.py</code> after the Hertzon pool finishes.</p>
+</main></body></html>

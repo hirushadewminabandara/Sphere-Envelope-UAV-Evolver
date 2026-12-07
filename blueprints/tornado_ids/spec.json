@@ -1,0 +1,116 @@
+{
+ "id": "tornado_ids",
+ "name": "Panavia Tornado IDS",
+ "short": "Tornado IDS",
+ "era": "Cold War",
+ "year": 1979,
+ "origin": "UK/Germany/Italy",
+ "role": "Strike",
+ "archetype_note": "Three-nation variable-sweep strike aircraft with terrain-following radar; long service in Gulf conflicts.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~990 built (all Tornado); three air forces and export 1979-present incl Gulf War, Syria ops",
+  "source_url": "https://en.wikipedia.org/wiki/Panavia_Tornado"
+ },
+ "published": {
+  "length_m": 16.72,
+  "span_m": 13.91,
+  "height_m": 5.95,
+  "wingArea_m2": 30.0,
+  "aspectRatio": 6.45,
+  "emptyMass_kg": 13890,
+  "grossMass_kg": 20000,
+  "mtow_kg": 28000,
+  "engineCount": 2,
+  "engineThrust_kN": 142.4,
+  "engines": "2 x Turbo-Union RB199-34R",
+  "maxSpeed_kmh": 2236,
+  "cruiseSpeed_kmh": 1200,
+  "range_km": 1390,
+  "ferryRange_km": 3890,
+  "ceiling_m": 15240,
+  "climb_ms": 76.0,
+  "wingLoading_kgm2": 666.7,
+  "airfoil": "RAE/VFW swept",
+  "cgFromNose_m": 7.4
+ },
+ "mass": {
+  "structure": 7000,
+  "propulsion": 2800,
+  "systems": 1500,
+  "armament": 300,
+  "equipment": 1090,
+  "fuel": 1200,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.026,
+  "oswald": 0.76,
+  "CLmax": 1.5,
+  "L_Dmax": 12.0,
+  "note": "class-typical estimates; sweep fixed at 30 deg in mesh"
+ },
+ "body": {
+  "width_m": 1.9,
+  "height_m": 1.8,
+  "z_wing_m": -0.3,
+  "tail": "single fin + tailplane",
+  "wing": "variable-sweep wing fixed at 30 deg",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 30.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.25
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Tornado spec block",
+   "url": "https://en.wikipedia.org/wiki/Panavia_Tornado",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Variable sweep frozen at 30 deg (production, not P.02 prototype)",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~990 built (all Tornado); three air forces and export 1979-present incl Gulf War, Syria ops (https://en.wikipedia.org/wiki/Panavia_Tornado)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25936,
+  "vertices": 12970,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 38.8994,
+  "surface_area_m2": 149.643,
+  "bbox_m": [
+   16.77,
+   13.9,
+   3.767
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0897,
+  "thin_surface_padding_m": 0.2242,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

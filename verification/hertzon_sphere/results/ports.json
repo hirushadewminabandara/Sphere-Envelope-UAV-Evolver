@@ -1,0 +1,10 @@
+[
+ {
+  "name": "IncPWave1",
+  "number": 1,
+  "kind": "Incident Plane Wave",
+  "renorm": null,
+  "renorm_ohm": null,
+  "deembed": 0.0
+ }
+]

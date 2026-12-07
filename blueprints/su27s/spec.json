@@ -1,0 +1,116 @@
+{
+ "id": "su27s",
+ "name": "Sukhoi Su-27S Flanker-B",
+ "short": "Su-27S",
+ "era": "Cold War",
+ "year": 1985,
+ "origin": "USSR",
+ "role": "Air superiority",
+ "archetype_note": "Long-range twin-engine air-superiority fighter; blended fuselage, twin fins, leading-edge root extensions.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~680 Su-27 built; Soviet/Russian and export fleets 1985 onward, continuous service",
+  "source_url": "https://en.wikipedia.org/wiki/Sukhoi_Su-27"
+ },
+ "published": {
+  "length_m": 21.9,
+  "span_m": 14.7,
+  "height_m": 5.93,
+  "wingArea_m2": 62.04,
+  "aspectRatio": 3.48,
+  "emptyMass_kg": 16380,
+  "grossMass_kg": 23000,
+  "mtow_kg": 33000,
+  "engineCount": 2,
+  "engineThrust_kN": 245.2,
+  "engines": "2 x Lyulka AL-31F",
+  "maxSpeed_kmh": 2500,
+  "cruiseSpeed_kmh": 1340,
+  "range_km": 3530,
+  "ferryRange_km": 4390,
+  "ceiling_m": 18500,
+  "climb_ms": 250.0,
+  "wingLoading_kgm2": 370.7,
+  "airfoil": "TsAGI swept",
+  "cgFromNose_m": 9.3
+ },
+ "mass": {
+  "structure": 8200,
+  "propulsion": 3000,
+  "systems": 1500,
+  "armament": 300,
+  "equipment": 1380,
+  "fuel": 2000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.023,
+  "oswald": 0.76,
+  "CLmax": 1.4,
+  "L_Dmax": 12.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.6,
+  "height_m": 2.2,
+  "z_wing_m": -0.3,
+  "tail": "canted twin fins (single fin approximated)",
+  "wing": "swept mid wing with LERX",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 42.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Su-27 spec block",
+   "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-27",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Twin canted fins simplified to single fin",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~680 Su-27 built; Soviet/Russian and export fleets 1985 onward, continuous service (https://en.wikipedia.org/wiki/Sukhoi_Su-27)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25922,
+  "vertices": 12963,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 94.3668,
+  "surface_area_m2": 260.06,
+  "bbox_m": [
+   21.613,
+   14.8,
+   3.994
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1175,
+  "thin_surface_padding_m": 0.2937,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 9000,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

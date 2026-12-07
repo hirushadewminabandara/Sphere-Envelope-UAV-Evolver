@@ -1,0 +1,117 @@
+{
+ "id": "b58a",
+ "name": "Convair B-58A Hustler",
+ "short": "B-58A",
+ "era": "Early Cold War",
+ "year": 1960,
+ "origin": "USA",
+ "role": "Supersonic bomber",
+ "archetype_note": "First supersonic bomber; delta wing, four J79s in wing pods, droppable pod over the weapons bay.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "116 built; SAC operational units flew the type 1960-70 incl many record flights",
+  "source_url": "https://en.wikipedia.org/wiki/Convair_B-58_Hustler"
+ },
+ "published": {
+  "length_m": 29.49,
+  "span_m": 17.32,
+  "height_m": 8.96,
+  "wingArea_m2": 143.26,
+  "aspectRatio": 2.1,
+  "emptyMass_kg": 25120,
+  "grossMass_kg": 68946,
+  "mtow_kg": 74900,
+  "engineCount": 4,
+  "engineThrust_kN": 277.2,
+  "engines": "4 x GE J79-GE-5A",
+  "maxSpeed_kmh": 2110,
+  "cruiseSpeed_kmh": 1010,
+  "range_km": 7600,
+  "ferryRange_km": 8830,
+  "ceiling_m": 19300,
+  "climb_ms": 40.0,
+  "wingLoading_kgm2": 481.2,
+  "airfoil": "NACA 0003.07-64 mod delta",
+  "cgFromNose_m": 13.0
+ },
+ "mass": {
+  "structure": 13000,
+  "propulsion": 5500,
+  "systems": 2000,
+  "armament": 200,
+  "equipment": 1420,
+  "fuel": 3000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.022,
+  "oswald": 0.7,
+  "CLmax": 1.1,
+  "L_Dmax": 10.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.6,
+  "height_m": 1.7,
+  "z_wing_m": -0.35,
+  "tail": "single fin + tailplane",
+  "wing": "delta wing (taper 0.06 approx)",
+  "tailType": "conventional",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 60.0,
+  "dihedral_deg": -5.0,
+  "taper": 0.06,
+  "nacelleSpanFrac": 0.35
+ },
+ "sources": [
+  {
+   "title": "Wikipedia B-58 spec block",
+   "url": "https://en.wikipedia.org/wiki/Convair_B-58_Hustler",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Delta sweep reduced to 60 deg LE with taper 0.06 in mesh",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 116 built; SAC operational units flew the type 1960-70 incl many record flights (https://en.wikipedia.org/wiki/Convair_B-58_Hustler)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25922,
+  "vertices": 12963,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 179.46,
+  "surface_area_m2": 452.723,
+  "bbox_m": [
+   28.946,
+   17.399,
+   4.271
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1582,
+  "thin_surface_padding_m": 0.3954,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8988,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "id": "a6m5",
+ "name": "Mitsubishi A6M5 Zero",
+ "short": "A6M5",
+ "era": "WWII",
+ "year": 1943,
+ "origin": "Japan",
+ "role": "Carrier fighter",
+ "archetype_note": "Lightweight carrier fighter trading armour for range and agility; clipped-wing A6M5 variant.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~10,400 built; IJN carrier and land-based service 1940-45",
+  "source_url": "https://en.wikipedia.org/wiki/Mitsubishi_A6M_Zero"
+ },
+ "published": {
+  "length_m": 9.06,
+  "span_m": 11.0,
+  "height_m": 3.05,
+  "wingArea_m2": 21.3,
+  "aspectRatio": 5.68,
+  "emptyMass_kg": 1876,
+  "grossMass_kg": 2733,
+  "mtow_kg": 2965,
+  "engineCount": 1,
+  "enginePower_kW": 840.0,
+  "engines": "1 x Nakajima Sakae 21 radial",
+  "maxSpeed_kmh": 557,
+  "cruiseSpeed_kmh": 333,
+  "range_km": 1920,
+  "ferryRange_km": 2570,
+  "ceiling_m": 11300,
+  "climb_ms": 15.0,
+  "wingLoading_kgm2": 128.4,
+  "airfoil": "Mitsubishi 118",
+  "cgFromNose_m": 3.9
+ },
+ "mass": {
+  "structure": 950,
+  "propulsion": 380,
+  "systems": 160,
+  "armament": 130,
+  "equipment": 76,
+  "fuel": 180,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.025,
+  "oswald": 0.8,
+  "CLmax": 1.5,
+  "L_Dmax": 12.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.0,
+  "height_m": 1.1,
+  "z_wing_m": 0.0,
+  "tail": "single fin + tailplane",
+  "wing": "mid tapered wing",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.5,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Mitsubishi A6M Zero spec block",
+   "url": "https://en.wikipedia.org/wiki/Mitsubishi_A6M_Zero",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~10,400 built; IJN carrier and land-based service 1940-45 (https://en.wikipedia.org/wiki/Mitsubishi_A6M_Zero)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25932,
+  "vertices": 12968,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 9.9365,
+  "surface_area_m2": 78.386,
+  "bbox_m": [
+   9.408,
+   11.032,
+   2.408
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.056,
+  "thin_surface_padding_m": 0.14,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "id": "ju52",
+ "name": "Junkers Ju 52/3m g3e",
+ "short": "Ju 52/3m",
+ "era": "WWII",
+ "year": 1932,
+ "origin": "Germany",
+ "role": "Transport",
+ "archetype_note": "Tri-motor corrugated-skin transport; 'Tante Ju', served through the whole war.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~4,800 built; Luftwaffe transport and airlift operations 1934-45",
+  "source_url": "https://en.wikipedia.org/wiki/Junkers_Ju_52"
+ },
+ "published": {
+  "length_m": 18.9,
+  "span_m": 29.25,
+  "height_m": 6.1,
+  "wingArea_m2": 110.0,
+  "aspectRatio": 7.78,
+  "emptyMass_kg": 6500,
+  "grossMass_kg": 9200,
+  "mtow_kg": 10500,
+  "engineCount": 3,
+  "enginePower_kW": 1590.0,
+  "engines": "3 x BMW 132T radial",
+  "maxSpeed_kmh": 265,
+  "cruiseSpeed_kmh": 210,
+  "range_km": 870,
+  "ferryRange_km": 1300,
+  "ceiling_m": 5200,
+  "climb_ms": 3.0,
+  "wingLoading_kgm2": 95.5,
+  "airfoil": "Junkers corrugated wing",
+  "cgFromNose_m": 8.2
+ },
+ "mass": {
+  "structure": 3200,
+  "propulsion": 1400,
+  "systems": 450,
+  "armament": 100,
+  "equipment": 350,
+  "fuel": 1000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.048,
+  "oswald": 0.75,
+  "CLmax": 1.8,
+  "L_Dmax": 9.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.2,
+  "height_m": 2.4,
+  "z_wing_m": 0.0,
+  "tail": "single fin + tailplane",
+  "wing": "corrugated low wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 3.0,
+  "taper": 0.45,
+  "nacelleSpanFrac": 0.35
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Ju 52 spec block",
+   "url": "https://en.wikipedia.org/wiki/Junkers_Ju_52",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Third (nose) engine not modelled in generic mesh; wing nacelles only",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~4,800 built; Luftwaffe transport and airlift operations 1934-45 (https://en.wikipedia.org/wiki/Junkers_Ju_52)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25952,
+  "vertices": 12978,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 106.5844,
+  "surface_area_m2": 400.807,
+  "bbox_m": [
+   18.763,
+   29.335,
+   5.212
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1489,
+  "thin_surface_padding_m": 0.3723,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8982,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

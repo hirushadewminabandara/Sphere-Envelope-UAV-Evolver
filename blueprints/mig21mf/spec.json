@@ -1,0 +1,116 @@
+{
+ "id": "mig21mf",
+ "name": "Mikoyan-Gurevich MiG-21MF",
+ "short": "MiG-21MF",
+ "era": "Cold War",
+ "year": 1970,
+ "origin": "USSR",
+ "role": "Interceptor",
+ "archetype_note": "Tailed delta interceptor; most-produced supersonic jet, exported worldwide.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~10,700 MiG-21 family built; front-line service across 40+ air forces 1959-1990s",
+  "source_url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-21"
+ },
+ "published": {
+  "length_m": 14.5,
+  "span_m": 7.15,
+  "height_m": 4.13,
+  "wingArea_m2": 23.0,
+  "aspectRatio": 2.22,
+  "emptyMass_kg": 5350,
+  "grossMass_kg": 8250,
+  "mtow_kg": 9400,
+  "engineCount": 1,
+  "engineThrust_kN": 63.8,
+  "engines": "1 x Tumansky R-13-300",
+  "maxSpeed_kmh": 2230,
+  "cruiseSpeed_kmh": 1000,
+  "range_km": 1210,
+  "ferryRange_km": 1580,
+  "ceiling_m": 17800,
+  "climb_ms": 150.0,
+  "wingLoading_kgm2": 358.7,
+  "airfoil": "TsAGI S-12 delta",
+  "cgFromNose_m": 6.2
+ },
+ "mass": {
+  "structure": 2700,
+  "propulsion": 1100,
+  "systems": 500,
+  "armament": 300,
+  "equipment": 250,
+  "fuel": 500,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.02,
+  "oswald": 0.7,
+  "CLmax": 1.2,
+  "L_Dmax": 12.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.25,
+  "height_m": 1.35,
+  "z_wing_m": -0.15,
+  "tail": "single fin + tailplane",
+  "wing": "tailless-trailing-edge delta (approximated strongly tapered swept wing)",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 57.0,
+  "dihedral_deg": -2.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia MiG-21 spec block",
+   "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-21",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Delta planform approximated with taper 0.06 in generic mesh",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~10,700 MiG-21 family built; front-line service across 40+ air forces 1959-1990s (https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-21)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25952,
+  "vertices": 12978,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 19.8734,
+  "surface_area_m2": 92.431,
+  "bbox_m": [
+   14.31,
+   7.155,
+   2.1
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0778,
+  "thin_surface_padding_m": 0.1944,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8970,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

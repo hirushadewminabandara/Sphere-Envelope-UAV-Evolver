@@ -1,0 +1,117 @@
+{
+ "id": "tu160",
+ "name": "Tupolev Tu-160 Blackjack",
+ "short": "Tu-160",
+ "era": "Cold War",
+ "year": 1987,
+ "origin": "USSR/Russia",
+ "role": "Strategic bomber",
+ "archetype_note": "Largest and heaviest combat aircraft; variable-sweep supersonic strategic bomber.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "36 built; Soviet/Russian Long-Range Aviation 1987-present incl Syria patrols, ongoing service",
+  "source_url": "https://en.wikipedia.org/wiki/Tupolev_Tu-160"
+ },
+ "published": {
+  "length_m": 54.1,
+  "span_m": 55.7,
+  "height_m": 13.1,
+  "wingArea_m2": 360.0,
+  "aspectRatio": 8.6,
+  "emptyMass_kg": 110000,
+  "grossMass_kg": 267600,
+  "mtow_kg": 275000,
+  "engineCount": 4,
+  "engineThrust_kN": 980.8,
+  "engines": "4 x Kuznetsov NK-32",
+  "maxSpeed_kmh": 2220,
+  "cruiseSpeed_kmh": 960,
+  "range_km": 12300,
+  "ferryRange_km": 13950,
+  "ceiling_m": 16000,
+  "climb_ms": 15.0,
+  "wingLoading_kgm2": 743.6,
+  "airfoil": "Tupolev swept",
+  "cgFromNose_m": 24.0
+ },
+ "mass": {
+  "structure": 58000,
+  "propulsion": 18000,
+  "systems": 12000,
+  "armament": 400,
+  "equipment": 7600,
+  "fuel": 14000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.026,
+  "oswald": 0.8,
+  "CLmax": 1.5,
+  "L_Dmax": 13.5,
+  "note": "class-typical estimates; sweep fixed at 30 deg in mesh"
+ },
+ "body": {
+  "width_m": 3.2,
+  "height_m": 3.4,
+  "z_wing_m": -0.3,
+  "tail": "single fin + tailplane",
+  "wing": "variable-sweep wing fixed at 30 deg",
+  "tailType": "conventional",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 30.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.2,
+  "nacelleSpanFrac": 0.22
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Tu-160 spec block",
+   "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-160",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Variable sweep frozen at 30 deg",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 36 built; Soviet/Russian Long-Range Aviation 1987-present incl Syria patrols, ongoing service (https://en.wikipedia.org/wiki/Tupolev_Tu-160)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25968,
+  "vertices": 12986,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 609.5039,
+  "surface_area_m2": 1343.677,
+  "bbox_m": [
+   53.392,
+   55.713,
+   7.254
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2902,
+  "thin_surface_padding_m": 0.7254,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8992,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

@@ -1,0 +1,18 @@
+﻿{
+    "workDir":  "E:\\project 1\\Sphere-Envelope UAV Evolver\\rcs_mesh_work",
+    "resultFile":  "E:\\project 1\\Sphere-Envelope UAV Evolver\\rcs_mesh_work\\test_p38c.json",
+    "samples":  [
+                    {
+                        "angles_deg":  [
+                                           90
+                                       ],
+                        "id":  "p38",
+                        "stl":  "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\p38\\model_rcs.stl"
+                    }
+                ],
+    "frequency_GHz":  3,
+    "kaModel":  10,
+    "maxPasses":  3,
+    "timeout_s":  2400,
+    "template":  "E:\\project 1\\Sphere-Envelope UAV Evolver\\matlab\\rcs\\SphereRCS.hzn"
+}

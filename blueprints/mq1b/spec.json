@@ -1,0 +1,116 @@
+{
+ "id": "mq1b",
+ "name": "General Atomics MQ-1B Predator",
+ "short": "MQ-1B",
+ "era": "Modern",
+ "year": 1995,
+ "origin": "USA",
+ "role": "UAV",
+ "archetype_note": "Pioneering long-endurance MALE UAV; high-aspect wing, pusher propeller, V-tail twin booms.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~360 built; USAF service 1995-2018, hundreds of thousands of cumulative fleet hours",
+  "source_url": "https://en.wikipedia.org/wiki/General_Atomics_MQ-1_Predator"
+ },
+ "published": {
+  "length_m": 8.14,
+  "span_m": 14.83,
+  "height_m": 2.1,
+  "wingArea_m2": 11.5,
+  "aspectRatio": 19.1,
+  "emptyMass_kg": 512,
+  "grossMass_kg": 1020,
+  "mtow_kg": 1020,
+  "engineCount": 1,
+  "enginePower_kW": 86.0,
+  "engines": "1 x Rotax 914F (pusher)",
+  "maxSpeed_kmh": 217,
+  "cruiseSpeed_kmh": 135,
+  "range_km": 726,
+  "ferryRange_km": 1105,
+  "ceiling_m": 7620,
+  "climb_ms": 3.0,
+  "wingLoading_kgm2": 88.7,
+  "airfoil": "GA high-lift (est)",
+  "cgFromNose_m": 3.6
+ },
+ "mass": {
+  "structure": 180,
+  "propulsion": 60,
+  "systems": 100,
+  "armament": 22,
+  "equipment": 100,
+  "fuel": 50,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.85,
+  "CLmax": 1.6,
+  "L_Dmax": 16.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 0.7,
+  "height_m": 0.75,
+  "z_wing_m": 0.15,
+  "tail": "V-tail on twin booms (approximated)",
+  "wing": "very high-aspect high wing",
+  "tailType": "twin_boom",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 2.0,
+  "taper": 0.4
+ },
+ "sources": [
+  {
+   "title": "Wikipedia MQ-1 spec block",
+   "url": "https://en.wikipedia.org/wiki/General_Atomics_MQ-1_Predator",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Pusher propeller modelled at nose in generic mesh; V-tail simplified",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~360 built; USAF service 1995-2018, hundreds of thousands of cumulative fleet hours (https://en.wikipedia.org/wiki/General_Atomics_MQ-1_Predator)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 18844,
+  "vertices": 9424,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 4.695,
+  "surface_area_m2": 47.136,
+  "bbox_m": [
+   8.531,
+   14.873,
+   1.585
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0755,
+  "thin_surface_padding_m": 0.1887,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8984,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

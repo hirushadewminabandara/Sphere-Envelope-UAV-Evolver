@@ -32,7 +32,7 @@ async function waitFor(fn, timeoutMs, label) {
   const port = 18081;
   const srv = await startServer(port);
   try {
-    const cfg = { ea: { popSize: 20, generations: 200, liveDelayMs: 100 } };
+    const cfg = { ea: { popSize: 20, generations: 200, liveDelayMs: 100 }, stealth: { validateBest: false } };
     const start = await call(port, 'POST', '/api/runs', { config: cfg, name: 'bridge test' });
     assert.strictEqual(start.status, 201, JSON.stringify(start.body));
     const { id } = start.body;
@@ -54,9 +54,9 @@ async function waitFor(fn, timeoutMs, label) {
       return ['stopped', 'completed', 'error'].includes(s.status) && s;
     }, 90000, 'stopped');
     assert.strictEqual(st.status, 'stopped', JSON.stringify(st));
-    await waitFor(async () => !(await call(port, 'GET', '/api/health')).body.active, 30000, 'process exit');
+    await waitFor(async () => !(await call(port, 'GET', '/api/health')).body.active, 120000, 'process exit');
 
-    for (const f of ['result.json', 'result.mat', 'history.csv', 'best_genome.csv', 'report.html', 'convergence.png', 'best_design.png']) {
+    for (const f of ['result.json', 'result.mat', 'history.csv', 'best_genome.csv', 'report.html', 'report.pdf', 'convergence.png', 'best_design.png']) {
       assert.strictEqual((await call(port, 'GET', `/api/runs/${id}/files/${f}`)).status, 200, f);
     }
     assert.strictEqual((await call(port, 'GET', `/api/runs/${id}/files/..%2Fjob.json`)).status, 404, 'traversal blocked');

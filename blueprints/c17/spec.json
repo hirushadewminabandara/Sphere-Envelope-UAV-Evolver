@@ -1,0 +1,116 @@
+{
+ "id": "c17",
+ "name": "Boeing C-17 Globemaster III",
+ "short": "C-17",
+ "era": "Modern",
+ "year": 1995,
+ "origin": "USA",
+ "role": "Strategic transport",
+ "archetype_note": "Four-engine T-tail strategic/tactical airlifter with blown flaps; backbone of Western airlift.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "279 built; USAF and 8 partner fleets 1995-present, extremely high annual utilisation",
+  "source_url": "https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III"
+ },
+ "published": {
+  "length_m": 53.04,
+  "span_m": 51.81,
+  "height_m": 16.79,
+  "wingArea_m2": 353.0,
+  "aspectRatio": 7.6,
+  "emptyMass_kg": 125645,
+  "grossMass_kg": 265350,
+  "mtow_kg": 265350,
+  "engineCount": 4,
+  "engineThrust_kN": 722.4,
+  "engines": "4 x P&W F117-PW-100",
+  "maxSpeed_kmh": 830,
+  "cruiseSpeed_kmh": 830,
+  "range_km": 4482,
+  "ferryRange_km": 10390,
+  "ceiling_m": 13700,
+  "climb_ms": 13.0,
+  "wingLoading_kgm2": 751.7,
+  "airfoil": "Boeing supercritical",
+  "cgFromNose_m": 23.0
+ },
+ "mass": {
+  "structure": 63000,
+  "propulsion": 18000,
+  "systems": 12000,
+  "armament": 0,
+  "equipment": 12645,
+  "fuel": 20000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.03,
+  "oswald": 0.8,
+  "CLmax": 2.2,
+  "L_Dmax": 13.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 5.4,
+  "height_m": 4.6,
+  "z_wing_m": 0.4,
+  "tail": "T-tail",
+  "wing": "25-deg swept shoulder wing",
+  "tailType": "t_tail",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 25.0,
+  "dihedral_deg": 4.5,
+  "taper": 0.3,
+  "nacelleSpanFrac": 0.25
+ },
+ "sources": [
+  {
+   "title": "Wikipedia C-17 spec block",
+   "url": "https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 279 built; USAF and 8 partner fleets 1995-present, extremely high annual utilisation (https://en.wikipedia.org/wiki/Boeing_C-17_Globemaster_III)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25952,
+  "vertices": 12980,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 1016.8405,
+  "surface_area_m2": 1573.163,
+  "bbox_m": [
+   52.346,
+   52.061,
+   10.242
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2845,
+  "thin_surface_padding_m": 0.7112,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8996,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

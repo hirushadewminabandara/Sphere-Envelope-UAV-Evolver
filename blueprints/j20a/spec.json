@@ -1,0 +1,117 @@
+{
+ "id": "j20a",
+ "name": "Chengdu J-20A Mighty Dragon",
+ "short": "J-20A",
+ "era": "Modern",
+ "year": 2017,
+ "origin": "China",
+ "role": "Stealth fighter",
+ "archetype_note": "Chinese fifth-generation canard-delta stealth fighter; canards and LERX (fixed in mesh).",
+ "flightHours": {
+  "hours": null,
+  "evidence": "In PLAAF service since 2017 with growing numbers; type in daily operations, public hour totals unavailable",
+  "source_url": "https://en.wikipedia.org/wiki/Chengdu_J-20"
+ },
+ "published": {
+  "length_m": 20.3,
+  "span_m": 13.5,
+  "height_m": 4.45,
+  "wingArea_m2": 73.0,
+  "aspectRatio": 2.5,
+  "emptyMass_kg": 19391,
+  "grossMass_kg": 32000,
+  "mtow_kg": 37000,
+  "engineCount": 2,
+  "engineThrust_kN": 270.0,
+  "engines": "2 x WS-10C (est)",
+  "maxSpeed_kmh": 2100,
+  "cruiseSpeed_kmh": 1000,
+  "range_km": 4500,
+  "ferryRange_km": 5500,
+  "ceiling_m": 20000,
+  "climb_ms": 250.0,
+  "wingLoading_kgm2": 438.4,
+  "airfoil": "CAC low-observable",
+  "cgFromNose_m": 8.8
+ },
+ "mass": {
+  "structure": 9700,
+  "propulsion": 3600,
+  "systems": 1800,
+  "armament": 200,
+  "equipment": 2091,
+  "fuel": 2000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.021,
+  "oswald": 0.74,
+  "CLmax": 1.35,
+  "L_Dmax": 11.5,
+  "note": "estimates: limited public data for this type"
+ },
+ "body": {
+  "width_m": 2.4,
+  "height_m": 1.8,
+  "z_wing_m": -0.3,
+  "tail": "canted twin fins (single fin approximated)",
+  "wing": "swept mid wing",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 45.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia J-20 spec block",
+   "url": "https://en.wikipedia.org/wiki/Chengdu_J-20",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Many values are public estimates (marked est)",
+  "Canards not modelled; twin fins simplified",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: In PLAAF service since 2017 with growing numbers; type in daily operations, public hour totals unavailable (https://en.wikipedia.org/wiki/Chengdu_J-20)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25904,
+  "vertices": 12954,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 83.1628,
+  "surface_area_m2": 253.011,
+  "bbox_m": [
+   20.034,
+   13.501,
+   3.593
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1089,
+  "thin_surface_padding_m": 0.2722,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8992,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

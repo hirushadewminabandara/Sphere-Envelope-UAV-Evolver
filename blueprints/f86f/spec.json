@@ -1,0 +1,115 @@
+{
+ "id": "f86f",
+ "name": "North American F-86F Sabre",
+ "short": "F-86F",
+ "era": "Early Cold War",
+ "year": 1953,
+ "origin": "USA",
+ "role": "Fighter",
+ "archetype_note": "First swept-wing Western jet fighter; MiG-alley veteran of Korea.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~9,800 built; USAF Korea and NATO service 1949-60s, high sortie totals",
+  "source_url": "https://en.wikipedia.org/wiki/North_American_F-86_Sabre"
+ },
+ "published": {
+  "length_m": 11.45,
+  "span_m": 11.31,
+  "height_m": 4.5,
+  "wingArea_m2": 26.75,
+  "aspectRatio": 4.78,
+  "emptyMass_kg": 5046,
+  "grossMass_kg": 7310,
+  "mtow_kg": 8234,
+  "engineCount": 1,
+  "engineThrust_kN": 26.3,
+  "engines": "1 x GE J47-GE-27",
+  "maxSpeed_kmh": 1105,
+  "cruiseSpeed_kmh": 870,
+  "range_km": 1200,
+  "ferryRange_km": 2030,
+  "ceiling_m": 15000,
+  "climb_ms": 35.0,
+  "wingLoading_kgm2": 273.3,
+  "airfoil": "NACA 0009.5-64 (mod)",
+  "cgFromNose_m": 4.9
+ },
+ "mass": {
+  "structure": 2500,
+  "propulsion": 900,
+  "systems": 500,
+  "armament": 400,
+  "equipment": 246,
+  "fuel": 500,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.02,
+  "oswald": 0.8,
+  "CLmax": 1.3,
+  "L_Dmax": 13.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.2,
+  "height_m": 1.3,
+  "z_wing_m": -0.2,
+  "tail": "single fin + all-moving tailplane",
+  "wing": "35-deg swept low wing",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 35.0,
+  "dihedral_deg": -2.0,
+  "taper": 0.3
+ },
+ "sources": [
+  {
+   "title": "Wikipedia F-86 Sabre spec block",
+   "url": "https://en.wikipedia.org/wiki/North_American_F-86_Sabre",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~9,800 built; USAF Korea and NATO service 1949-60s, high sortie totals (https://en.wikipedia.org/wiki/North_American_F-86_Sabre)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25922,
+  "vertices": 12963,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 16.0172,
+  "surface_area_m2": 100.386,
+  "bbox_m": [
+   11.362,
+   11.3,
+   2.825
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0614,
+  "thin_surface_padding_m": 0.1535,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8996,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

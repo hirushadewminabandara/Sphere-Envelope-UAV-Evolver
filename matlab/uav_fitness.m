@@ -9,6 +9,8 @@ function [f, perf, info] = uav_fitness(X, cfg)
 g = uav_decode(X, cfg);
 perf = uav_performance(g, cfg.mission, cfg.vehicleModel);
 m = cfg.mission; w = cfg.weights; os = cfg.fitness.overshootFactor;
+if ~isfield(cfg, 'stealth') || isempty(cfg.stealth), cfg.stealth = uav_rcs_defaults(); end
+st = cfg.stealth;
 
 metrics = {'altitude', 'altitude_m'; 'range', 'range_km'; 'speed', 'speed_ms'; ...
            'payload', 'payload_kg'; 'endurance', 'endurance_h'};
@@ -17,6 +19,15 @@ for k = 1:size(metrics, 1)
     d = (perf.(metrics{k, 2}) - m.(metrics{k, 2})) ./ m.(metrics{k, 2});
     dev(:, k) = w.(metrics{k, 1}) .* (max(-d, 0) + os .* max(d, 0));
 end
+
+% ---- Stealth: monostatic RCS at the requested band and aspect angles ----
+% The surrogate is fast and deterministic; Hertzon is never called here.
+[rcsLin, rcsDb, rcsInfo] = uav_rcs_predict(g, st);
+targetLin = 10^(st.targetRCS_dBsm / 10);
+stealthDev = st.weight .* mean(max(0, (rcsLin - targetLin) ./ max(targetLin, eps)), 2);
+dev = [dev, stealthDev];
+perf.rcs_dBsm = mean(rcsDb, 2);
+perf.rcsMax_dBsm = max(rcsDb, [], 2);
 
 viol = [ ...
     perf.cannotFly, ...                                                                 % cannot fly at all
@@ -31,8 +42,15 @@ massTerm = cfg.fitness.massWeight .* perf.grossMass_kg ./ m.maxGrossMass_kg;
 f = sum(dev, 2) + cfg.fitness.penaltyWeight .* sum(viol, 2) + massTerm;
 f(~isfinite(f)) = 1e12;
 
-info.metricNames = metrics(:, 1)';
+info.metricNames = [metrics(:, 1)', {'stealth'}];
 info.deviation = dev;
 info.violationNames = [{'cannotFly', 'thickness', 'thrustToWeight', 'grossMass', 'stability'}, perf.extraViolationNames];
 info.violation = viol;
+info.rcs_dBsm = rcsDb;
+info.rcs_lin = rcsLin;
+info.rcsAspects_deg = rcsInfo.angles_deg;
+info.stealthDeviation = stealthDev;
+info.stealthTarget_dBsm = st.targetRCS_dBsm;
+info.stealthSource = rcsInfo.source;
+info.rcsModel = rcsInfo.model;
 end

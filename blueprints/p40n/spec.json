@@ -1,0 +1,115 @@
+{
+ "id": "p40n",
+ "name": "Curtiss P-40N Warhawk",
+ "short": "P-40N",
+ "era": "WWII",
+ "year": 1943,
+ "origin": "USA",
+ "role": "Fighter",
+ "archetype_note": "Weight-reduced late P-40; Allison V-12, widely exported, AVG/flying-tigers lineage.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~13,700 P-40 built; USAAF and Allied service 1941-45",
+  "source_url": "https://en.wikipedia.org/wiki/Curtiss_P-40_Warhawk"
+ },
+ "published": {
+  "length_m": 9.66,
+  "span_m": 11.38,
+  "height_m": 3.76,
+  "wingArea_m2": 21.92,
+  "aspectRatio": 5.91,
+  "emptyMass_kg": 2860,
+  "grossMass_kg": 4014,
+  "mtow_kg": 4470,
+  "engineCount": 1,
+  "enginePower_kW": 895.0,
+  "engines": "1 x Allison V-1710-81",
+  "maxSpeed_kmh": 578,
+  "cruiseSpeed_kmh": 435,
+  "range_km": 1200,
+  "ferryRange_km": 2100,
+  "ceiling_m": 9500,
+  "climb_ms": 9.2,
+  "wingLoading_kgm2": 183.1,
+  "airfoil": "NACA 23015 (est)",
+  "cgFromNose_m": 4.2
+ },
+ "mass": {
+  "structure": 1450,
+  "propulsion": 530,
+  "systems": 230,
+  "armament": 230,
+  "equipment": 130,
+  "fuel": 290,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.03,
+  "oswald": 0.77,
+  "CLmax": 1.5,
+  "L_Dmax": 10.8,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.05,
+  "height_m": 1.15,
+  "z_wing_m": -0.1,
+  "tail": "single fin + tailplane",
+  "wing": "low tapered wing",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Curtiss P-40 spec block",
+   "url": "https://en.wikipedia.org/wiki/Curtiss_P-40_Warhawk",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~13,700 P-40 built; USAAF and Allied service 1941-45 (https://en.wikipedia.org/wiki/Curtiss_P-40_Warhawk)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25922,
+  "vertices": 12963,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 10.9949,
+  "surface_area_m2": 82.242,
+  "bbox_m": [
+   10.081,
+   11.413,
+   2.607
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0579,
+  "thin_surface_padding_m": 0.1448,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8996,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

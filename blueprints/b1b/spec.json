@@ -1,0 +1,116 @@
+{
+ "id": "b1b",
+ "name": "Rockwell B-1B Lancer",
+ "short": "B-1B",
+ "era": "Cold War",
+ "year": 1986,
+ "origin": "USA",
+ "role": "Strategic bomber",
+ "archetype_note": "Variable-sweep supersonic heavy bomber; blended neck, four engine nacelle pairs near the wing root.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "100 built; USAF service 1986-present incl Desert Storm, Enduring Freedom, Iraq",
+  "source_url": "https://en.wikipedia.org/wiki/Rockwell_B-1_Lancer"
+ },
+ "published": {
+  "length_m": 44.81,
+  "span_m": 41.67,
+  "height_m": 10.36,
+  "wingArea_m2": 181.2,
+  "aspectRatio": 9.6,
+  "emptyMass_kg": 87100,
+  "grossMass_kg": 148000,
+  "mtow_kg": 216363,
+  "engineCount": 4,
+  "engineThrust_kN": 546.4,
+  "engines": "4 x GE F101-GE-102",
+  "maxSpeed_kmh": 1530,
+  "cruiseSpeed_kmh": 1000,
+  "range_km": 9400,
+  "ferryRange_km": 11998,
+  "ceiling_m": 18000,
+  "climb_ms": 20.0,
+  "wingLoading_kgm2": 817.0,
+  "airfoil": "Rockwell transonic",
+  "cgFromNose_m": 20.0
+ },
+ "mass": {
+  "structure": 45000,
+  "propulsion": 14000,
+  "systems": 10000,
+  "armament": 500,
+  "equipment": 10600,
+  "fuel": 7000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.026,
+  "oswald": 0.8,
+  "CLmax": 1.5,
+  "L_Dmax": 13.5,
+  "note": "class-typical estimates; sweep fixed at 30 deg in mesh"
+ },
+ "body": {
+  "width_m": 3.0,
+  "height_m": 3.0,
+  "z_wing_m": -0.3,
+  "tail": "single fin + tailplane",
+  "wing": "variable-sweep wing fixed at 30 deg",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 30.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.15
+ },
+ "sources": [
+  {
+   "title": "Wikipedia B-1 spec block",
+   "url": "https://en.wikipedia.org/wiki/Rockwell_B-1_Lancer",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Variable sweep frozen at 30 deg",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 100 built; USAF service 1986-present incl Desert Storm, Enduring Freedom, Iraq (https://en.wikipedia.org/wiki/Rockwell_B-1_Lancer)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25992,
+  "vertices": 12998,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 328.2436,
+  "surface_area_m2": 783.749,
+  "bbox_m": [
+   44.223,
+   41.82,
+   6.489
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2403,
+  "thin_surface_padding_m": 0.6009,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8986,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

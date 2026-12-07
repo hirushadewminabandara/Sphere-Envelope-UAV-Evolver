@@ -1,0 +1,116 @@
+{
+ "id": "b29a",
+ "name": "Boeing B-29A Superfortress",
+ "short": "B-29A",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "USA",
+ "role": "Strategic bomber",
+ "archetype_note": "Pressurised long-range strategic bomber; remote-controlled turrets, wingspan over 43 m.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~3,900 built; XX Bomber Command and Twentieth Air Force flew the type intensively 1944-45",
+  "source_url": "https://en.wikipedia.org/wiki/Boeing_B-29_Superfortress"
+ },
+ "published": {
+  "length_m": 30.18,
+  "span_m": 43.05,
+  "height_m": 8.46,
+  "wingArea_m2": 161.27,
+  "aspectRatio": 11.49,
+  "emptyMass_kg": 33800,
+  "grossMass_kg": 54000,
+  "mtow_kg": 60560,
+  "engineCount": 4,
+  "enginePower_kW": 6560.0,
+  "engines": "4 x Wright R-3350-57 Cyclone",
+  "maxSpeed_kmh": 574,
+  "cruiseSpeed_kmh": 540,
+  "range_km": 5230,
+  "ferryRange_km": 9000,
+  "ceiling_m": 10200,
+  "climb_ms": 4.5,
+  "wingLoading_kgm2": 334.8,
+  "airfoil": "Boeing 117",
+  "cgFromNose_m": 13.5
+ },
+ "mass": {
+  "structure": 17500,
+  "propulsion": 7200,
+  "systems": 2800,
+  "armament": 900,
+  "equipment": 1700,
+  "fuel": 3700,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg; bomb load counted in gross"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.82,
+  "CLmax": 1.7,
+  "L_Dmax": 14.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 3.2,
+  "height_m": 3.4,
+  "z_wing_m": 0.0,
+  "tail": "single fin + tailplane",
+  "wing": "high-aspect mid wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.35,
+  "nacelleSpanFrac": 0.32
+ },
+ "sources": [
+  {
+   "title": "Wikipedia B-29 Superfortress spec block",
+   "url": "https://en.wikipedia.org/wiki/Boeing_B-29_Superfortress",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~3,900 built; XX Bomber Command and Twentieth Air Force flew the type intensively 1944-45 (https://en.wikipedia.org/wiki/Boeing_B-29_Superfortress)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25968,
+  "vertices": 12986,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 285.2823,
+  "surface_area_m2": 714.094,
+  "bbox_m": [
+   30.025,
+   43.175,
+   7.89
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2192,
+  "thin_surface_padding_m": 0.5479,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8978,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

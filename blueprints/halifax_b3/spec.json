@@ -1,0 +1,117 @@
+{
+ "id": "halifax_b3",
+ "name": "Handley Page Halifax B.III",
+ "short": "Halifax B.III",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "UK",
+ "role": "Heavy bomber",
+ "archetype_note": "Second RAF heavy; oval fuselage, Hercules radials from the Mk III on.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~6,100 built; RAF Bomber Command operational 1941-45",
+  "source_url": "https://en.wikipedia.org/wiki/Handley_Page_Halifax"
+ },
+ "published": {
+  "length_m": 21.82,
+  "span_m": 31.75,
+  "height_m": 7.01,
+  "wingArea_m2": 118.4,
+  "aspectRatio": 8.51,
+  "emptyMass_kg": 17345,
+  "grossMass_kg": 26308,
+  "mtow_kg": 30000,
+  "engineCount": 4,
+  "enginePower_kW": 4860.0,
+  "engines": "4 x Bristol Hercules XVI radial",
+  "maxSpeed_kmh": 454,
+  "cruiseSpeed_kmh": 320,
+  "range_km": 2660,
+  "ferryRange_km": 3900,
+  "ceiling_m": 7315,
+  "climb_ms": 4.0,
+  "wingLoading_kgm2": 222.2,
+  "airfoil": "RAE 104 (est)",
+  "cgFromNose_m": 9.8
+ },
+ "mass": {
+  "structure": 9100,
+  "propulsion": 3700,
+  "systems": 1350,
+  "armament": 450,
+  "equipment": 945,
+  "fuel": 1800,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.033,
+  "oswald": 0.8,
+  "CLmax": 1.7,
+  "L_Dmax": 12.8,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.5,
+  "height_m": 2.9,
+  "z_wing_m": 0.0,
+  "tail": "twin fins + tailplane (approximated single fin)",
+  "wing": "mid wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 6.0,
+  "taper": 0.4,
+  "nacelleSpanFrac": 0.33
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Halifax spec block",
+   "url": "https://en.wikipedia.org/wiki/Handley_Page_Halifax",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Twin fins simplified to single fin",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~6,100 built; RAF Bomber Command operational 1941-45 (https://en.wikipedia.org/wiki/Handley_Page_Halifax)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25953,
+  "vertices": 12988,
+  "watertight": false,
+  "winding_consistent": true,
+  "volume_m3": -147.5039,
+  "surface_area_m2": 474.781,
+  "bbox_m": [
+   21.659,
+   31.681,
+   6.546
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1616,
+  "thin_surface_padding_m": 0.4041,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8991,
+  "rcs_watertight": false,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

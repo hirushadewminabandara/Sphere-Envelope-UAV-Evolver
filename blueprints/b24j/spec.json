@@ -1,0 +1,117 @@
+{
+ "id": "b24j",
+ "name": "Consolidated B-24J Liberator",
+ "short": "B-24J",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "USA",
+ "role": "Heavy bomber",
+ "archetype_note": "High-aspect Davis wing, twin fin-and-rudder; most-produced US bomber of the war.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~18,500 built; USAAF/USN service 1942-45 with enormous operational sortie totals",
+  "source_url": "https://en.wikipedia.org/wiki/Consolidated_B-24_Liberator"
+ },
+ "published": {
+  "length_m": 20.47,
+  "span_m": 33.53,
+  "height_m": 5.49,
+  "wingArea_m2": 97.36,
+  "aspectRatio": 11.55,
+  "emptyMass_kg": 11725,
+  "grossMass_kg": 25200,
+  "mtow_kg": 29500,
+  "engineCount": 4,
+  "enginePower_kW": 3580.0,
+  "engines": "4 x P&W R-1830-65 Twin Wasp",
+  "maxSpeed_kmh": 467,
+  "cruiseSpeed_kmh": 349,
+  "range_km": 3380,
+  "ferryRange_km": 5460,
+  "ceiling_m": 8500,
+  "climb_ms": 4.2,
+  "wingLoading_kgm2": 258.8,
+  "airfoil": "Consolidated Davis",
+  "cgFromNose_m": 9.2
+ },
+ "mass": {
+  "structure": 6200,
+  "propulsion": 2600,
+  "systems": 900,
+  "armament": 500,
+  "equipment": 525,
+  "fuel": 1000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg; bomb load counted in gross"
+ },
+ "aero": {
+  "Cd0": 0.03,
+  "oswald": 0.8,
+  "CLmax": 1.6,
+  "L_Dmax": 13.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.2,
+  "height_m": 2.4,
+  "z_wing_m": -0.2,
+  "tail": "twin fins + tailplane (approximated single fin in mesh)",
+  "wing": "high-aspect shoulder wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 2.0,
+  "taper": 0.4,
+  "nacelleSpanFrac": 0.35
+ },
+ "sources": [
+  {
+   "title": "Wikipedia B-24 Liberator spec block",
+   "url": "https://en.wikipedia.org/wiki/Consolidated_B-24_Liberator",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Twin fins simplified to single fin in generic mesh",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~18,500 built; USAAF/USN service 1942-45 with enormous operational sortie totals (https://en.wikipedia.org/wiki/Consolidated_B-24_Liberator)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25982,
+  "vertices": 13004,
+  "watertight": false,
+  "winding_consistent": true,
+  "volume_m3": -108.3223,
+  "surface_area_m2": 390.345,
+  "bbox_m": [
+   20.313,
+   33.628,
+   5.036
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1707,
+  "thin_surface_padding_m": 0.4267,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8989,
+  "rcs_watertight": false,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}
