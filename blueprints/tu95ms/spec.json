@@ -1,0 +1,117 @@
+{
+ "id": "tu95ms",
+ "name": "Tupolev Tu-95MS Bear-H",
+ "short": "Tu-95MS",
+ "era": "Cold War",
+ "year": 1981,
+ "origin": "USSR",
+ "role": "Strategic bomber",
+ "archetype_note": "Turboprop strategic bomber with distinctive swept wings and contra-rotating propellers; still in service.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~500 Tu-95 family built; Soviet/Russian long-range aviation 1956-present, continuous patrol flying",
+  "source_url": "https://en.wikipedia.org/wiki/Tupolev_Tu-95"
+ },
+ "published": {
+  "length_m": 49.0,
+  "span_m": 50.04,
+  "height_m": 12.12,
+  "wingArea_m2": 289.0,
+  "aspectRatio": 8.67,
+  "emptyMass_kg": 90000,
+  "grossMass_kg": 171000,
+  "mtow_kg": 188000,
+  "engineCount": 4,
+  "enginePower_kW": 44000.0,
+  "engines": "4 x Kuznetsov NK-12MV turboprops (contra-rotating)",
+  "maxSpeed_kmh": 925,
+  "cruiseSpeed_kmh": 710,
+  "range_km": 10500,
+  "ferryRange_km": 15000,
+  "ceiling_m": 12000,
+  "climb_ms": 10.0,
+  "wingLoading_kgm2": 591.7,
+  "airfoil": "Tupolev swept root",
+  "cgFromNose_m": 22.0
+ },
+ "mass": {
+  "structure": 45000,
+  "propulsion": 11000,
+  "systems": 10000,
+  "armament": 500,
+  "equipment": 13000,
+  "fuel": 10500,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.03,
+  "oswald": 0.8,
+  "CLmax": 1.6,
+  "L_Dmax": 14.0,
+  "note": "class-typical estimates; contra-props not modelled"
+ },
+ "body": {
+  "width_m": 2.9,
+  "height_m": 3.0,
+  "z_wing_m": -0.3,
+  "tail": "single fin + tailplane",
+  "wing": "35-deg swept shoulder wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 35.0,
+  "dihedral_deg": 4.0,
+  "taper": 0.25,
+  "nacelleSpanFrac": 0.28
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Tu-95 spec block",
+   "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-95",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Contra-rotating propellers modelled as simple spinners",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~500 Tu-95 family built; Soviet/Russian long-range aviation 1956-present, continuous patrol flying (https://en.wikipedia.org/wiki/Tupolev_Tu-95)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25950,
+  "vertices": 12981,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 470.8567,
+  "surface_area_m2": 1141.79,
+  "bbox_m": [
+   48.359,
+   50.198,
+   7.359
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2628,
+  "thin_surface_padding_m": 0.657,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8992,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

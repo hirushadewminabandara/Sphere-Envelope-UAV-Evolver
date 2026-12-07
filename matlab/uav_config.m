@@ -38,7 +38,12 @@ if ~isempty(override)
             cfg.genes(k).ub = double(g(i).ub);
         end
     end
+    if isfield(override, 'stealth') && ~isempty(override.stealth)
+        cfg.stealth = mergeStealth(cfg.stealth, override.stealth);
+    end
 end
+if ~isfield(cfg, 'stealth') || isempty(cfg.stealth), cfg.stealth = uav_rcs_defaults(); end
+cfg.stealth = mergeStealth(uav_rcs_defaults(), cfg.stealth);
 
 validate(cfg);
 cfg.lb = [cfg.genes.lb];
@@ -50,8 +55,80 @@ if isfield(override, 'seedDesigns') && ~isempty(override.seedDesigns)
     cfg.seedDesigns = cellstr(string(override.seedDesigns(:)'));
 end
 [cfg.seedGenomes, cfg.seedInfo] = uav_seed_designs(cfg, cfg.seedDesigns);
+
+% ---- Historical blueprint seeds (4-7 designs, injected before the random
+% individuals of generation 1).  The default list lives in defaults.json and
+% can be overridden per run by the UI; "all" selects every catalog entry.
+if isfield(cfg, 'seedBlueprints') && ~isempty(cfg.seedBlueprints)
+    bpIds = cellstr(string(cfg.seedBlueprints(:)'));
+else
+    bpIds = {};
+end
+if isfield(override, 'seedBlueprints')
+    if isempty(override.seedBlueprints)
+        bpIds = {};
+    else
+        bpIds = cellstr(string(override.seedBlueprints(:)'));
+    end
+end
+if numel(bpIds) == 1 && any(strcmpi(bpIds{1}, {'all', '*'}))
+    bpIds = {'all'};
+end
+% The blueprint catalogue is encoded in the 13-gene airship genome. A fixed-wing
+% run has a different gene set, so refuse to mix the two rather than silently
+% building a mis-sized seed matrix.
+if ~strcmp(cfg.vehicleModel, 'airship') && ~isempty(bpIds)
+    warning('uav:blueprint:model', ...
+        'Blueprint seeds use the airship genome; ignoring %d blueprint seed(s) for vehicle model "%s".', ...
+        numel(bpIds), cfg.vehicleModel);
+    bpIds = {};
+end
+cfg.seedBlueprints = bpIds;
+if ~isempty(bpIds)
+    [bx, binfo] = uav_blueprint_genomes(cfg, bpIds);
+    cfg.seedGenomes = [bx; cfg.seedGenomes];
+    cfg.seedInfo = [binfo; cfg.seedInfo];
+end
+
+% ---- Blueprint seed (section 4): decode the user's aircraft into the genome ----
+cfg.blueprint = struct('file', '', 'label', '', 'report', []);
+if isfield(override, 'blueprint') && ~isempty(override.blueprint)
+    b = override.blueprint;
+    if isfield(b, 'file') && ~isempty(b.file), cfg.blueprint.file = char(b.file); end
+    if isfield(b, 'label') && ~isempty(b.label), cfg.blueprint.label = char(b.label); end
+end
+if ~isempty(cfg.blueprint.file)
+    if ~isfile(cfg.blueprint.file)
+        error('uav:blueprint', 'Blueprint file not found: %s', cfg.blueprint.file);
+    end
+    [bx, brep] = uav_blueprint_decode(cfg.blueprint.file, cfg, cfg.blueprint.label);
+    cfg.blueprint.report = brep;
+    label = brep.name;
+    cfg.seedGenomes = [bx; cfg.seedGenomes];
+    si = struct('id', 'blueprint', 'name', label, 'clipped', {brep.clipped}, ...
+        'published', struct(), 'notes', brep.summary);
+    cfg.seedInfo = [si; cfg.seedInfo];
+end
 if size(cfg.seedGenomes, 1) > cfg.ea.popSize
     error('uav:config', 'More seed designs (%d) than population size (%d).', size(cfg.seedGenomes, 1), cfg.ea.popSize);
+end
+end
+
+function s = mergeStealth(s, src)
+% Merge stealth fields from a JSON struct (arrays and strings included).
+f = {'enabled', 'frequency_GHz', 'band', 'weight', 'targetRCS_dBsm', ...
+     'surrogateFile', 'doeSamples', 'kaModel', 'useHertzon', 'validateBest', 'hertzonPython'};
+for k = 1:numel(f)
+    if isfield(src, f{k}) && ~isempty(src.(f{k})), s.(f{k}) = src.(f{k}); end
+end
+if isfield(src, 'aspectAngles_deg') && ~isempty(src.aspectAngles_deg)
+    s.aspectAngles_deg = double(src.aspectAngles_deg(:)');
+end
+if isfield(src, 'aspectLabels') && ~isempty(src.aspectLabels)
+    s.aspectLabels = cellstr(string(src.aspectLabels(:)'));
+end
+if numel(s.aspectAngles_deg) ~= numel(s.aspectLabels)
+    s.aspectLabels = arrayfun(@(a) sprintf('%g deg', a), s.aspectAngles_deg, 'UniformOutput', false);
 end
 end
 
@@ -100,6 +177,19 @@ end
 mustRange(cfg.fitness.overshootFactor, 'overshootFactor', 0, 100);
 mustRange(cfg.fitness.penaltyWeight, 'penaltyWeight', 0, 1e9);
 mustRange(cfg.fitness.massWeight, 'massWeight', 0, 1e6);
+
+s = cfg.stealth;
+mustRange(s.frequency_GHz, 'stealth.frequency_GHz', 0.001, 100);
+mustRange(s.weight, 'stealth.weight', 0, 1e6);
+mustRange(s.targetRCS_dBsm, 'stealth.targetRCS_dBsm', -100, 60);
+mustInt(s.doeSamples, 'stealth.doeSamples', 4, 200);
+mustRange(s.kaModel, 'stealth.kaModel', 0.4, 40);
+if isempty(s.aspectAngles_deg) || any(~isfinite(s.aspectAngles_deg)) || any(s.aspectAngles_deg < 0 | s.aspectAngles_deg > 180)
+    error('uav:config', 'stealth.aspectAngles_deg must be one or more angles in [0, 180].');
+end
+if ~ischar(s.surrogateFile) && ~isstring(s.surrogateFile)
+    error('uav:config', 'stealth.surrogateFile must be a path string.');
+end
 end
 
 function mustRange(v, name, lo, hi)

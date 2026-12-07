@@ -1,0 +1,116 @@
+{
+ "id": "tb3",
+ "name": "Bayraktar TB3",
+ "short": "TB3",
+ "era": "Modern",
+ "year": 2023,
+ "origin": "Turkey",
+ "role": "Shipboard MALE UAV",
+ "archetype_note": "Folding-wing shipboard development of the TB2 for the TCG Anadolu amphibious carrier.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "User-provided: 10,000+ documented fleet flight hours; carrier trials on TCG Anadolu 2024",
+  "source_url": "https://en.wikipedia.org/wiki/Bayraktar_TB3"
+ },
+ "published": {
+  "length_m": 8.35,
+  "span_m": 14.0,
+  "height_m": 2.6,
+  "wingArea_m2": 12.5,
+  "aspectRatio": 15.7,
+  "emptyMass_kg": 700,
+  "grossMass_kg": 950,
+  "mtow_kg": 950,
+  "engineCount": 1,
+  "enginePower_kW": 125.0,
+  "engines": "1 x TEI PD170 turbodiesel (pusher)",
+  "maxSpeed_kmh": 260,
+  "cruiseSpeed_kmh": 150,
+  "range_km": 3000,
+  "ferryRange_km": 4000,
+  "ceiling_m": 9144,
+  "climb_ms": 5.0,
+  "wingLoading_kgm2": 76.0,
+  "airfoil": "Baykar high-lift (est)",
+  "cgFromNose_m": 3.5
+ },
+ "mass": {
+  "structure": 240,
+  "propulsion": 60,
+  "systems": 100,
+  "armament": 0,
+  "equipment": 120,
+  "fuel": 180,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.03,
+  "oswald": 0.85,
+  "CLmax": 1.6,
+  "L_Dmax": 15.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 0.6,
+  "height_m": 0.65,
+  "z_wing_m": 0.15,
+  "tail": "V-tail on twin booms (approximated)",
+  "wing": "very high-aspect high wing (folding not modelled)",
+  "tailType": "twin_boom",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 2.0,
+  "taper": 0.35
+ },
+ "sources": [
+  {
+   "title": "Wikipedia TB3 spec block",
+   "url": "https://en.wikipedia.org/wiki/Bayraktar_TB3",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Folding wings fixed extended in mesh; pusher prop at nose",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: User-provided: 10,000+ documented fleet flight hours; carrier trials on TCG Anadolu 2024 (https://en.wikipedia.org/wiki/Bayraktar_TB3)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 21108,
+  "vertices": 10556,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 4.305,
+  "surface_area_m2": 47.551,
+  "bbox_m": [
+   8.695,
+   14.041,
+   1.425
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0713,
+  "thin_surface_padding_m": 0.1782,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8980,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

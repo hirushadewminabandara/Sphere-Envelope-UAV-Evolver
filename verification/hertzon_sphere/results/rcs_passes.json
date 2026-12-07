@@ -1,0 +1,49 @@
+{
+ "Infinite Sphere1": [
+  {
+   "pass": 1,
+   "freq": [
+    999999999.9999999
+   ],
+   "MonostaticRCSTheta": [
+    0.04510227375245692
+   ],
+   "MonostaticRCSPhi": [
+    1.7876849738807716e-05
+   ],
+   "MonostaticRCSTotal": [
+    0.04512015060219573
+   ]
+  },
+  {
+   "pass": 2,
+   "freq": [
+    999999999.9999999
+   ],
+   "MonostaticRCSTheta": [
+    0.04130028471618264
+   ],
+   "MonostaticRCSPhi": [
+    3.535127494579234e-05
+   ],
+   "MonostaticRCSTotal": [
+    0.04133563599112843
+   ]
+  },
+  {
+   "pass": 3,
+   "freq": [
+    999999999.9999999
+   ],
+   "MonostaticRCSTheta": [
+    0.044336308042867395
+   ],
+   "MonostaticRCSPhi": [
+    4.458083000584612e-06
+   ],
+   "MonostaticRCSTotal": [
+    0.04434076612586798
+   ]
+  }
+ ]
+}

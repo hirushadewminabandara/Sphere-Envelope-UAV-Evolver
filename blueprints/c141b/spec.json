@@ -1,0 +1,116 @@
+{
+ "id": "c141b",
+ "name": "Lockheed C-141B Starlifter",
+ "short": "C-141B",
+ "era": "Cold War",
+ "year": 1982,
+ "origin": "USA",
+ "role": "Strategic transport",
+ "archetype_note": "First jet strategic airlifter; B-model with fuselage plug, T-tail and four TF33s.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "285 built; USAF Military Airlift Command 1965-2006 incl Vietnam and Gulf ops",
+  "source_url": "https://en.wikipedia.org/wiki/Lockheed_C-141_Starlifter"
+ },
+ "published": {
+  "length_m": 51.29,
+  "span_m": 48.74,
+  "height_m": 11.96,
+  "wingArea_m2": 299.9,
+  "aspectRatio": 7.92,
+  "emptyMass_kg": 62000,
+  "grossMass_kg": 104000,
+  "mtow_kg": 155180,
+  "engineCount": 4,
+  "engineThrust_kN": 373.6,
+  "engines": "4 x P&W TF33-P-7",
+  "maxSpeed_kmh": 912,
+  "cruiseSpeed_kmh": 796,
+  "range_km": 4180,
+  "ferryRange_km": 5472,
+  "ceiling_m": 12700,
+  "climb_ms": 6.0,
+  "wingLoading_kgm2": 517.5,
+  "airfoil": "NACA 64A-series",
+  "cgFromNose_m": 22.0
+ },
+ "mass": {
+  "structure": 32000,
+  "propulsion": 10000,
+  "systems": 6000,
+  "armament": 0,
+  "equipment": 6000,
+  "fuel": 8000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.8,
+  "CLmax": 1.7,
+  "L_Dmax": 14.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 3.4,
+  "height_m": 3.6,
+  "z_wing_m": 0.3,
+  "tail": "T-tail",
+  "wing": "25-deg swept shoulder wing",
+  "tailType": "t_tail",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 25.0,
+  "dihedral_deg": 6.0,
+  "taper": 0.3,
+  "nacelleSpanFrac": 0.25
+ },
+ "sources": [
+  {
+   "title": "Wikipedia C-141 spec block",
+   "url": "https://en.wikipedia.org/wiki/Lockheed_C-141_Starlifter",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 285 built; USAF Military Airlift Command 1965-2006 incl Vietnam and Gulf ops (https://en.wikipedia.org/wiki/Lockheed_C-141_Starlifter)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25952,
+  "vertices": 12980,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 592.8102,
+  "surface_area_m2": 1250.861,
+  "bbox_m": [
+   50.619,
+   48.968,
+   8.803
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2751,
+  "thin_surface_padding_m": 0.6878,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8986,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

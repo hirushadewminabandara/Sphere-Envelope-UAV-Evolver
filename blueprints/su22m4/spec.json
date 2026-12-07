@@ -1,0 +1,116 @@
+{
+ "id": "su22m4",
+ "name": "Sukhoi Su-22M4 Fitter-K",
+ "short": "Su-22M4",
+ "era": "Cold War",
+ "year": 1984,
+ "origin": "USSR",
+ "role": "Strike",
+ "archetype_note": "Variable-sweep export version of the Su-17; Warsaw Pact and export ground-attack workhorse.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~2,900 Su-17/22 family built; service across 20+ air forces 1970s-2000s",
+  "source_url": "https://en.wikipedia.org/wiki/Sukhoi_Su-17"
+ },
+ "published": {
+  "length_m": 19.03,
+  "span_m": 13.68,
+  "height_m": 4.88,
+  "wingArea_m2": 38.8,
+  "aspectRatio": 4.83,
+  "emptyMass_kg": 11000,
+  "grossMass_kg": 16500,
+  "mtow_kg": 19500,
+  "engineCount": 1,
+  "engineThrust_kN": 112.8,
+  "engines": "1 x Lyulka R-29B",
+  "maxSpeed_kmh": 1860,
+  "cruiseSpeed_kmh": 1000,
+  "range_km": 1100,
+  "ferryRange_km": 2300,
+  "ceiling_m": 14200,
+  "climb_ms": 120.0,
+  "wingLoading_kgm2": 425.3,
+  "airfoil": "TsAGI swept",
+  "cgFromNose_m": 8.6
+ },
+ "mass": {
+  "structure": 5400,
+  "propulsion": 2100,
+  "systems": 950,
+  "armament": 350,
+  "equipment": 800,
+  "fuel": 1400,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.025,
+  "oswald": 0.75,
+  "CLmax": 1.3,
+  "L_Dmax": 11.5,
+  "note": "class-typical estimates; sweep fixed at 30 deg in mesh"
+ },
+ "body": {
+  "width_m": 1.5,
+  "height_m": 1.6,
+  "z_wing_m": -0.25,
+  "tail": "single fin + tailplane",
+  "wing": "variable-sweep wing fixed at 30 deg",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 30.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.2
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Su-17/22 spec block",
+   "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-17",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Variable sweep frozen at 30 deg",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~2,900 Su-17/22 family built; service across 20+ air forces 1970s-2000s (https://en.wikipedia.org/wiki/Sukhoi_Su-17)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25954,
+  "vertices": 12979,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 38.5892,
+  "surface_area_m2": 166.061,
+  "bbox_m": [
+   18.781,
+   13.677,
+   3.47
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1021,
+  "thin_surface_padding_m": 0.2552,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8988,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

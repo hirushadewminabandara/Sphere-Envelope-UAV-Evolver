@@ -32,4 +32,20 @@ s.geometry = geo;
 s.performance = rmfield(perf, {'extraViolation', 'extraViolationNames'});
 s.deviation = cell2struct(num2cell(info.deviation), info.metricNames, 2);
 s.violation = cell2struct(num2cell(info.violation), info.violationNames, 2);
+
+% Stealth result of this design (fast surrogate, never FEM in the EA loop).
+if isfield(info, 'rcs_dBsm')
+    s.stealth = struct('angles_deg', info.rcsAspects_deg, ...
+        'rcs_dBsm', info.rcs_dBsm(1, :), ...
+        'rcs_m2', info.rcs_lin(1, :), ...
+        'target_dBsm', info.stealthTarget_dBsm, ...
+        'weight', cfg.stealth.weight, ...
+        'source', info.stealthSource);
+    if isfield(info, 'rcsModel') && isfield(info.rcsModel, 'r2Cv') && ~isempty(info.rcsModel.r2Cv)
+        s.stealth.surrogate_r2_cv = info.rcsModel.r2Cv;
+        s.stealth.surrogate_rmse_cv_db = info.rcsModel.rmseCvDb;
+        s.stealth.surrogate_r2_train = info.rcsModel.r2Train;
+        s.stealth.surrogate_validation_method = info.rcsModel.validationMethod;
+    end
+end
 end

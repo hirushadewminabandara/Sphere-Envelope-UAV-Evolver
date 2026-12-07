@@ -1,0 +1,116 @@
+{
+ "id": "mig25rb",
+ "name": "Mikoyan-Gurevich MiG-25RB",
+ "short": "MiG-25RB",
+ "era": "Cold War",
+ "year": 1970,
+ "origin": "USSR",
+ "role": "Recon/strike",
+ "archetype_note": "Mach 2.8+ steel-structure interceptor/recon Foxbat; twin canted fins, massive intakes.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~1,200 MiG-25 family built; Soviet service incl reconnaissance and export 1970s-90s",
+  "source_url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-25"
+ },
+ "published": {
+  "length_m": 19.75,
+  "span_m": 14.02,
+  "height_m": 6.1,
+  "wingArea_m2": 61.4,
+  "aspectRatio": 3.2,
+  "emptyMass_kg": 20000,
+  "grossMass_kg": 36720,
+  "mtow_kg": 41200,
+  "engineCount": 2,
+  "engineThrust_kN": 200.2,
+  "engines": "2 x Tumansky R-15B-300",
+  "maxSpeed_kmh": 3000,
+  "cruiseSpeed_kmh": 1400,
+  "range_km": 1635,
+  "ferryRange_km": 2130,
+  "ceiling_m": 20700,
+  "climb_ms": 208.0,
+  "wingLoading_kgm2": 598.0,
+  "airfoil": "TsAGI swept",
+  "cgFromNose_m": 8.6
+ },
+ "mass": {
+  "structure": 10000,
+  "propulsion": 4000,
+  "systems": 1800,
+  "armament": 0,
+  "equipment": 1700,
+  "fuel": 2500,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.026,
+  "oswald": 0.72,
+  "CLmax": 1.2,
+  "L_Dmax": 11.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.0,
+  "height_m": 1.9,
+  "z_wing_m": -0.3,
+  "tail": "canted twin fins (approximated single fin)",
+  "wing": "swept low wing with large tip rails",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 42.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia MiG-25 spec block",
+   "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-25",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Twin canted fins simplified to single fin",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~1,200 MiG-25 family built; Soviet service incl reconnaissance and export 1970s-90s (https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-25)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25934,
+  "vertices": 12969,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 67.5739,
+  "surface_area_m2": 227.654,
+  "bbox_m": [
+   19.491,
+   13.983,
+   3.708
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1059,
+  "thin_surface_padding_m": 0.2648,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8990,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "id": "la7",
+ "name": "Lavochkin La-7",
+ "short": "La-7",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "USSR",
+ "role": "Fighter",
+ "archetype_note": "All-metal development of the La-5; high power-to-weight low-altitude fighter.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~5,700 built; VVS service from 1944",
+  "source_url": "https://en.wikipedia.org/wiki/Lavochkin_La-7"
+ },
+ "published": {
+  "length_m": 8.64,
+  "span_m": 9.68,
+  "height_m": 2.54,
+  "wingArea_m2": 17.59,
+  "aspectRatio": 5.33,
+  "emptyMass_kg": 2605,
+  "grossMass_kg": 3405,
+  "mtow_kg": 3640,
+  "engineCount": 1,
+  "enginePower_kW": 1360.0,
+  "engines": "1 x Shvetsov ASh-82FN radial",
+  "maxSpeed_kmh": 661,
+  "cruiseSpeed_kmh": 550,
+  "range_km": 635,
+  "ferryRange_km": 955,
+  "ceiling_m": 10450,
+  "climb_ms": 16.7,
+  "wingLoading_kgm2": 193.6,
+  "airfoil": "Lavochkin type (est)",
+  "cgFromNose_m": 3.7
+ },
+ "mass": {
+  "structure": 1350,
+  "propulsion": 520,
+  "systems": 200,
+  "armament": 180,
+  "equipment": 105,
+  "fuel": 250,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.78,
+  "CLmax": 1.5,
+  "L_Dmax": 11.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.0,
+  "height_m": 1.1,
+  "z_wing_m": -0.05,
+  "tail": "single fin + tailplane",
+  "wing": "low tapered wing",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Lavochkin La-7 spec block",
+   "url": "https://en.wikipedia.org/wiki/Lavochkin_La-7",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~5,700 built; VVS service from 1944 (https://en.wikipedia.org/wiki/Lavochkin_La-7)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25913,
+  "vertices": 12966,
+  "watertight": false,
+  "winding_consistent": true,
+  "volume_m3": -8.4848,
+  "surface_area_m2": 66.575,
+  "bbox_m": [
+   9.018,
+   9.708,
+   2.292
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0493,
+  "thin_surface_padding_m": 0.1232,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8987,
+  "rcs_watertight": false,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

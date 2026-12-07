@@ -1,0 +1,116 @@
+{
+ "id": "c130h",
+ "name": "Lockheed C-130H Hercules",
+ "short": "C-130H",
+ "era": "Cold War",
+ "year": 1964,
+ "origin": "USA",
+ "role": "Tactical transport",
+ "archetype_note": "Quadruple-turboprop tactical airlifter; longest continuous production run of any military aircraft.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~2,500 built; USAF and 60+ nations, six decades of continuous operations",
+  "source_url": "https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules"
+ },
+ "published": {
+  "length_m": 29.79,
+  "span_m": 40.41,
+  "height_m": 11.66,
+  "wingArea_m2": 162.12,
+  "aspectRatio": 10.07,
+  "emptyMass_kg": 34685,
+  "grossMass_kg": 70300,
+  "mtow_kg": 79380,
+  "engineCount": 4,
+  "enginePower_kW": 14648.0,
+  "engines": "4 x Allison T56-A-15 turboprops",
+  "maxSpeed_kmh": 617,
+  "cruiseSpeed_kmh": 540,
+  "range_km": 3800,
+  "ferryRange_km": 7876,
+  "ceiling_m": 10058,
+  "climb_ms": 6.3,
+  "wingLoading_kgm2": 434.1,
+  "airfoil": "NACA 64A318",
+  "cgFromNose_m": 13.0
+ },
+ "mass": {
+  "structure": 17000,
+  "propulsion": 6000,
+  "systems": 3500,
+  "armament": 0,
+  "equipment": 4185,
+  "fuel": 4000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.032,
+  "oswald": 0.8,
+  "CLmax": 1.9,
+  "L_Dmax": 13.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 3.1,
+  "height_m": 3.2,
+  "z_wing_m": 0.35,
+  "tail": "single fin + tailplane",
+  "wing": "high shoulder wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 2.5,
+  "taper": 0.4,
+  "nacelleSpanFrac": 0.33
+ },
+ "sources": [
+  {
+   "title": "Wikipedia C-130 spec block",
+   "url": "https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~2,500 built; USAF and 60+ nations, six decades of continuous operations (https://en.wikipedia.org/wiki/Lockheed_C-130_Hercules)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25952,
+  "vertices": 12978,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 262.3214,
+  "surface_area_m2": 674.312,
+  "bbox_m": [
+   29.418,
+   40.528,
+   6.995
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2057,
+  "thin_surface_padding_m": 0.5143,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8990,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

@@ -24,10 +24,16 @@ if isfield(hooks, 'resume') && ~isempty(hooks.resume)
     t0 = tic; tPrev = s.elapsed;
 else
     rng(ea.seed, 'twister');
-    pop = lb + rand(N, nv) .* (ub - lb);
     nSeed = 0;
     if isfield(cfg, 'seedGenomes'), nSeed = size(cfg.seedGenomes, 1); end
-    pop(1:nSeed, :) = cfg.seedGenomes(1:nSeed, :);   % after rand(): RNG stream unchanged
+    if nSeed >= N
+        % Fully history-seeded population: generation 0 consists only of the
+        % blueprint genomes (spec: no random individuals when seeds fill N).
+        pop = cfg.seedGenomes(1:N, :);
+    else
+        pop = lb + rand(N, nv) .* (ub - lb);
+        pop(1:nSeed, :) = cfg.seedGenomes(1:nSeed, :);   % after rand(): RNG stream unchanged
+    end
     gen0 = 1; hist = zeros(0, 5); t0 = tic; tPrev = 0;
 end
 seedRank = [];
@@ -50,6 +56,12 @@ for gen = gen0:G
     stats = struct('gen', gen, 'best', f(1), 'mean', mean(f), 'std', std(f), ...
                    'diversity', diversity, 'elapsed', tPrev + toc(t0));
     hist(gen, :) = [gen f(1) stats.mean stats.std diversity];
+    % The live UI needs the full design each generation, but the RCS polar
+    % view is refreshed at a lower rate (every 10 generations) as specified.
+    stats.rcsEvery = 10;
+    stats.includeRcs = (gen == 1 || mod(gen, 10) == 0 || gen == G);
+    stats.stealth = struct('angles_deg', cfg.stealth.aspectAngles_deg, ...
+        'target_dBsm', cfg.stealth.targetRCS_dBsm, 'weight', cfg.stealth.weight);
     if isfield(hooks, 'onGeneration'), hooks.onGeneration(gen, stats, pop, f); end
 
     cmd = 'run';

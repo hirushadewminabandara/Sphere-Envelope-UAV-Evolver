@@ -1,0 +1,116 @@
+{
+ "id": "li2",
+ "name": "Lisunov Li-2",
+ "short": "Li-2",
+ "era": "WWII",
+ "year": 1939,
+ "origin": "USSR",
+ "role": "Transport",
+ "archetype_note": "Soviet licence-built DC-3 with rear cargo door and minor airframe changes.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~2,700 built; Aeroflot and VVS transport service 1940s-1950s",
+  "source_url": "https://en.wikipedia.org/wiki/Lisunov_Li-2"
+ },
+ "published": {
+  "length_m": 19.65,
+  "span_m": 28.81,
+  "height_m": 5.2,
+  "wingArea_m2": 91.7,
+  "aspectRatio": 9.05,
+  "emptyMass_kg": 7680,
+  "grossMass_kg": 10720,
+  "mtow_kg": 10900,
+  "engineCount": 2,
+  "enginePower_kW": 1260.0,
+  "engines": "2 x Shvetsov M-62IR radial",
+  "maxSpeed_kmh": 325,
+  "cruiseSpeed_kmh": 240,
+  "range_km": 2500,
+  "ferryRange_km": 3100,
+  "ceiling_m": 5650,
+  "climb_ms": 3.4,
+  "wingLoading_kgm2": 116.9,
+  "airfoil": "NACA 22115/22118 (DC-3)",
+  "cgFromNose_m": 8.5
+ },
+ "mass": {
+  "structure": 3800,
+  "propulsion": 1450,
+  "systems": 530,
+  "armament": 0,
+  "equipment": 400,
+  "fuel": 800,
+  "payload": 700,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.033,
+  "oswald": 0.8,
+  "CLmax": 1.7,
+  "L_Dmax": 12.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.35,
+  "height_m": 2.6,
+  "z_wing_m": 0.0,
+  "tail": "single fin + tailplane",
+  "wing": "low wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 4.0,
+  "taper": 0.4,
+  "nacelleSpanFrac": 0.33
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Li-2 spec block",
+   "url": "https://en.wikipedia.org/wiki/Lisunov_Li-2",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~2,700 built; Aeroflot and VVS transport service 1940s-1950s (https://en.wikipedia.org/wiki/Lisunov_Li-2)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25964,
+  "vertices": 12995,
+  "watertight": false,
+  "winding_consistent": true,
+  "volume_m3": -105.4099,
+  "surface_area_m2": 363.641,
+  "bbox_m": [
+   19.507,
+   28.894,
+   4.767
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1467,
+  "thin_surface_padding_m": 0.3667,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": false,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "id": "tu16",
+ "name": "Tupolev Tu-16 Badger-A",
+ "short": "Tu-16",
+ "era": "Early Cold War",
+ "year": 1954,
+ "origin": "USSR",
+ "role": "Medium bomber",
+ "archetype_note": "Swept-wing jet medium bomber; basis for many Chinese Xian copies and special-mission variants.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~1,500 built; Soviet Long-Range Aviation and export fleets 1954-1990s",
+  "source_url": "https://en.wikipedia.org/wiki/Tupolev_Tu-16"
+ },
+ "published": {
+  "length_m": 34.8,
+  "span_m": 32.99,
+  "height_m": 10.36,
+  "wingArea_m2": 162.7,
+  "aspectRatio": 6.69,
+  "emptyMass_kg": 37200,
+  "grossMass_kg": 75800,
+  "mtow_kg": 79000,
+  "engineCount": 2,
+  "engineThrust_kN": 186.4,
+  "engines": "2 x Mikulin RD-3M",
+  "maxSpeed_kmh": 1050,
+  "cruiseSpeed_kmh": 770,
+  "range_km": 7200,
+  "ferryRange_km": 9200,
+  "ceiling_m": 12800,
+  "climb_ms": 15.0,
+  "wingLoading_kgm2": 465.9,
+  "airfoil": "Tupolev swept root",
+  "cgFromNose_m": 15.5
+ },
+ "mass": {
+  "structure": 19000,
+  "propulsion": 7000,
+  "systems": 3800,
+  "armament": 400,
+  "equipment": 3500,
+  "fuel": 3500,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.8,
+  "CLmax": 1.6,
+  "L_Dmax": 13.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.6,
+  "height_m": 2.8,
+  "z_wing_m": -0.3,
+  "tail": "single fin + tailplane",
+  "wing": "35-deg swept mid wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 35.0,
+  "dihedral_deg": 4.0,
+  "taper": 0.25,
+  "nacelleSpanFrac": 0.22
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Tu-16 spec block",
+   "url": "https://en.wikipedia.org/wiki/Tupolev_Tu-16",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Wing-root engines approximated as close-in pods",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~1,500 built; Soviet Long-Range Aviation and export fleets 1954-1990s (https://en.wikipedia.org/wiki/Tupolev_Tu-16)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25934,
+  "vertices": 12969,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 237.6109,
+  "surface_area_m2": 648.89,
+  "bbox_m": [
+   34.344,
+   33.038,
+   6.346
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1867,
+  "thin_surface_padding_m": 0.4666,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8982,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "id": "u2r",
+ "name": "Lockheed U-2R",
+ "short": "U-2R",
+ "era": "Cold War",
+ "year": 1967,
+ "origin": "USA",
+ "role": "Reconnaissance",
+ "archetype_note": "Extreme-aspect-ratio glider-like spyplane; still operational today.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~86 built; USAF/CIA operations 1956-present, continuous service over 60 years",
+  "source_url": "https://en.wikipedia.org/wiki/Lockheed_U-2"
+ },
+ "published": {
+  "length_m": 19.13,
+  "span_m": 31.39,
+  "height_m": 4.88,
+  "wingArea_m2": 92.9,
+  "aspectRatio": 10.6,
+  "emptyMass_kg": 7258,
+  "grossMass_kg": 18000,
+  "mtow_kg": 18600,
+  "engineCount": 1,
+  "engineThrust_kN": 76.0,
+  "engines": "1 x P&W J75-P-13B",
+  "maxSpeed_kmh": 821,
+  "cruiseSpeed_kmh": 690,
+  "range_km": 5500,
+  "ferryRange_km": 10600,
+  "ceiling_m": 21300,
+  "climb_ms": 20.0,
+  "wingLoading_kgm2": 193.8,
+  "airfoil": "NACA 64A409",
+  "cgFromNose_m": 8.4
+ },
+ "mass": {
+  "structure": 3600,
+  "propulsion": 1300,
+  "systems": 700,
+  "armament": 0,
+  "equipment": 658,
+  "fuel": 1000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.018,
+  "oswald": 0.85,
+  "CLmax": 1.5,
+  "L_Dmax": 20.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.0,
+  "height_m": 1.1,
+  "z_wing_m": 0.0,
+  "tail": "single fin + tailplane (real tail is a low tailbike; approximated)",
+  "wing": "very high-aspect mid wing",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 3.0,
+  "taper": 0.15
+ },
+ "sources": [
+  {
+   "title": "Wikipedia U-2 spec block",
+   "url": "https://en.wikipedia.org/wiki/Lockheed_U-2",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Bicycle undercarriage simplified to conventional layout",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~86 built; USAF/CIA operations 1956-present, continuous service over 60 years (https://en.wikipedia.org/wiki/Lockheed_U-2)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25998,
+  "vertices": 13001,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 57.277,
+  "surface_area_m2": 301.067,
+  "bbox_m": [
+   18.697,
+   31.322,
+   2.876
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1598,
+  "thin_surface_padding_m": 0.3995,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8986,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

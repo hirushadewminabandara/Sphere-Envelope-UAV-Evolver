@@ -1,0 +1,116 @@
+{
+ "id": "su7b",
+ "name": "Sukhoi Su-7B",
+ "short": "Su-7B",
+ "era": "Early Cold War",
+ "year": 1959,
+ "origin": "USSR",
+ "role": "Fighter-bomber",
+ "archetype_note": "Swept-wing Soviet tactical strike fighter; 'Fitter A', robust but short-legged.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~1,850 built; Soviet and Warsaw Pact service 1959-80s",
+  "source_url": "https://en.wikipedia.org/wiki/Sukhoi_Su-7"
+ },
+ "published": {
+  "length_m": 15.8,
+  "span_m": 9.31,
+  "height_m": 4.99,
+  "wingArea_m2": 28.0,
+  "aspectRatio": 3.1,
+  "emptyMass_kg": 8620,
+  "grossMass_kg": 13500,
+  "mtow_kg": 15210,
+  "engineCount": 1,
+  "engineThrust_kN": 94.0,
+  "engines": "1 x Lyulka AL-7F",
+  "maxSpeed_kmh": 1950,
+  "cruiseSpeed_kmh": 950,
+  "range_km": 700,
+  "ferryRange_km": 1450,
+  "ceiling_m": 17600,
+  "climb_ms": 140.0,
+  "wingLoading_kgm2": 482.1,
+  "airfoil": "TsAGI S-12",
+  "cgFromNose_m": 7.0
+ },
+ "mass": {
+  "structure": 4300,
+  "propulsion": 1600,
+  "systems": 750,
+  "armament": 300,
+  "equipment": 570,
+  "fuel": 1100,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.024,
+  "oswald": 0.72,
+  "CLmax": 1.25,
+  "L_Dmax": 11.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.4,
+  "height_m": 1.5,
+  "z_wing_m": -0.2,
+  "tail": "single fin + tailplane",
+  "wing": "60-deg swept mid wing (approximated 45 deg in mesh)",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 45.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Su-7 spec block",
+   "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-7",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Sweep reduced from 60 to 45 deg in mesh for tail clearance",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~1,850 built; Soviet and Warsaw Pact service 1959-80s (https://en.wikipedia.org/wiki/Sukhoi_Su-7)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25980,
+  "vertices": 12992,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 26.1416,
+  "surface_area_m2": 115.444,
+  "bbox_m": [
+   15.593,
+   9.237,
+   2.627
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0847,
+  "thin_surface_padding_m": 0.2119,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8992,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

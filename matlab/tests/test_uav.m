@@ -3,6 +3,7 @@ function test_uav()
 cfg = uav_config();
 cfg.ea.generations = 40;
 cfg.ea.liveDelayMs = 0;
+cfg.stealth.validateBest = false;   % the full-wave path is exercised separately
 
 % 1. Rates must sum to 100; operator counts follow the rates.
 bad = struct('ea', struct('crossoverPct', 70, 'replicationPct', 10, 'mutationPct', 25));
@@ -48,6 +49,7 @@ assert(pA.altitude_m < 15240 && pA.payload_kg < 500, 'airship loophole: zero-bat
 
 % 9. Fixed-wing model: valid config, no neutral genes, EA converges, exports work.
 cF = uav_config(struct('vehicleModel', 'fixedwing', 'mission', mpa, 'ea', struct('generations', 60, 'liveDelayMs', 0)));
+cF.stealth.validateBest = false;
 assert(numel(cF.lb) == 17 && strcmp(cF.vehicleModel, 'fixedwing'), 'fixedwing config');
 assertError(@() uav_config(struct('vehicleModel', 'rocket')), 'uav:config');
 rF = uav_ea_run(cF);
@@ -74,6 +76,8 @@ rmdir(dS, 's');
 % 7. Bridge end-to-end + exports.
 d = tempname; mkdir(d);
 job.config = struct('ea', struct('generations', 8, 'popSize', 20, 'liveDelayMs', 0));
+job.config.stealth = struct('validateBest', false);
+job.config.seedBlueprints = {};   % popSize 20 cannot hold the 100-seed default roster
 fid = fopen(fullfile(d, 'job.json'), 'w'); fprintf(fid, '%s', jsonencode(job)); fclose(fid);
 uav_bridge_run(d);
 L = splitlines(strtrim(fileread(fullfile(d, 'progress.jsonl'))));

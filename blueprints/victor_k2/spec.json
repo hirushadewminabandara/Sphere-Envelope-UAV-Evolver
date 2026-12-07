@@ -1,0 +1,117 @@
+{
+ "id": "victor_k2",
+ "name": "Handley Page Victor K.2",
+ "short": "Victor K.2",
+ "era": "Cold War",
+ "year": 1971,
+ "origin": "UK",
+ "role": "Tanker",
+ "archetype_note": "Crescent-wing V-bomber converted to tanker; distinctive T-tail and compound-sweep wing.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~86 Victor family built; RAF service 1958-1993 incl Gulf War tanking",
+  "source_url": "https://en.wikipedia.org/wiki/Handley_Page_Victor"
+ },
+ "published": {
+  "length_m": 35.05,
+  "span_m": 36.58,
+  "height_m": 9.18,
+  "wingArea_m2": 243.2,
+  "aspectRatio": 5.5,
+  "emptyMass_kg": 40000,
+  "grossMass_kg": 79400,
+  "mtow_kg": 97000,
+  "engineCount": 4,
+  "engineThrust_kN": 338.4,
+  "engines": "4 x Rolls-Royce Conway Mk 201",
+  "maxSpeed_kmh": 1009,
+  "cruiseSpeed_kmh": 925,
+  "range_km": 5700,
+  "ferryRange_km": 8100,
+  "ceiling_m": 16000,
+  "climb_ms": 15.0,
+  "wingLoading_kgm2": 326.5,
+  "airfoil": "HP compound-sweep",
+  "cgFromNose_m": 15.5
+ },
+ "mass": {
+  "structure": 20000,
+  "propulsion": 7000,
+  "systems": 3800,
+  "armament": 0,
+  "equipment": 3700,
+  "fuel": 5500,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.025,
+  "oswald": 0.78,
+  "CLmax": 1.5,
+  "L_Dmax": 13.0,
+  "note": "class-typical estimates; crescent sweep approximated constant"
+ },
+ "body": {
+  "width_m": 2.7,
+  "height_m": 2.9,
+  "z_wing_m": -0.3,
+  "tail": "T-tail",
+  "wing": "crescent mid wing (constant 40 deg sweep in mesh)",
+  "tailType": "t_tail",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 40.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.15,
+  "nacelleSpanFrac": 0.22
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Victor spec block",
+   "url": "https://en.wikipedia.org/wiki/Handley_Page_Victor",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Compound crescent sweep approximated as constant 40 deg",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~86 Victor family built; RAF service 1958-1993 incl Gulf War tanking (https://en.wikipedia.org/wiki/Handley_Page_Victor)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25934,
+  "vertices": 12971,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 336.4275,
+  "surface_area_m2": 869.527,
+  "bbox_m": [
+   34.591,
+   36.659,
+   7.144
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.188,
+  "thin_surface_padding_m": 0.47,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8998,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

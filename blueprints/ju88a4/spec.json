@@ -1,0 +1,116 @@
+{
+ "id": "ju88a4",
+ "name": "Junkers Ju 88A-4",
+ "short": "Ju 88A-4",
+ "era": "WWII",
+ "year": 1942,
+ "origin": "Germany",
+ "role": "Medium bomber",
+ "archetype_note": "Fast multirole 'flying toolbox'; very high production across bomber/night-fighter variants.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~15,000 built; Luftwaffe service on every front 1939-45",
+  "source_url": "https://en.wikipedia.org/wiki/Junkers_Ju_88"
+ },
+ "published": {
+  "length_m": 14.36,
+  "span_m": 20.08,
+  "height_m": 5.07,
+  "wingArea_m2": 54.5,
+  "aspectRatio": 7.4,
+  "emptyMass_kg": 9500,
+  "grossMass_kg": 12100,
+  "mtow_kg": 14100,
+  "engineCount": 2,
+  "enginePower_kW": 2088.0,
+  "engines": "2 x Junkers Jumo 211J",
+  "maxSpeed_kmh": 470,
+  "cruiseSpeed_kmh": 400,
+  "range_km": 1790,
+  "ferryRange_km": 2730,
+  "ceiling_m": 8200,
+  "climb_ms": 5.0,
+  "wingLoading_kgm2": 222.0,
+  "airfoil": "Junkers type (est)",
+  "cgFromNose_m": 6.2
+ },
+ "mass": {
+  "structure": 4800,
+  "propulsion": 2000,
+  "systems": 750,
+  "armament": 350,
+  "equipment": 600,
+  "fuel": 1000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.033,
+  "oswald": 0.78,
+  "CLmax": 1.7,
+  "L_Dmax": 11.8,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.9,
+  "height_m": 2.1,
+  "z_wing_m": 0.0,
+  "tail": "single fin + tailplane",
+  "wing": "mid wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 4.0,
+  "taper": 0.4,
+  "nacelleSpanFrac": 0.35
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Ju 88 spec block",
+   "url": "https://en.wikipedia.org/wiki/Junkers_Ju_88",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~15,000 built; Luftwaffe service on every front 1939-45 (https://en.wikipedia.org/wiki/Junkers_Ju_88)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25934,
+  "vertices": 12975,
+  "watertight": false,
+  "winding_consistent": true,
+  "volume_m3": -49.7119,
+  "surface_area_m2": 215.453,
+  "bbox_m": [
+   14.414,
+   20.138,
+   4.447
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1022,
+  "thin_surface_padding_m": 0.2556,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8987,
+  "rcs_watertight": false,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

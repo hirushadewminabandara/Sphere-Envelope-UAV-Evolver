@@ -1,0 +1,115 @@
+{
+ "id": "meteorf3",
+ "name": "Gloster Meteor F.3",
+ "short": "Meteor F.3",
+ "era": "WWII",
+ "year": 1945,
+ "origin": "UK",
+ "role": "Jet fighter",
+ "archetype_note": "First Allied operational jet; straight wings with podded Derwent engines.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~3,900 Meteors built; RAF operational from 1944 (V-1 intercepts) and postwar front-line service",
+  "source_url": "https://en.wikipedia.org/wiki/Gloster_Meteor"
+ },
+ "published": {
+  "length_m": 12.57,
+  "span_m": 13.11,
+  "height_m": 3.96,
+  "wingArea_m2": 34.74,
+  "aspectRatio": 4.95,
+  "emptyMass_kg": 4824,
+  "grossMass_kg": 6550,
+  "mtow_kg": 7220,
+  "engineCount": 2,
+  "engineThrust_kN": 17.8,
+  "engines": "2 x Rolls-Royce Derwent I",
+  "maxSpeed_kmh": 668,
+  "cruiseSpeed_kmh": 600,
+  "range_km": 960,
+  "ferryRange_km": 1530,
+  "ceiling_m": 12190,
+  "climb_ms": 9.0,
+  "wingLoading_kgm2": 188.5,
+  "airfoil": "RAE/NACA 16 (est)",
+  "cgFromNose_m": 5.6
+ },
+ "mass": {
+  "structure": 2400,
+  "propulsion": 950,
+  "systems": 420,
+  "armament": 350,
+  "equipment": 254,
+  "fuel": 450,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.022,
+  "oswald": 0.8,
+  "CLmax": 1.3,
+  "L_Dmax": 12.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.4,
+  "height_m": 1.4,
+  "z_wing_m": -0.15,
+  "tail": "single fin + tailplane",
+  "wing": "straight low wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.35
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Gloster Meteor spec block",
+   "url": "https://en.wikipedia.org/wiki/Gloster_Meteor",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~3,900 Meteors built; RAF operational from 1944 (V-1 intercepts) and postwar front-line service (https://en.wikipedia.org/wiki/Gloster_Meteor)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25942,
+  "vertices": 12973,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 23.8009,
+  "surface_area_m2": 130.716,
+  "bbox_m": [
+   12.405,
+   13.147,
+   3.034
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0674,
+  "thin_surface_padding_m": 0.1686,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 9000,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

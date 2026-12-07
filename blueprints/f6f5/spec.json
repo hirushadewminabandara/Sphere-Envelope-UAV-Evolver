@@ -1,0 +1,115 @@
+{
+ "id": "f6f5",
+ "name": "Grumman F6F-5 Hellcat",
+ "short": "F6F-5",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "USA",
+ "role": "Carrier fighter",
+ "archetype_note": "Carrier air-superiority fighter built around the R-2800; rugged, high production.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~12,200 built; USN carrier service 1943-45, high sortie rates",
+  "source_url": "https://en.wikipedia.org/wiki/Grumman_F6F_Hellcat"
+ },
+ "published": {
+  "length_m": 10.24,
+  "span_m": 13.06,
+  "height_m": 3.97,
+  "wingArea_m2": 31.03,
+  "aspectRatio": 5.5,
+  "emptyMass_kg": 4190,
+  "grossMass_kg": 5510,
+  "mtow_kg": 6990,
+  "engineCount": 1,
+  "enginePower_kW": 1491.0,
+  "engines": "1 x P&W R-2800-10W",
+  "maxSpeed_kmh": 622,
+  "cruiseSpeed_kmh": 500,
+  "range_km": 1745,
+  "ferryRange_km": 2540,
+  "ceiling_m": 11370,
+  "climb_ms": 14.7,
+  "wingLoading_kgm2": 177.6,
+  "airfoil": "NACA 23016",
+  "cgFromNose_m": 4.6
+ },
+ "mass": {
+  "structure": 2100,
+  "propulsion": 840,
+  "systems": 340,
+  "armament": 280,
+  "equipment": 180,
+  "fuel": 450,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.78,
+  "CLmax": 1.5,
+  "L_Dmax": 11.2,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.1,
+  "height_m": 1.15,
+  "z_wing_m": -0.1,
+  "tail": "single fin + tailplane",
+  "wing": "low tapered wing",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia F6F Hellcat spec block",
+   "url": "https://en.wikipedia.org/wiki/Grumman_F6F_Hellcat",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~12,200 built; USN carrier service 1943-45, high sortie rates (https://en.wikipedia.org/wiki/Grumman_F6F_Hellcat)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25892,
+  "vertices": 12948,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 15.1602,
+  "surface_area_m2": 109.164,
+  "bbox_m": [
+   10.571,
+   13.098,
+   2.659
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0665,
+  "thin_surface_padding_m": 0.1662,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

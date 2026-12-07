@@ -1,0 +1,114 @@
+{
+ "id": "f16",
+ "name": "General Dynamics F-16C Block 50",
+ "short": "F-16C Block 50",
+ "era": "Modern",
+ "year": 1991,
+ "origin": "USA",
+ "role": "Multirole fighter",
+ "archetype_note": "The modern multirole fighter archetype: a blended wing-body, a single large afterburning turbofan, a bubble canopy and a relaxed-static-stability layout.",
+ "published": {
+  "length_m": 15.06,
+  "span_m": 9.96,
+  "height_m": 4.88,
+  "wingArea_m2": 27.87,
+  "aspectRatio": 3.56,
+  "emptyMass_kg": 8573,
+  "grossMass_kg": 12020,
+  "mtow_kg": 19187,
+  "engineCount": 1,
+  "engineThrust_kN": 131.2,
+  "engines": "1 x General Electric F110-GE-129, 17,155 lbf dry / 29,500 lbf with afterburner (131.2 kN)",
+  "maxSpeed_kmh": 2124,
+  "cruiseSpeed_kmh": 933,
+  "range_km": 546,
+  "ferryRange_km": 4217,
+  "ceiling_m": 15240,
+  "climb_ms": 254,
+  "wingLoading_kgm2": 431.0,
+  "airfoil": "NACA 64A204",
+  "cgFromNose_m": 7.9
+ },
+ "mass": {
+  "structure": 3600,
+  "propulsion": 1700,
+  "systems": 2300,
+  "armament": 973,
+  "equipment": 0,
+  "fuel": 3175,
+  "payload": 280,
+  "note": "Empty and gross masses are published; the split is an estimate. Fuel is the 7,000 lb internal capacity. The 546 km figure is combat radius, not range."
+ },
+ "aero": {
+  "Cd0": 0.019,
+  "oswald": 0.8,
+  "CLmax": 1.3,
+  "L_Dmax": 12.0,
+  "note": "Estimated from class-typical values."
+ },
+ "body": {
+  "width_m": 1.0,
+  "height_m": 1.3,
+  "z_wing_m": -0.1,
+  "tail": "single fin, conventional tail",
+  "wing": "mid wing, cropped delta, blended wing-body"
+ },
+ "mesh": "f16",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90,
+   135,
+   180
+  ],
+  "note": "S-band comparison."
+ },
+ "sources": [
+  {
+   "title": "General Dynamics F-16 Fighting Falcon \u2014 Specifications (Block 50)",
+   "url": "https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon",
+   "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
+  },
+  {
+   "title": "NASA SP-468, Quest for Performance: The Evolution of Modern Aircraft, Appendix A",
+   "url": "https://www.hq.nasa.gov/pao/History/SP-468/app-a2.htm",
+   "license": "Public domain (NASA)"
+  }
+ ],
+ "approximations": [
+  "The blended wing-body is approximated by an ellipsoid plus a cropped-delta wing; the real blending and the ventral fins are simplified.",
+  "The bubble canopy is a smooth ellipsoid bump; the real canopy frame and gold coating are not represented.",
+  "The intake is a simple recess; the real variable-geometry intake and its diverter are omitted.",
+  "Missiles, pylons, CFTs and the gun are omitted (clean configuration)."
+ ],
+ "notes": "RCS baseline solved on the reconstructed mesh at 3 GHz.",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25952,
+  "vertices": 12978,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 16.9509,
+  "surface_area_m2": 122.908,
+  "bbox_m": [
+   15.027,
+   9.977,
+   2.868
+  ],
+  "grid": [
+   285,
+   285,
+   285
+  ],
+  "voxel_m": 0.0624,
+  "thin_surface_padding_m": 0.1559,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8990,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

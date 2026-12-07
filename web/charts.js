@@ -125,4 +125,49 @@ export class BarChart {
   }
 }
 
+/** Polar RCS plot: angle (deg) around the circle, dBsm radial. */
+export class RcsChart {
+  constructor(canvas) { this.c = canvas; this.data = null; this.opts = {}; new ResizeObserver(() => this.draw()).observe(canvas); }
+  /** set({angles:[deg], values:[dBsm], target?:dBsm, source?:string}) */
+  set(data) { this.data = data; this.draw(); }
+  draw() {
+    const { ctx, w, h } = setup(this.c);
+    if (w < P_MIN_W || !this.data) return;
+    const { angles = [], values = [], target } = this.data;
+    const cx = w / 2; const cy = h / 2 + 4; const R = Math.min(w, h) * 0.38;
+    const all = values.filter((v) => v != null && isFinite(v)).concat(target != null && isFinite(target) ? [target] : []);
+    if (!all.length) { ctx.fillStyle = css('--text-muted'); ctx.fillText('waiting for RCS…', 10, h / 2); return; }
+    let lo = Math.floor(Math.min(...all) - 2); let hi = Math.ceil(Math.max(...all) + 2);
+    if (hi - lo < 4) hi = lo + 4;
+    const rad = (db) => R * (db - lo) / (hi - lo);
+    const pt = (a, db) => { const t = (a * Math.PI) / 180; return [cx + rad(db) * Math.cos(t), cy - rad(db) * Math.sin(t)]; };
+    ctx.strokeStyle = css('--border'); ctx.fillStyle = css('--text-muted'); ctx.lineWidth = 1;
+    for (let k = 0; k <= 4; k++) {
+      const r = R * k / 4;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.stroke();
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(`${Math.round(lo + (hi - lo) * k / 4)}`, cx + r + 3, cy);
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (const a of [0, 45, 90, 135, 180, 225, 270, 315]) {
+      const [x, y] = pt(a, hi);
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
+      const [lx, ly] = pt(a, lo - (hi - lo) * 0.12);
+      ctx.fillText(`${a}°`, lx, ly);
+    }
+    if (target != null && isFinite(target)) {
+      ctx.strokeStyle = css('--danger'); ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.arc(cx, cy, rad(target), 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+    }
+    ctx.strokeStyle = css('--series-2'); ctx.lineWidth = 2; ctx.beginPath();
+    const pts = angles.map((a, i) => pt(a, values[i])).filter((p, i) => values[i] != null && isFinite(values[i]));
+    pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+    if (pts.length) { const [x, y] = pts[0]; ctx.lineTo(x, y); ctx.stroke(); }
+    ctx.fillStyle = css('--series-1');
+    pts.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 3, 0, 7); ctx.fill(); });
+    ctx.fillStyle = css('--text-secondary'); ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    const src = this.data.source ? ` · ${this.data.source}` : '';
+    ctx.fillText(`${lo}…${hi} dBsm${src}`, 8, 6);
+  }
+}
+
 export { fmt };

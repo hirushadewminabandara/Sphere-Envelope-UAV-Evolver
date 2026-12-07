@@ -14,7 +14,7 @@
     "checkpointEvery": 25
   },
   "fastMode": {
-    "popSize": 40,
+    "popSize": 100,
     "generations": 100
   },
   "vehicleModel": "airship",
@@ -270,6 +270,9 @@
       ]
     }
   },
+  "seedBlueprints": [
+    "all"
+  ],
   "mission": {
     "altitude_m": 3000,
     "range_km": 290,
@@ -292,5 +295,19 @@
     "overshootFactor": 1.0,
     "penaltyWeight": 10.0,
     "massWeight": 0.0
+  },
+  "stealth": {
+    "enabled": true,
+    "frequency_GHz": 3.0,
+    "band": "S",
+    "aspectAngles_deg": [0, 45, 90],
+    "aspectLabels": ["nose-on", "45 deg", "beam"],
+    "weight": 0.30,
+    "targetRCS_dBsm": 0.0,
+    "surrogateFile": "models/rcs_surrogate.mat",
+    "doeSamples": 12,
+    "kaModel": 8.0,
+    "useHertzon": true,
+    "validateBest": true
   }
 }

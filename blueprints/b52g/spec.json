@@ -1,0 +1,117 @@
+{
+ "id": "b52g",
+ "name": "Boeing B-52G Stratofortress",
+ "short": "B-52G",
+ "era": "Early Cold War",
+ "year": 1959,
+ "origin": "USA",
+ "role": "Strategic bomber",
+ "archetype_note": "Long-serving eight-engine strategic bomber; shortened fin and more fuel on the G, still in service today.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~193 B-52G built of 744 total; USAF Strategic Air Command service from 1959 and continuous B-52 operations ever since",
+  "source_url": "https://en.wikipedia.org/wiki/Boeing_B-52_Stratofortress"
+ },
+ "published": {
+  "length_m": 47.6,
+  "span_m": 56.42,
+  "height_m": 12.4,
+  "wingArea_m2": 370.0,
+  "aspectRatio": 8.6,
+  "emptyMass_kg": 83250,
+  "grossMass_kg": 120000,
+  "mtow_kg": 221350,
+  "engineCount": 8,
+  "engineThrust_kN": 357.6,
+  "engines": "8 x J57-P-43WB turbojets in pairs",
+  "maxSpeed_kmh": 957,
+  "cruiseSpeed_kmh": 819,
+  "range_km": 10145,
+  "ferryRange_km": 14080,
+  "ceiling_m": 14166,
+  "climb_ms": 10.0,
+  "wingLoading_kgm2": 324.3,
+  "airfoil": "Boeing 6-32 root",
+  "cgFromNose_m": 21.5
+ },
+ "mass": {
+  "structure": 42000,
+  "propulsion": 9000,
+  "systems": 9000,
+  "armament": 500,
+  "equipment": 11250,
+  "fuel": 11500,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg; weapons counted in gross"
+ },
+ "aero": {
+  "Cd0": 0.026,
+  "oswald": 0.82,
+  "CLmax": 1.7,
+  "L_Dmax": 16.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 3.2,
+  "height_m": 3.4,
+  "z_wing_m": -0.2,
+  "tail": "single fin + tailplane (G's short fin)",
+  "wing": "35-deg swept shoulder wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 35.0,
+  "dihedral_deg": 6.0,
+  "taper": 0.2,
+  "nacelleSpanFrac": 0.25
+ },
+ "sources": [
+  {
+   "title": "Wikipedia B-52 spec block",
+   "url": "https://en.wikipedia.org/wiki/Boeing_B-52_Stratofortress",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Eight engines in four pods approximated by two pod pairs",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~193 B-52G built of 744 total; USAF Strategic Air Command service from 1959 and continuous B-52 operations ever since (https://en.wikipedia.org/wiki/Boeing_B-52_Stratofortress)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25964,
+  "vertices": 12984,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 620.6721,
+  "surface_area_m2": 1384.087,
+  "bbox_m": [
+   46.818,
+   56.297,
+   9.191
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2872,
+  "thin_surface_padding_m": 0.7181,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}
