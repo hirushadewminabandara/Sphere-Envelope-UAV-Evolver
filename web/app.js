@@ -533,6 +533,12 @@ async function attachRun(id) {
 $('btnStart').onclick = async () => {
   const { cfg, errors } = readConfig();
   if (errors.length) { showBanner(`Fix the inputs first:\n• ${errors.join('\n• ')}`); return; }
+  // Locked spec section 2: generation 0 is exactly the 100 historical seeds.
+  const seedCount = Array.isArray(cfg.seedBlueprints) ? cfg.seedBlueprints.length : 0;
+  if (seedCount !== 100) {
+    showBanner(`Locked spec (section 2): the population is exactly 100 fully-seeded aircraft, zero random individuals. ${seedCount} of 100 blueprint seeds selected. Press "All" in the blueprint panel to select every seed (research ablations use config files with allowRandomFill).`);
+    return;
+  }
   if ($('fastMode').checked) {
     cfg.ea = { ...cfg.ea, ...defaults.fastMode };
     cfg.stealth.validateBest = false; // fast mode is for UI/EA testing; full-wave validation stays on for normal runs

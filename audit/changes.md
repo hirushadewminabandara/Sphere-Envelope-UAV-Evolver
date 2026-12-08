@@ -1,0 +1,85 @@
+# Audit Change Log (Phase 1, KDU IRC readiness pass)
+
+Retroactive log per the locked task decision: every change is backed up before
+modification, logged here with a reason, and re-tested with pasted evidence.
+Backups live in `audit/backups/<fix>/<path>_<timestamp>.bak`.
+Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-roster`.
+
+## C-01 | Fix 4 | Structured flightHours for the 7 hand-tuned archetypes
+
+- Files: `blueprints/catalog_source.py` (backup: `audit/backups/fix5/blueprints_catalog_source.py.20261207T205621Z.bak`), regenerated `blueprints/catalog.json`, 7x `blueprints/<id>/spec.json`, `blueprints/catalog_encoded.json`, `blueprints/docs/*` (102 pages)
+- Reason: Evidence Package section 5 disclosed the 7 archetypes had no structured `flightHours` record ("backfill pending"). Each now carries `{hours, evidence, source_url}`; mass-production types carry production counts + service span (per-type fleet hours are not published), RQ-170 marked classified.
+- Re-test evidence: `total=100  structured flightHours missing: NONE`; `wrote ... catalog_encoded.json (100 blueprints)`; docs rebuild `wrote head-on and index pages`.
+
+## C-02 | Fix 5 | Sub-100 seed selection becomes a hard error (locked spec section 2)
+
+- Files: `matlab/uav_ea_run.m`, `matlab/uav_config.m`, `server/server.js`, `web/app.js`, `server/test-bridge.js` (backups: `audit/backups/fix5/*.20261207T205621Z.bak`)
+- Reason: the UI permitted <100 seed selections and silently filled generation 0 with random individuals, violating the locked spec. Now: MATLAB raises `uav:seeds`, the server returns 400 before launch, the UI blocks Start with a banner. `cfg.allowRandomFill = true` is the research-only opt-in (Phase 3 ablations), merged explicitly in `uav_config.m` (the override merge ignores unknown keys).
+- Re-test evidence (MATLAB probe, pasted): `BLOCKED AS EXPECTED: Locked spec: population 100 requires all 100 blueprint seeds (got 3). ...` and `OPT-IN RAN: GOOD`.
+- Re-test evidence (bridge suite): `sub-100 seed start blocked OK` + `unreachable-MATLAB + seed-guard opt-in paths OK`.
+
+## C-03 | Fix 3 (part 1) | Transient-failure diagnosis overturned: non-watertight decimated meshes
+
+- Finding: 46 pool failures re-occurred at 15-34 s. Driver log: `STL shell is not closed (watertight); only closed shells can become solids`. Measured on reload: 9 of 100 `model_rcs.stl` had 11-21 boundary edges (`c47a, li2, ju88a4, he111h6, il4, b24j, lancaster_b1, halifax_b3, mq25`); all failing aircraft non-watertight, all solving aircraft watertight. Two root causes: (a) quadric decimation to 9000 faces opens holes; (b) binary STL stores float32 vertices, so vertex pairs ~1e-8 apart in float64 stop merging on reload, re-opening shells that were watertight in memory; (c) mq25 additionally had a clipped-open raw marching-cubes surface (46 boundary edges).
+- Files: `blueprints/build_blueprints.py` (new `close_boundary_loops` fan-triangulation helper; float32 pre-quantization before topology decisions; decimation ladder 9000/11000/13000/17000/none with fill-then-close at each rung; hard error if still open)
+- Rebuilt: all 9 aircraft (`--only ... --no-render`), `catalog.json`, `catalog_encoded.json`, docs.
+- Re-test evidence: reload check `FAILURES: 0` (all 9 `rcs wt=True`, `model wt=True`); ladder notes `rcs mesh watertight at target none (35414 faces)` for mq25.
+- Pending: the 45 failed jobs re-run automatically when the background pool pass ends (watcher `proc_e08a4b0d74a5`, chained, persist-on-release).
+- Extension (same fix): the pool then surfaced two MORE open meshes (`yak9`, `la7`), so the audit was extended to all 100 aircraft (both meshes): only those two remained. Rebuilt with the same patched builder (ladder fell through to no-decimation: yak9 60,616 faces, la7 63,356 faces, both reload-watertight), catalog/encoded/docs regenerated. A fully detached catch-all pass (Windows pid 9916, survives session end) sweeps every aircraft after the targeted pass; cached jobs skip.
+
+## C-03b | Fix 2 (prep) | run_rcs.py gains the convergence knobs
+
+- Files: `blueprints/run_rcs.py` (new `--lambda-target`, `--max-refinement`, passed into job JSON as `lambdaTarget`/`maxRefinement`, which `uav_rcs_mesh.py` already honours; a `<job>.rerun` sentinel forces re-solving cached non-converged results)
+- Reason: the convergence campaign must set the mesh knobs, not just raise `--passes` (default LambdaTarget makes pass 2 exceed RAM, so every default solve reports `converged: false` after pass 1).
+- Re-test: `ast.parse` clean; live use in the Fix 2 campaign.
+
+## C-06 | Fix 1 (part 1) | Kriging/GP implemented alongside the ridge surrogate
+
+- Files: `matlab/uav_rcs_fit.m` (base-MATLAB GP: SE kernel, per-fold log-marginal-likelihood grid, same leave-one-geometry-out CV; per-aspect winner selection; both score sets + GP deployment artefacts stored in the model), `matlab/uav_rcs_predict.m` (per-aspect branch: GP kernel-vector prediction vs ridge; both clipped to the DoE residual range)
+- Reason: the task spec requires a Kriging/GP surrogate. Fitting BOTH and shipping the higher-LOOCV-R2 method per aspect respects the acceptance gate (R2 > 0.7) without overclaiming; on the 12-sample DoE the GP loses everywhere, so the 30x7 rebuild decides.
+- Re-test evidence (`test_rcs_fit`): `test_rcs_fit: PASS; train R2=[0.7806 0.655 0.9879], LOOCV R2=[-0.6122 -1.7986 0.8737], LOOCV RMSE=[4.9761 3.2026 2.048] dB` (ridge metrics bit-identical to the historical values; `0 of 3 aspects ship the GP`); predict-path probe with a forced-GP model: `GP: [-50.72 -11.68 101.8]` vs `RIDGE: [-22.94 16.33 137]`, both `Hertzon-calibrated surrogate (... per-aspect ridge-or-GP residual)`.
+
+## C-07 | Overnight compute chain launched (detached, survives session end)
+
+- Files: `audit/fix_chain_stage.log` (stage log); chain script in scratch (`fix1_chain.py`, Windows pid 28840)
+- Sequence: catch-all RCS pass (pid 9916) -> surrogate backup to `audit/backups/fix1/` -> 30x7 LHS DoE rebuild via Hertzon -> EA re-run through the bridge protocol (Fix 6/7 evidence) -> convergence trio (p38/spitfire/b17, 4 passes, lambdaTarget 0.5, maxRefinement 40000) -> merge + re-encode. Progress: `audit/fix_chain_stage.log`; per-stage logs in `audit/`.
+
+## C-08 | Fix 8 | ANSYS / Abaqus installs: blocked on disk space and credentials (SPEC-CONFLICT)
+
+- Finding: the Ansys Student bundle requires about 50 GB free (ansys.com/academic/students requirements table; download portal `https://download.ansys.com/student`). Measured free space: C: roughly 21-29 GB, **E: 32 GB** - the approved install target also lacks room. The portal did not serve the zip to a non-browser client (read timeout), so the download link must be opened in a browser by the human anyway.
+- Abaqus Student: requires 3DS Academy (DS Passport) login - a human credential step; the documented Student 6.14 MCP incompatibility stands as the spec's known exception.
+- Status: no installer downloaded or installed. Nothing was changed on disk. Both items stay PARTIAL pending: about 25 GB cleanup on E: (or an external drive) for ANSYS; the 3DS login for Abaqus.
+
+## C-09 | Fix 9 | Hertzon PATH (user level, verified) + MCP registration blocked
+
+- Change: Hertzon's two directories appended to the USER PATH (HKCU) after the machine-level write was refused (`Requested registry access is not allowed` - shell not elevated; an earlier "UPDATED" print was a false positive, caught by read-back verification).
+- Re-test evidence: fresh-env `where.exe` resolves `C:\Users\ACER\AppData\Local\Programs\Hertzon\.venv\Scripts\hertzon-cli.exe` and `hertzon-mcp.exe`.
+- MCP registration PARTIAL: `hertzon-mcp.exe` exists (hertzon 0.4.12), but `hermes mcp add` cannot run (hermes CLI hangs on a Python 3.11/3.14 interpreter mismatch) and `manage_connections install` only accepts bundled-catalog entries. To close: either restart Hermes on Python 3.14 and run `hermes mcp add hertzon C:\Users\ACER\AppData\Local\Programs\Hertzon\.venv\Scripts\hertzon-mcp.exe`, or register it manually in the Hermes desktop UI.
+- Machine-PATH portion: needs one elevated command; the approved admin edit could not be applied from this shell.
+
+## C-10 | Fix 3 (part 2) | Noise-floor solves detected and excluded; round-trip-verified ladder
+
+- Finding: three aircraft (`me262a1`, `neuron`, `sr71a`) produced solves clamped at exactly -120 dBsm (sigma ~1e-15 to 1e-20 m2) at every angle - the gmsh tet mesher left zero-volume tetrahedra on all 5 re-seeds ("the solution may fail or give NaN"), so the FEM returned noise that `uav_rcs_mesh.py` clamps to 1e-12 m2. 15 result files affected.
+- Files: `blueprints/run_rcs.py` (cached-check and merge now reject sigma <= 1e-11 m2, i.e. below -110 dBsm), `blueprints/build_blueprints.py` (the decimation ladder now exports a temp STL and RELOAD-verifies it before accepting a rung: me262a1 was watertight in memory at targets 9000-17000 but re-opened on the float32 round trip; only the undecimated mesh survived).
+- Rebuilt: `me262a1` (52,200 faces, reload-watertight), `neuron` (56,548), `sr71a` (37,792) - all three verified on reload; catalog/encoded/docs regenerated.
+- Re-test evidence: `me262a1 FINAL: watertight=True faces=52200 euler=2`; ladder log `target 11000: watertight in memory but open after STL round trip; trying next target` -> `rcs mesh watertight after round trip at target none (52200 faces)`.
+- The catch-all pass re-solves all 15 garbage results automatically (their caches now fail the tightened guard).
+
+## C-04 | Bridge robustness | Stop no longer force-kills MATLAB mid-export
+
+- Files: `server/server.js` (backup: `audit/backups/fix5/server_server.js.20261207T205621Z.bak`), `matlab/uav_export_results.m` (figure block wrapped in try/catch; `report_html` skips unrendered figures)
+- Reason: bridge test exposed that a blind 120 s `STOP_KILL_MS` timer force-killed MATLAB during legitimate post-stop exports (exit code 1, bogus `error` status, exports half-written). Under solver-pool load exports take minutes. The kill now fires only when the heartbeat is stale in a non-exporting state, with a 15-minute hard cap. Exports hardened so one failed figure cannot cost the run its report or status.
+- Re-test evidence: `node test-bridge.js` full suite: `run r20261207-224317-7203: start/pause/resume/stop/downloads OK`, `test-bridge: ALL TESTS PASSED` (this run includes pause, resume, stop-at-gen-19 with exports completing, all download checks, traversal checks, the sub-100 block, and the opt-in path).
+
+## C-05 | Phase 0 | Guideline study artefacts (read-only sources)
+
+- Files created: `research/guideline_summary.md`, `research/guideline_compliance.md`; sources: 5 local PDFs (read-only), KDU IRC SOP (downloaded to scratch, never modified), live web check.
+- Key recorded discrepancies: font conflict (Cambria full paper vs Times New Roman 2026 abstract vs Cambria 2025 abstract); paper-review criteria named in the task not found in local sources (only oral/poster judging rubrics exist); no double-blind rule found; 20th IRC 2027 call not yet published. GUIDELINE-MISSING not triggered.
+
+## Pending (not yet changed)
+
+- Fix 1: LHS DoE rebuild (30 geometries x 7 aspects) + Kriging/GP vs ridge fit with the R^2 > 0.7 gate, chained behind the pool.
+- Fix 2: convergence campaign with tuned `lambdaTarget`/`maxRefinement` + raised passes (WWII trio first), pass counts recorded per aircraft.
+- Fix 6/7: export open-checks, first-50-generation reproducibility, gen-1/500/1000 fitness from the fixed run (after Fix 1).
+- Fix 8: ANSYS Student + Abaqus Student installs to E:\ (downloads pending).
+- Fix 9: Hertzon machine PATH + MCP registration.

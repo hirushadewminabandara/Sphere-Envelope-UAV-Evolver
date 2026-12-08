@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "tornado_ids",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\tornado_ids\\model_rcs.stl",
+   "bbox_m": [
+    16.77,
+    13.9,
+    3.767
+   ],
+   "r_eq_m": 4.787842029160698,
+   "scale": 0.03321848082550705,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    0.0
+   ],
+   "sigma_model_m2": [
+    0.029579141104186933
+   ],
+   "sigma_m2": [
+    26.80563039007707
+   ],
+   "rcs_dbsm": [
+    14.282
+   ],
+   "converged": false,
+   "seconds": 155.7,
+   "triangles": 8994
+  }
+ ],
+ "errors": []
+}

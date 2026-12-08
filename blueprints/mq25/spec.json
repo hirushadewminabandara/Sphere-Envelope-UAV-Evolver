@@ -90,12 +90,12 @@
  "notes": "Flight-hour evidence: Developmental flight test documented since 2019 (T1 asset); fleet hours not public (https://en.wikipedia.org/wiki/Boeing_MQ-25_Stingray)",
  "mesh_stats": {
   "file": "model.stl",
-  "triangles": 25961,
-  "vertices": 12996,
-  "watertight": false,
+  "triangles": 25990,
+  "vertices": 12997,
+  "watertight": true,
   "winding_consistent": true,
-  "volume_m3": -43.861,
-  "surface_area_m2": 212.51,
+  "volume_m3": 43.861,
+  "surface_area_m2": 213.318,
   "bbox_m": [
    15.272,
    22.967,
@@ -109,8 +109,8 @@
   "voxel_m": 0.1166,
   "thin_surface_padding_m": 0.2915,
   "rcs_file": "model_rcs.stl",
-  "rcs_triangles": 8993,
-  "rcs_watertight": false,
+  "rcs_triangles": 35414,
+  "rcs_watertight": true,
   "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
  }
 }

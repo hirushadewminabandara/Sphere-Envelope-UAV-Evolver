@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "su7b",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\su7b\\model_rcs.stl",
+   "bbox_m": [
+    15.593,
+    9.237,
+    2.627
+   ],
+   "r_eq_m": 3.616499528587047,
+   "scale": 0.04397756376961831,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    0.0
+   ],
+   "sigma_model_m2": [
+    0.0049600634812406045
+   ],
+   "sigma_m2": [
+    2.564631078394889
+   ],
+   "rcs_dbsm": [
+    4.09
+   ],
+   "converged": false,
+   "seconds": 296.6,
+   "triangles": 8992
+  }
+ ],
+ "errors": []
+}

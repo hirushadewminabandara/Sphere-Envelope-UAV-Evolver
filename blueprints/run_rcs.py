@@ -42,13 +42,17 @@ def job_path(pid, freq, ang, ka):
     return ROOT / "rcs" / f"{pid}_{freq:g}GHz_a{int(ang)}_ka{ka:g}.json"
 
 
-def run_one(pid, freq, ang, ka, max_passes, timeout):
+def run_one(pid, freq, ang, ka, max_passes, timeout, lambda_target=None, max_refinement=None):
     out = job_path(pid, freq, ang, ka)
     if out.exists():
         try:
             d = json.loads(out.read_text(encoding="utf-8"))
             s = d["samples"][0]["sigma_m2"]
-            if s and s[0] is not None:
+            # Valid solve: finite, positive, and above the solver's noise floor.
+            # uav_rcs_mesh.py clamps sigma at 1e-12 m^2 (-120 dBsm); a clamped
+            # value means the FEM produced no usable field (e.g. the tet mesher
+            # left zero-volume tetrahedra: me262a1). -110 dBsm = 1e-11 m^2.
+            if s and s[0] is not None and s[0] > 1e-11 and not out.with_suffix(".rerun").exists():
                 return pid, ang, "cached", s[0], 0.0
         except Exception:  # noqa: BLE001
             pass
@@ -59,6 +63,10 @@ def run_one(pid, freq, ang, ka, max_passes, timeout):
                timeout_s=timeout,
                samples=[dict(id=pid, stl=str(ROOT / pid / "model_rcs.stl"),
                              angles_deg=[ang])])
+    if lambda_target is not None:
+        job["lambdaTarget"] = lambda_target
+    if max_refinement is not None:
+        job["maxRefinement"] = max_refinement
     jf = work / "job.json"
     jf.write_text(json.dumps(job, indent=1), encoding="utf-8")
     t0 = time.time()
@@ -92,6 +100,10 @@ def merge(freq, ka):
                 d = json.loads(p.read_text(encoding="utf-8"))
                 s = d["samples"][0]
             except Exception:  # noqa: BLE001
+                continue
+            # Noise-floor clamp (-120 dBsm = 1e-12 m^2) means no usable FEM
+            # field; keep it out of the merged baselines.
+            if s["sigma_m2"][0] is None or s["sigma_m2"][0] <= 1e-11:
                 continue
             rows.append(dict(angle_deg=ang, sigma_m2=s["sigma_m2"][0],
                              sigma_dbsm=s["rcs_dbsm"][0], converged=s.get("converged"),
@@ -128,6 +140,10 @@ def main():
     ap.add_argument("--angles", default="0,45,90,135,180")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--passes", type=int, default=2)
+    ap.add_argument("--lambda-target", type=float, default=None,
+                    help="coarser initial mesh target (wavelengths) so adaptive pass 2 fits RAM")
+    ap.add_argument("--max-refinement", type=int, default=None,
+                    help="cap on refined mesh size so pass 2 fits RAM")
     ap.add_argument("--timeout", type=int, default=3600)
     args = ap.parse_args()
     ka = args.ka or (15.25 if args.freq < 1 else 10.0)
@@ -137,7 +153,8 @@ def main():
     print(f"{len(tasks)} jobs: freq={args.freq} GHz, ka={ka}, workers={args.workers}")
     results = []
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = {ex.submit(run_one, pid, args.freq, a, ka, args.passes, args.timeout): (pid, a)
+        futs = {ex.submit(run_one, pid, args.freq, a, ka, args.passes, args.timeout,
+                          args.lambda_target, args.max_refinement): (pid, a)
                 for pid, a in tasks}
         for i, f in enumerate(as_completed(futs), 1):
             pid, ang, state, s, dt = f.result()

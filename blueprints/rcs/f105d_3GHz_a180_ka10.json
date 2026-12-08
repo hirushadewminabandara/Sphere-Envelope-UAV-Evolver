@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "f105d",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\f105d\\model_rcs.stl",
+   "bbox_m": [
+    19.373,
+    10.634,
+    2.948
+   ],
+   "r_eq_m": 4.234304119315933,
+   "scale": 0.037561033444835724,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    180.0
+   ],
+   "sigma_model_m2": [
+    0.02587093213117799
+   ],
+   "sigma_m2": [
+    18.33736843777044
+   ],
+   "rcs_dbsm": [
+    12.633
+   ],
+   "converged": false,
+   "seconds": 241.3,
+   "triangles": 8980
+  }
+ ],
+ "errors": []
+}

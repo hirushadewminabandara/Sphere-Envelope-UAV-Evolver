@@ -31,6 +31,15 @@ else
         % blueprint genomes (spec: no random individuals when seeds fill N).
         pop = cfg.seedGenomes(1:N, :);
     else
+        % Locked spec: population 100 must be exactly the 100 blueprint seeds.
+        % A sub-100 selection silently filling with randoms violated section 2;
+        % it is now a hard error unless the caller opts in for research
+        % ablations (seeding on/off) via cfg.allowRandomFill.
+        allowFill = isfield(cfg, 'allowRandomFill') && ~isempty(cfg.allowRandomFill) && cfg.allowRandomFill;
+        if ~allowFill && N == 100
+            error('uav:seeds', ['Locked spec: population 100 requires all 100 blueprint seeds (got %d). ' ...
+                'Select the full blueprint set, or set cfg.allowRandomFill = true for research ablations.'], nSeed);
+        end
         pop = lb + rand(N, nv) .* (ub - lb);
         pop(1:nSeed, :) = cfg.seedGenomes(1:nSeed, :);   % after rand(): RNG stream unchanged
     end

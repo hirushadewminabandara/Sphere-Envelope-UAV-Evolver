@@ -95,28 +95,66 @@ for a = 1:A
     rmseCv(a) = sqrt(mean((y(:, a) - cvPred(:, a)).^2));
 end
 
+% ---- Kriging/GP comparison (base MATLAB, no toolbox) -----------------------
+% The task spec asks for a Kriging/GP surrogate.  With 31 samples in 8
+% features a GP is viable, so fit one per aspect (squared-exponential kernel,
+% isotropic length scale, hyperparameters by log-marginal-likelihood grid,
+% leave-one-geometry-out CV exactly like the ridge) and ship, per aspect,
+% whichever method has the higher LOOCV R^2.  Both scores are stored.
+gpR2Cv = zeros(1, A); gpRmseCv = zeros(1, A); gpPredCv = nan(n, A);
+gpHyp = nan(3, A);   % [ell; sf2; sn2] per aspect (fitted on all samples)
+gpAlpha = nan(n, A);
+for a = 1:A
+    Xall = X0{1}(:, idx);
+    Za = (Xall - mu) ./ sd;
+    [predCv, hyp] = uav_gp_loocv(Za, y(:, a), struct('folds', n));
+    gpPredCv(:, a) = predCv;
+    gpR2Cv(a) = 1 - sum((y(:, a) - predCv).^2) / max(sum((y(:, a) - mean(y(:, a))).^2), eps);
+    gpRmseCv(a) = sqrt(mean((y(:, a) - predCv).^2));
+    gpHyp(:, a) = hyp;
+    % Deployment fit on all samples with the selected hyperparameters.
+    [~, alphaAll] = uav_gp_fit(Za, y(:, a), hyp(1), hyp(2), hyp(3));
+    gpAlpha(:, a) = alphaAll;
+end
+useGp = gpR2Cv > r2Cv;
+method = arrayfun(@(k) string("ridge"), 1:A);
+method(useGp) = "gp";
+
 model.beta = beta;
 model.mu = mu;
 model.sd = sd;
+model.method = cellstr(method);
+model.ridgeR2Cv = r2Cv;
+model.ridgeRmseCvDb = rmseCv;
+model.gpR2Cv = gpR2Cv;
+model.gpRmseCvDb = gpRmseCv;
+model.gp = struct('Xs', (X0{1}(:, idx) - mu) ./ sd, 'alpha', gpAlpha, ...
+    'ell', gpHyp(1, :), 'sf2', gpHyp(2, :), 'sn2', gpHyp(3, :), ...
+    'residualRange', residRange);
 [~, allNames] = uav_rcs_features(uav_decode(samples(1).x, cfg), angles(1));
 model.featureNames = allNames(idx);
-% Backward-compatible headline scores now mean cross-validated quality.
+% Backward-compatible headline scores now mean cross-validated quality of the
+% SHIPPED method (ridge or GP, whichever generalises better per aspect).
 % Training scores are retained separately and must never be presented as
 % evidence that the surrogate generalises.
-model.r2 = r2Cv;
-model.rmseLog10 = rmseCv;
+r2Ship = r2Cv;   r2Ship(useGp) = gpR2Cv(useGp);
+rmseShip = rmseCv; rmseShip(useGp) = gpRmseCv(useGp);
+model.r2 = r2Ship;
+model.rmseLog10 = rmseShip;
 model.r2Train = r2Train;
 model.rmseTrainDb = rmseTrain;
-model.r2Cv = r2Cv;
-model.rmseCvDb = rmseCv;
+model.r2Cv = r2Ship;
+model.rmseCvDb = rmseShip;
 model.cvPredictionsDb = cvPred;
+model.gpPredictionsCv = gpPredCv;
 model.validationMethod = 'leave-one-geometry-out cross-validation; all aspect solves held out together';
+model.methodNote = sprintf('%d of %d aspects ship the GP (Kriging); the rest ship the ridge residual', nnz(useGp), A);
 model.angles_deg = angles;
 model.featureIndex = idx;
 model.residualRange = residRange;
 model.polynomialDegree = 1;
 model.nSamples = n;
-model.source = 'Hertzon FEM DoE, LHS + ridge polynomial residual';
+model.source = 'Hertzon FEM DoE, LHS + per-aspect ridge-or-GP residual';
 model.createdUtc = datestr(now, 'yyyy-mm-dd HH:MM:SS');
 model.frequency_GHz = getf(cfg.stealth, 'frequency_GHz', 3.0);
 model.kaModel = getf(cfg.stealth, 'kaModel', 8.0);
@@ -127,10 +165,79 @@ if isfield(meta, 'notes'), model.notes = meta.notes; end
 d = fileparts(outFile);
 if ~isfolder(d), mkdir(d); end
 save(outFile, 'model');
-fprintf('RCS surrogate: %d samples, train R^2 = %s, LOOCV R^2 = %s, LOOCV RMSE = %s dB, saved %s\n', n, ...
-    mat2str(round(r2Train, 3)), mat2str(round(r2Cv, 3)), mat2str(round(rmseCv, 3)), outFile);
+fprintf('RCS surrogate: %d samples, train R^2 = %s, LOOCV R^2 = %s, LOOCV RMSE = %s dB, %s, saved %s\n', n, ...
+    mat2str(round(r2Train, 3)), mat2str(round(r2Ship, 3)), mat2str(round(rmseShip, 3)), ...
+    model.methodNote, outFile);
 end
 
 function v = getf(s, name, def)
 if isfield(s, name) && ~isempty(s.(name)), v = double(s.(name)); else, v = def; end
+end
+
+function [pred, hyp] = uav_gp_loocv(Z, y, opts) %#ok<INUSD>
+%UAV_GP_LOOCV Leave-one-out CV of a squared-exponential GP whose
+% hyperparameters (ell, sf2, sn2) are re-selected inside every fold by
+% maximising the log marginal likelihood on a small fixed grid.
+n = size(Z, 1);
+pred = nan(n, 1);
+grid = struct('ell', [0.25 0.5 1 2 4], 'sf2', [1 4 16], 'sn2', [1e-4 1e-3 1e-2 1e-1]);
+for holdout = 1:n
+    tr = true(n, 1); tr(holdout) = false;
+    best = struct('lml', -inf, 'ell', 1, 'sf2', 1, 'sn2', 1e-2);
+    for ell = grid.ell
+        for sf2 = grid.sf2
+            for sn2 = grid.sn2
+                K = uav_gp_kernel(Z(tr, :), ell, sf2) + (sn2 + 1e-10) * eye(sum(tr));
+                lml = uav_gp_lml(y(tr), K);
+                if isfinite(lml) && lml > best.lml
+                    best = struct('lml', lml, 'ell', ell, 'sf2', sf2, 'sn2', sn2);
+                end
+            end
+        end
+    end
+    pred(holdout) = uav_gp_predict(Z(tr, :), y(tr), Z(holdout, :), best.ell, best.sf2, best.sn2);
+end
+% Deployment hyperparameters: same grid, fitted on all samples.
+best = struct('lml', -inf, 'ell', 1, 'sf2', 1, 'sn2', 1e-2);
+for ell = grid.ell
+    for sf2 = grid.sf2
+        for sn2 = grid.sn2
+            K = uav_gp_kernel(Z, ell, sf2) + (sn2 + 1e-10) * eye(n);
+            lml = uav_gp_lml(y, K);
+            if isfinite(lml) && lml > best.lml
+                best = struct('lml', lml, 'ell', ell, 'sf2', sf2, 'sn2', sn2);
+            end
+        end
+    end
+end
+hyp = [best.ell; best.sf2; best.sn2];
+end
+
+function K = uav_gp_kernel(Z, ell, sf2)
+D2 = max(sum(Z.^2, 2) + sum(Z.^2, 2)' - 2 * (Z * Z'), 0);
+K = sf2 * exp(-0.5 * D2 / ell^2);
+end
+
+function lml = uav_gp_lml(y, K)
+[R, p] = chol(K);
+if p > 0, lml = -inf; return; end
+a = R' \ (R \ y);
+lml = -0.5 * (y' * a) - sum(log(diag(R))) - numel(y) / 2 * log(2 * pi);
+end
+
+function [mu, alpha] = uav_gp_fit(Z, y, ell, sf2, sn2)
+K = uav_gp_kernel(Z, ell, sf2) + (sn2 + 1e-10) * eye(size(Z, 1));
+[R, p] = chol(K);
+if p > 0, K = K + 1e-8 * eye(size(K, 1)); [R, ~] = chol(K); end
+alpha = R' \ (R \ y);
+mu = []; %#ok<NASGU>
+end
+
+function mu = uav_gp_predict(Ztr, ytr, z, ell, sf2, sn2)
+k = sf2 * exp(-0.5 * sum(((Ztr - z).^2) / ell^2, 2));
+K = uav_gp_kernel(Ztr, ell, sf2) + (sn2 + 1e-10) * eye(size(Ztr, 1));
+[R, p] = chol(K);
+if p > 0, K = K + 1e-8 * eye(size(K, 1)); [R, ~] = chol(K); end
+a = R' \ (R \ ytr);
+mu = k' * a;
 end

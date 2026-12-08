@@ -69,7 +69,7 @@
  },
  "sources": [
   {
-   "title": "Lockheed F-104 Starfighter \u2014 Specifications (F-104G)",
+   "title": "Lockheed F-104 Starfighter — Specifications (F-104G)",
    "url": "https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter",
    "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
   },
@@ -110,5 +110,10 @@
   "rcs_triangles": 8992,
   "rcs_watertight": true,
   "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ },
+ "flightHours": {
+  "hours": null,
+  "evidence": "approx. 2,578 built; first flight 1954; NATO service into the 2000s; every airframe far exceeds 100 h",
+  "source_url": "https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter"
  }
 }

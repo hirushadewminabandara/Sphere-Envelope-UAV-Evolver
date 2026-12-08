@@ -104,13 +104,13 @@ pre { background: #f5f7fa; border: 1px solid #e1e6ec; padding: 8px 10px; overflo
 <tr><td>ry</td><td><b>1.6</b> -</td><td>0.6</td><td>1.6</td><td><span class="bad">clipped</span></td></tr>
 <tr><td>rz</td><td><b>0.6</b> -</td><td>0.6</td><td>1.6</td><td><span class="bad">clipped</span></td></tr>
 <tr><td>nNodes</td><td><b>5</b> -</td><td>3</td><td>12</td><td></td></tr>
-<tr><td>nodeLat</td><td><b>0</b> deg</td><td>-60</td><td>60</td><td></td></tr>
+<tr><td>nodeLat</td><td><b>-4.751</b> deg</td><td>-60</td><td>60</td><td></td></tr>
 <tr><td>nodePhase</td><td><b>0.5</b> frac</td><td>0</td><td>1</td><td></td></tr>
 <tr><td>nodePower</td><td><b>933.8</b> W</td><td>50</td><td>3,000</td><td></td></tr>
 <tr><td>battFrac</td><td><b>0.1424</b> -</td><td>0.05</td><td>0.9</td><td></td></tr>
 <tr><td>cgX</td><td><b>0.04593</b> -</td><td>-0.3</td><td>0.3</td><td></td></tr>
 <tr><td>cgY</td><td><b>0</b> -</td><td>-0.3</td><td>0.3</td><td></td></tr>
-<tr><td>cgZ</td><td><b>0</b> -</td><td>-0.6</td><td>0.3</td><td></td></tr>
+<tr><td>cgZ</td><td><b>-0.08283</b> -</td><td>-0.6</td><td>0.3</td><td></td></tr>
 </table>
 <h2>Hertzon RCS baseline</h2>
 <h3>0.2 GHz · ka 15.25</h3>
@@ -144,11 +144,11 @@ pre { background: #f5f7fa; border: 1px solid #e1e6ec; padding: 8px 10px; overflo
 <li><a href="https://sketchfab.com/3d-models/lockheed-p-38-lightning-5d4cc313068e470292de518ea28f2f30" rel="noopener">Sketchfab P-38 models (checked, not used)</a><br><span class="note">Per-model licence; downloads require an account and were not verifiable, so not used</span></li>
 </ul>
 <h2>Approximations and caveats</h2><ul>
-<li>Overall height is taken as 3.00 m (the figure pinned in the brief). Wikipedia&#x27;s P-38L specification block quotes 12 ft 10 in (3.91 m); that larger figure appears to include the vertical propeller arc. The mesh uses 3.00 m to the fin tops and documents the discrepancy rather than silently mixing the two.</li>
+<li>Published height: the brief pins 3.00 m; Wikipedia&#x27;s P-38L specification block quotes 12 ft 10 in (3.91 m), which appears to include the propeller arc. Both are parked heights. This clean-configuration mesh is 2.07 m tall (fin top to boom bottom) because the landing gear and propellers are not modelled; the published figure is never used as a mesh target.</li>
 <li>No CC0/PD P-38 mesh with a verifiable licence could be downloaded: the Meshy page returned HTTP 403, the CGTrader asset is royalty-free but not CC0, and the Sketchfab downloads require an authenticated account. The mesh is therefore an original parametric reconstruction from the published dimensions and the public-domain Wikimedia 3-view, as the brief permits.</li>
 <li>The wing is modelled as a tapered plate with a NACA 23016/4412 thickness ratio (16% root, 12% tip) and no camber; the real aerofoil&#x27;s camber and twist are not represented in the RCS mesh.</li>
 <li>Booms are circular-section capsules; the real booms are flattened and carry turbocharger bulges. Nacelle/boom fillets, exhausts, radiators and the gun cluster are omitted or simplified.</li>
-<li>Landing gear is omitted (clean configuration). The propeller discs are represented as thin solid discs, which over-predict a static head-on return; the analysis notes this.</li>
+<li>Landing gear and propellers are omitted (clean airframe). Small spinners are modelled as cones; the propeller blades and their discs are not, so the head-on result is the bare-airframe return. A rotating propeller would add a blade-flash contribution not captured here; this makes the head-on number an airframe-only baseline, not a whole-aircraft guarantee.</li>
 <li>The central nacelle is an ellipsoid of 6.4 m length and 1.0 x 1.2 m section; the true gondola tapers more sharply behind the cockpit.</li>
 </ul>
 <p class="note">RCS baseline is solved on the reconstructed mesh (not the ellipsoid genome) because the head-on comparison is specifically about the twin-boom shape. Electrical scaling follows the same ka = 8 similarity rule used by the EA surrogate.</p>

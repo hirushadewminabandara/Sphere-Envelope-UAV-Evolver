@@ -32,7 +32,7 @@ async function waitFor(fn, timeoutMs, label) {
   const port = 18081;
   const srv = await startServer(port);
   try {
-    const cfg = { ea: { popSize: 20, generations: 200, liveDelayMs: 100 }, stealth: { validateBest: false } };
+    const cfg = { ea: { popSize: 20, generations: 200, liveDelayMs: 100 }, seedBlueprints: [], stealth: { validateBest: false } };
     const start = await call(port, 'POST', '/api/runs', { config: cfg, name: 'bridge test' });
     assert.strictEqual(start.status, 201, JSON.stringify(start.body));
     const { id } = start.body;
@@ -52,9 +52,9 @@ async function waitFor(fn, timeoutMs, label) {
     const st = await waitFor(async () => {
       const s = (await call(port, 'GET', `/api/runs/${id}`)).body.state;
       return ['stopped', 'completed', 'error'].includes(s.status) && s;
-    }, 90000, 'stopped');
+    }, 240000, 'stopped');
     assert.strictEqual(st.status, 'stopped', JSON.stringify(st));
-    await waitFor(async () => !(await call(port, 'GET', '/api/health')).body.active, 120000, 'process exit');
+    await waitFor(async () => !(await call(port, 'GET', '/api/health')).body.active, 180000, 'process exit');
 
     for (const f of ['result.json', 'result.mat', 'history.csv', 'best_genome.csv', 'report.html', 'report.pdf', 'convergence.png', 'best_design.png']) {
       assert.strictEqual((await call(port, 'GET', `/api/runs/${id}/files/${f}`)).status, 200, f);
@@ -62,6 +62,14 @@ async function waitFor(fn, timeoutMs, label) {
     assert.strictEqual((await call(port, 'GET', `/api/runs/${id}/files/..%2Fjob.json`)).status, 404, 'traversal blocked');
     assert.strictEqual((await call(port, 'GET', '/api/runs/../config')).status, 404);
     console.log(`run ${id}: start/pause/resume/stop/downloads OK`);
+
+    // Locked-spec seed guard: population 100 with fewer than 100 seeds is a
+    // hard 400 error; allowRandomFill opts in for research ablations.
+    const blocked = await call(port, 'POST', '/api/runs', {
+      config: { ea: { popSize: 100, generations: 5 }, seedBlueprints: ['p38', 'spitfire', 'b17'] }, name: 'seed guard' });
+    assert.strictEqual(blocked.status, 400, JSON.stringify(blocked.body));
+    assert.match(blocked.body.error, /requires all 100 blueprint seeds \(got 3\)/);
+    console.log('sub-100 seed start blocked OK');
   } finally { srv.kill(); }
 
   const bad = await startServer(port + 1, { MATLAB_EXE: 'C:\\nope\\matlab.exe' });
@@ -71,7 +79,16 @@ async function waitFor(fn, timeoutMs, label) {
     const r = await call(port + 1, 'POST', '/api/runs', { config: {} });
     assert.strictEqual(r.status, 503);
     assert.match(r.body.error, /MATLAB executable not found/);
-    console.log('unreachable-MATLAB path OK');
+    // Seed guard evaluates before the MATLAB check: sub-100 must 400 even
+    // without MATLAB, and the allowRandomFill opt-in must pass validation
+    // (503 proves it reached the launch stage).
+    const gb = await call(port + 1, 'POST', '/api/runs', {
+      config: { ea: { popSize: 100 }, seedBlueprints: ['p38'] } });
+    assert.strictEqual(gb.status, 400, JSON.stringify(gb.body));
+    const ga = await call(port + 1, 'POST', '/api/runs', {
+      config: { ea: { popSize: 100 }, seedBlueprints: ['p38'], allowRandomFill: true } });
+    assert.strictEqual(ga.status, 503, `allowRandomFill must pass seed validation: ${JSON.stringify(ga.body)}`);
+    console.log('unreachable-MATLAB + seed-guard opt-in paths OK');
   } finally { bad.kill(); }
   console.log('test-bridge: ALL TESTS PASSED');
 })().catch((e) => { console.error('FAIL:', e.message); process.exit(1); });

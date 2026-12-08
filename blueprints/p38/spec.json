@@ -70,7 +70,7 @@
  },
  "sources": [
   {
-   "title": "Lockheed P-38 Lightning \u2014 Specifications (P-38L)",
+   "title": "Lockheed P-38 Lightning — Specifications (P-38L)",
    "url": "https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning",
    "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
   },
@@ -87,7 +87,7 @@
   {
    "title": "Lockheed P-38 Lightning 3-view (Wikimedia Commons SVG)",
    "url": "https://commons.wikimedia.org/wiki/File:Lockheed_P-38_Lightning_3-view.svg",
-   "license": "Public domain dedication / free licence \u2014 see file page"
+   "license": "Public domain dedication / free licence — see file page"
   },
   {
    "title": "Meshy.ai P-38 community model page (checked, not used)",
@@ -138,5 +138,10 @@
   "rcs_triangles": 8996,
   "rcs_watertight": true,
   "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ },
+ "flightHours": {
+  "hours": null,
+  "evidence": "10,037 built; US service 1942-1948; every airframe far exceeds 100 h",
+  "source_url": "https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning"
  }
 }

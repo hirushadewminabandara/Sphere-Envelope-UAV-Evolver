@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "hurricane_iic",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\hurricane_iic\\model_rcs.stl",
+   "bbox_m": [
+    10.24,
+    12.225,
+    2.482
+   ],
+   "r_eq_m": 3.3866665664057543,
+   "scale": 0.04696206004419992,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    0.0
+   ],
+   "sigma_model_m2": [
+    0.015975517410421747
+   ],
+   "sigma_m2": [
+    7.24370330791163
+   ],
+   "rcs_dbsm": [
+    8.6
+   ],
+   "converged": false,
+   "seconds": 196.1,
+   "triangles": 8994
+  }
+ ],
+ "errors": []
+}

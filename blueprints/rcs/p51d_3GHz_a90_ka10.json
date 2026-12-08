@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "p51d",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\p51d\\model_rcs.stl",
+   "bbox_m": [
+    10.107,
+    11.313,
+    2.527
+   ],
+   "r_eq_m": 3.3053565220269303,
+   "scale": 0.04811730219761619,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    90.0
+   ],
+   "sigma_model_m2": [
+    0.06072028793634484
+   ],
+   "sigma_m2": [
+    26.225953266002474
+   ],
+   "rcs_dbsm": [
+    14.187
+   ],
+   "converged": false,
+   "seconds": 316.3,
+   "triangles": 8996
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "fw190a8",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\fw190a8\\model_rcs.stl",
+   "bbox_m": [
+    9.408,
+    10.531,
+    2.352
+   ],
+   "r_eq_m": 3.0767945584902567,
+   "scale": 0.051691731644010926,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    0.0
+   ],
+   "sigma_model_m2": [
+    0.0006810572457508516
+   ],
+   "sigma_m2": [
+    0.25488334362162157
+   ],
+   "rcs_dbsm": [
+    -5.937
+   ],
+   "converged": false,
+   "seconds": 591.3,
+   "triangles": 8986
+  }
+ ],
+ "errors": []
+}
