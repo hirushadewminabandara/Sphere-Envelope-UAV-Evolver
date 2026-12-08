@@ -96,6 +96,28 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Can it produce a false converged:true? No. The guard only EXCLUDES results from the cached-check and the baseline merge; it never sets or alters the converged flag. The residual risk runs the other way: a solve can be numerically converged on a degenerate field (zero-volume tets) and report converged:true with a clamped sigma - the noise-floor guard catches exactly that case by value. Both signals (flag AND magnitude) are recorded per solve.
 - 15 garbage results were excluded this way (3 aircraft x 5 angles); all 15 re-solved clean after the mesh rebuilds.
 
+## C-14 | Fix 1 gate APPLIED | LOOCV R2 > 0.7 gate triggers the declared analytic fallback on 5 of 7 aspects
+
+- Finding (rebuilt 31x7 DoE): leave-one-geometry-out R2 per aspect = [0.544, 0.596, 0.133, 0.528, 0.940, 0.772, 0.518] for 0/30/45/60/90/120/180 deg. Only 90 deg (0.940, LOOCV RMSE 1.45 dB) and 120 deg (0.772, 1.44 dB) clear the locked 0.7 gate. The GP loses on every aspect (gpR2Cv down to -13.7), so all shipped residuals are ridge.
+- Files: `matlab/uav_rcs_fit.m` (gate: aspects with best attempted LOOCV R2 <= 0.7 get method='analytic', NaN headline scores, `model.gate` + `model.r2Attempted` disclosure, source string names the fallback aspects), `matlab/uav_rcs_predict.m` (method='analytic' -> NO residual applied; the analytic PO baseline stands), `matlab/tests/test_rcs_fit.m` (aligned cfg aspects with the shipped DoE; asserts the gate disclosure contract: NaN shipped scores + gate/r2Attempted fields for fallback aspects, finite CV only on shipped aspects).
+- Re-fit from the stored 31x7 DoE (no new solves): shipped scores [NaN NaN NaN NaN 0.940 0.772 NaN], source "…analytic PO fallback (LOOCV R2 <= 0.7 gate) for aspects: 0/30/45/60/180 deg". Backups: `audit/backups/fix1/rcs_surrogate.mat.*.bak`.
+- Re-test evidence: `test_rcs_fit: PASS; train R2=[0.7655 0.7901 0.5226 0.7384 0.9712 0.8695 0.7461], LOOCV R2=[NaN NaN NaN NaN 0.9396 0.7724 NaN] (NaN = declared analytic fallback), RMSE=[NaN NaN NaN NaN 1.4456 1.4399 NaN] dB, gate=[0 30 45 60 180]`.
+- Meaning for the EA: fitness uses the analytic PO baseline at 0/30/45/60/180 deg and the calibrated residual only at 90/120 deg. No silent negative-R2 surrogate anywhere; the fallback is machine-readable (`model.gate`) and human-readable (`model.source`).
+
+## C-15 | Trio knob correction | MaximumRefinement caps TETRAHEDRA; lambdaTarget 0.5 froze refinement at pass 1
+
+- Finding: the v4 trio ran only ONE adaptive pass per job (p38 a0: 46,535 tets, 14.6 s pass, converged=false). Two causes: (a) lambdaTarget 0.5 is coarser than the solver's own accuracy limit ("A resolution greater than 0.33 may cause accuracy issues"), and (b) MaximumRefinement=40000 caps TETRAHEDRA and 40000 < the 46,535-tet initial mesh, so refinement was impossible and the adaptive loop stopped after pass 1.
+- Corrected knobs for convergence runs: `--lambda-target 0.33` (the accuracy limit) and `--max-refinement 100000` (peak ~6.5-7 GB, inside the 7.0 GB pre-flight threshold). The trio re-runs with these knobs; its convergence flags decide whether RQ2 evidence is "4-pass converged" or must stay labelled "pass-1 estimate".
+
+## C-16 | Fix 3 (gated) | EA re-run on the gate-compliant surrogate + winner comparison
+
+- Run: `runs/r20261209-043527-fix7gated` (popSize 100, 1000 generations, seed 42, seedBlueprints all, validateBest). Completed 1000 generations in 48.3 s EA time; best fitness 3.58312.
+- Fitness-scale caveat: the gated fitness is NOT comparable to the earlier 0.166/0.202 runs - 5 of 7 aspects now use the analytic PO baseline inside the fitness, which redefines the landscape. What IS comparable is the direct-Hertzon validation of each winner.
+- Gated winner validation (0/45/90 deg): surrogate [9.87, 9.80, -0.61] dBsm vs Hertzon [7.30, 8.19, 10.68] dBsm -> errors [-2.58, -1.61, 11.29] dB, converged [false, false, false] (default validation knobs, pass-1).
+- The gate's effect is measurable: the UNGATED run's winner claimed surrogate -40.9 dBsm at 0 deg where Hertzon said 9.8 (50.7 dB error). The gated winner's 0/45 deg errors are 2.58/1.61 dB - the EA optimized against the honest baseline and full-wave FEM confirms it.
+- Winner comparison (direct-Hertzon, both partially converged except old 0 deg): 0 deg 7.30 vs -6.36 (+13.7 dB, new winner worse head-on), 45 deg 8.19 vs 10.12 (-1.9 dB), 90 deg 10.68 vs 18.39 (-7.7 dB). Mixed trade: head-on for beam/quarter aspects. Full verdict in the gate report.
+- Operational note: a first attempt failed instantly - `ls` appended a trailing slash to the run id and MATLAB received a string ending in `\'` (escaped quote, unterminated string). Fixed by writing the run id through a file and stripping whitespace; re-run completed.
+
 ## C-04 | Bridge robustness | Stop no longer force-kills MATLAB mid-export
 
 - Files: `server/server.js` (backup: `audit/backups/fix5/server_server.js.20261207T205621Z.bak`), `matlab/uav_export_results.m` (figure block wrapped in try/catch; `report_html` skips unrendered figures)

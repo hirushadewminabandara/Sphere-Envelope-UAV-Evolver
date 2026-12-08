@@ -62,6 +62,14 @@ if ~isempty(mdl.beta) && isfield(mdl, 'beta')
         if isfield(mdl, 'featureIndex') && ~isempty(mdl.featureIndex)
             X = X(:, mdl.featureIndex);
         end
+        useAnalytic = isfield(mdl, 'method') && numel(mdl.method) >= j ...
+            && any(strcmp(mdl.method(j), {'analytic', '"analytic"'}));
+        if useAnalytic
+            % LOOCV acceptance gate (R2 > 0.7) failed for this aspect: the
+            % analytic PO baseline stands and NO surrogate residual is
+            % applied.  Declared in model.gate / model.source - never silent.
+            continue;
+        end
         useGp = isfield(mdl, 'method') && numel(mdl.method) >= j && isfield(mdl, 'gp') ...
             && isfield(mdl.gp, 'Xs') && j <= size(mdl.gp.alpha, 2) ...
             && any(strcmp(mdl.method(j), {'gp', '"gp"'}));

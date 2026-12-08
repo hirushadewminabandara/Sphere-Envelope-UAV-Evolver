@@ -120,10 +120,27 @@ useGp = gpR2Cv > r2Cv;
 method = arrayfun(@(k) string("ridge"), 1:A);
 method(useGp) = "gp";
 
+% LOOCV acceptance gate (locked spec, Fix 1): any aspect whose shipped
+% surrogate does not reach LOOCV R^2 > 0.7 falls back to the analytic PO
+% baseline - the surrogate residual is NOT applied there.  The attempted
+% score is retained for disclosure (model.r2Attempted); the headline scores
+% are NaN for fallback aspects so no surrogate quality is claimed where the
+% gate failed, and the fallback is named in the model source string.
+GATE_R2 = 0.7;
+r2Best = r2Cv;
+r2Best(useGp) = gpR2Cv(useGp);
+gateFail = r2Best <= GATE_R2;
+method(gateFail) = "analytic";
+r2Ship = r2Cv;   r2Ship(useGp) = gpR2Cv(useGp);
+rmseShip = rmseCv; rmseShip(useGp) = gpRmseCv(useGp);
+r2Ship(gateFail) = NaN;
+rmseShip(gateFail) = NaN;
 model.beta = beta;
 model.mu = mu;
 model.sd = sd;
 model.method = cellstr(method);
+model.gate = struct('threshold', GATE_R2, 'failedAspectAngles_deg', angles(gateFail), ...
+    'action', 'analytic PO fallback (no surrogate residual applied)');
 model.ridgeR2Cv = r2Cv;
 model.ridgeRmseCvDb = rmseCv;
 model.gpR2Cv = gpR2Cv;
@@ -134,27 +151,35 @@ model.gp = struct('Xs', (X0{1}(:, idx) - mu) ./ sd, 'alpha', gpAlpha, ...
 [~, allNames] = uav_rcs_features(uav_decode(samples(1).x, cfg), angles(1));
 model.featureNames = allNames(idx);
 % Backward-compatible headline scores now mean cross-validated quality of the
-% SHIPPED method (ridge or GP, whichever generalises better per aspect).
-% Training scores are retained separately and must never be presented as
-% evidence that the surrogate generalises.
-r2Ship = r2Cv;   r2Ship(useGp) = gpR2Cv(useGp);
-rmseShip = rmseCv; rmseShip(useGp) = gpRmseCv(useGp);
+% SHIPPED method (ridge, GP, or the declared analytic fallback per aspect).
+% Training scores and the attempted-but-gate-failed scores are retained
+% separately and must never be presented as evidence that the surrogate
+% generalises.
 model.r2 = r2Ship;
 model.rmseLog10 = rmseShip;
 model.r2Train = r2Train;
 model.rmseTrainDb = rmseTrain;
 model.r2Cv = r2Ship;
 model.rmseCvDb = rmseShip;
+model.r2Attempted = r2Best;
 model.cvPredictionsDb = cvPred;
 model.gpPredictionsCv = gpPredCv;
 model.validationMethod = 'leave-one-geometry-out cross-validation; all aspect solves held out together';
-model.methodNote = sprintf('%d of %d aspects ship the GP (Kriging); the rest ship the ridge residual', nnz(useGp), A);
+model.methodNote = sprintf(['%d of %d aspects ship the ridge residual, %d the GP; ' ...
+    '%d aspect(s) below the LOOCV R2 > %.1f gate fall back to the analytic PO baseline: %s deg'], ...
+    nnz(method == "ridge"), A, nnz(method == "gp"), nnz(gateFail), GATE_R2, ...
+    strjoin(string(angles(gateFail)), '/'));
 model.angles_deg = angles;
 model.featureIndex = idx;
 model.residualRange = residRange;
 model.polynomialDegree = 1;
 model.nSamples = n;
-model.source = 'Hertzon FEM DoE, LHS + per-aspect ridge-or-GP residual';
+if any(gateFail)
+    model.source = sprintf('Hertzon FEM DoE, LHS + per-aspect ridge-or-GP residual; analytic PO fallback (LOOCV R2 <= %.1f gate) for aspects: %s deg', ...
+        GATE_R2, strjoin(string(angles(gateFail)), '/'));
+else
+    model.source = 'Hertzon FEM DoE, LHS + per-aspect ridge-or-GP residual';
+end
 model.createdUtc = datestr(now, 'yyyy-mm-dd HH:MM:SS');
 model.frequency_GHz = getf(cfg.stealth, 'frequency_GHz', 3.0);
 model.kaModel = getf(cfg.stealth, 'kaModel', 8.0);
