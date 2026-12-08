@@ -42,6 +42,23 @@ def job_path(pid, freq, ang, ka):
     return ROOT / "rcs" / f"{pid}_{freq:g}GHz_a{int(ang)}_ka{ka:g}.json"
 
 
+def free_ram_gb():
+    """Free physical RAM in GB (ctypes; psutil is not installed)."""
+    import ctypes
+
+    class MEMORYSTATUSEX(ctypes.Structure):
+        _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong),
+                    ("ullTotalPhys", ctypes.c_ulonglong), ("ullAvailPhys", ctypes.c_ulonglong),
+                    ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
+                    ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
+                    ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+
+    s = MEMORYSTATUSEX()
+    s.dwLength = ctypes.sizeof(MEMORYSTATUSEX)
+    ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(s))
+    return s.ullAvailPhys / 2**30
+
+
 def run_one(pid, freq, ang, ka, max_passes, timeout, lambda_target=None, max_refinement=None):
     out = job_path(pid, freq, ang, ka)
     if out.exists():
@@ -56,6 +73,21 @@ def run_one(pid, freq, ang, ka, max_passes, timeout, lambda_target=None, max_ref
                 return pid, ang, "cached", s[0], 0.0
         except Exception:  # noqa: BLE001
             pass
+    # RAM pre-flight: a 40k-face solve needs up to ~8 GB; starting one with
+    # too little free RAM risks an OOM kill of the whole process tree
+    # (measured: c47a 45deg, chain v2, ~5 h lost).  Threshold calibrated to
+    # this 16 GB machine: idle free RAM measures 7.0-7.1 GB, and the
+    # me262a1 45deg solve SUCCEEDED at 7.0 GB free (1089 s, valid result),
+    # so 9 GB would throttle forever.  6.5 GB = measured safe floor with
+    # 1-worker serialization as the primary guard (never two 8 GB solves).
+    waited = 0
+    while free_ram_gb() < 6.5:
+        print(f"throttling: free RAM {free_ram_gb():.1f} GB < 6.5 GB; waiting 60 s ({pid} {ang}deg)", flush=True)
+        time.sleep(60)
+        waited += 60
+        if waited >= 4 * 3600:
+            print(f"RAM pre-flight gave up after 4 h for {pid} {ang}deg", flush=True)
+            return pid, ang, "ram-timeout", None, float(waited)
     work = ROOT / "rcs" / "work" / f"{pid}_{freq:g}GHz_a{int(ang)}_ka{ka:g}"
     work.mkdir(parents=True, exist_ok=True)
     job = dict(template=str(TEMPLATE), frequency_GHz=freq, kaModel=ka,

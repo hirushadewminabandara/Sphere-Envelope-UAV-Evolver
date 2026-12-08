@@ -9,29 +9,35 @@
    "id": "neuron",
    "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\neuron\\model_rcs.stl",
    "bbox_m": [
-    7.891,
-    12.536,
-    0.955
+    7.824,
+    12.435,
+    0.988
    ],
-   "r_eq_m": 2.2768534689094735,
-   "scale": 0.0698529092069363,
+   "r_eq_m": 2.2905672600613585,
+   "scale": 0.06943469480873092,
    "r_model_m": 0.15904483864123142,
    "angles_deg": [
     135.0
    ],
    "sigma_model_m2": [
-    5.5412624422650515e-22
+    null
    ],
    "sigma_m2": [
-    1.1356374952499155e-19
+    null
    ],
    "rcs_dbsm": [
-    -120.0
+    null
    ],
-   "converged": false,
-   "seconds": 770.9,
-   "triangles": 8982
+   "converged": null,
+   "seconds": 3600.0,
+   "triangles": 33628
   }
  ],
- "errors": []
+ "errors": [
+  {
+   "id": "neuron",
+   "angle": 135.0,
+   "error": "timeout"
+  }
+ ]
 }

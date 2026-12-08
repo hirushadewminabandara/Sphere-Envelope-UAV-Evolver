@@ -9,28 +9,28 @@
    "id": "me262a1",
    "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\me262a1\\model_rcs.stl",
    "bbox_m": [
-    10.564,
-    12.536,
+    10.537,
+    12.453,
     2.8
    ],
-   "r_eq_m": 3.5921215641973614,
-   "scale": 0.04427601789049393,
+   "r_eq_m": 3.5810734193376015,
+   "scale": 0.044412616000107104,
    "r_model_m": 0.15904483864123142,
    "angles_deg": [
     45.0
    ],
    "sigma_model_m2": [
-    3.620706323551442e-23
+    0.010311402460361748
    ],
    "sigma_m2": [
-    1.846954480121809e-20
+    5.227632247623408
    ],
    "rcs_dbsm": [
-    -120.0
+    7.183
    ],
    "converged": false,
-   "seconds": 338.7,
-   "triangles": 9000
+   "seconds": 1073.6,
+   "triangles": 39352
   }
  ],
  "errors": []
