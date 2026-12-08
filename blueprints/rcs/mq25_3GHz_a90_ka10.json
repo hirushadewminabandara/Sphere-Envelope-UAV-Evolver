@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "mq25",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\mq25\\model_rcs.stl",
+   "bbox_m": [
+    15.272,
+    22.967,
+    2.74
+   ],
+   "r_eq_m": 4.934039487890621,
+   "scale": 0.032234204657576745,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    90.0
+   ],
+   "sigma_model_m2": [
+    0.03413627437655281
+   ],
+   "sigma_m2": [
+    32.853542316110136
+   ],
+   "rcs_dbsm": [
+    15.166
+   ],
+   "converged": false,
+   "seconds": 410.4,
+   "triangles": 35414
+  }
+ ],
+ "errors": []
+}

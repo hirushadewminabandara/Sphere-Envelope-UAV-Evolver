@@ -108,7 +108,7 @@
   "voxel_m": 0.0496,
   "thin_surface_padding_m": 0.124,
   "rcs_file": "model_rcs.stl",
-  "rcs_triangles": 60616,
+  "rcs_triangles": 36190,
   "rcs_watertight": true,
   "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
  }

@@ -39,10 +39,11 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Reason: the task spec requires a Kriging/GP surrogate. Fitting BOTH and shipping the higher-LOOCV-R2 method per aspect respects the acceptance gate (R2 > 0.7) without overclaiming; on the 12-sample DoE the GP loses everywhere, so the 30x7 rebuild decides.
 - Re-test evidence (`test_rcs_fit`): `test_rcs_fit: PASS; train R2=[0.7806 0.655 0.9879], LOOCV R2=[-0.6122 -1.7986 0.8737], LOOCV RMSE=[4.9761 3.2026 2.048] dB` (ridge metrics bit-identical to the historical values; `0 of 3 aspects ship the GP`); predict-path probe with a forced-GP model: `GP: [-50.72 -11.68 101.8]` vs `RIDGE: [-22.94 16.33 137]`, both `Hertzon-calibrated surrogate (... per-aspect ridge-or-GP residual)`.
 
-## C-07 | Overnight compute chain launched (detached, survives session end)
+## C-07 | Overnight compute chain (v2, Hermes-native background)
 
-- Files: `audit/fix_chain_stage.log` (stage log); chain script in scratch (`fix1_chain.py`, Windows pid 28840)
-- Sequence: catch-all RCS pass (pid 9916) -> surrogate backup to `audit/backups/fix1/` -> 30x7 LHS DoE rebuild via Hertzon -> EA re-run through the bridge protocol (Fix 6/7 evidence) -> convergence trio (p38/spitfire/b17, 4 passes, lambdaTarget 0.5, maxRefinement 40000) -> merge + re-encode. Progress: `audit/fix_chain_stage.log`; per-stage logs in `audit/`.
+- First attempt (two fully detached Popen processes) was killed silently: the Hermes execute_code kernel runs inside a Windows Job Object that terminates all children on session reset, so "detached" Popen children die with it. Re-launched as ONE chain inside `terminal(background=true, persist_on_release=true)` (`proc_ef2ac7713bf9`), which is the Hermes-native mechanism that survives.
+- Files: `audit/fix_chain_stage.log` (stage log); chain script in scratch (`fix_chain2.py`)
+- Sequence: targeted 9-aircraft pass (existing watcher) -> catch-all RCS sweep (cached valid jobs skip; noise-floor/missing re-solve) -> surrogate backup to `audit/backups/fix1/` -> 30x7 LHS DoE rebuild via Hertzon (ridge-vs-GP, LOOCV gate) -> EA re-run through the bridge protocol (Fix 6/7 evidence) -> convergence trio (p38/spitfire/b17, 4 passes, lambdaTarget 0.5, maxRefinement 40000) -> merge + re-encode + `CHAIN_ALL_DONE_EXIT`. Per-stage logs in `audit/`.
 
 ## C-08 | Fix 8 | ANSYS / Abaqus installs: blocked on disk space and credentials (SPEC-CONFLICT)
 
@@ -64,6 +65,14 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Rebuilt: `me262a1` (52,200 faces, reload-watertight), `neuron` (56,548), `sr71a` (37,792) - all three verified on reload; catalog/encoded/docs regenerated.
 - Re-test evidence: `me262a1 FINAL: watertight=True faces=52200 euler=2`; ladder log `target 11000: watertight in memory but open after STL round trip; trying next target` -> `rcs mesh watertight after round trip at target none (52200 faces)`.
 - The catch-all pass re-solves all 15 garbage results automatically (their caches now fail the tightened guard).
+
+## C-11 | Fix 3 (part 3) | Solver CAD cap: 40 000-triangle limit and grid re-extraction fallback
+
+- Finding: Hertzon's CAD importer rejects any STL above 40 000 triangles (`STL has 47690 triangles; more than 40000 are too many for a CAD solid`). Nine aircraft whose decimation ladder had fallen through to the undecimated rung (ju88a4, he111h6, il4, halifax_b3, lancaster_b1, me262a1, neuron, yak9, la7; 42k-63k faces) were auto-rejected at import.
+- Root cause of the fall-through (measured on ju88a4 at 38k): quadric decimation pinches thin features into NON-MANIFOLD edges (12 edges shared by 3+ faces) that fill_holes/close_boundary_loops cannot repair; a 1e-5 snap-merge makes it worse (8 -> 29 non-manifold) by welding nearby sheets.
+- Files: `blueprints/build_blueprints.py` - ladder now ends at a 38 000-triangle rung (undecimated rung skipped when over the cap) and, when every rung fails, RE-EXTRACTS the surface on a coarser grid (190/170/150): marching cubes on an occupancy grid is watertight by construction, face count scales with res^2, voxels (~7-9 cm) stay far below the wavelength.
+- Rebuilt all 9 (32k-39k faces each, all reload-watertight, all under the cap); backups of the previous meshes in `audit/backups/fix3b/`; catalog/encoded/docs regenerated. Full-audit violations (watertight AND <=40k): 0 of 100.
+- Re-test evidence: `[ju88a4] rcs mesh re-extracted at grid 190^3 (35964 faces, under the 40k CAD cap)` ... `[la7] ... grid 170^3 (37918 faces)`; targeted-pass failures now re-solve in the catch-all with the new meshes.
 
 ## C-04 | Bridge robustness | Stop no longer force-kills MATLAB mid-export
 

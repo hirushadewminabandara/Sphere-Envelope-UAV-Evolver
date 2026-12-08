@@ -631,7 +631,15 @@ def main():
         base.merge_vertices()
         trimesh.repair.fix_normals(base)
         rcs_mesh = None
-        for rcs_target in (9000, 11000, 13000, 17000, 0):
+        # Hertzon's CAD importer rejects any STL above 40 000 triangles
+        # ("more than 40000 are too many for a CAD solid"), so the ladder
+        # ends at a 38 000-triangle rung; the undecimated rung only applies
+        # when the raw surface is already under the cap.
+        RCS_TRI_CAP = 40000
+        for rcs_target in (9000, 11000, 13000, 17000, 38000, 0):
+            if rcs_target == 0 and len(base.faces) > RCS_TRI_CAP:
+                print(f"  [{bp['id']}] undecimated mesh ({len(base.faces)} faces) exceeds the solver's 40000-triangle CAD cap; skipping")
+                continue
             cand = base.copy()
             if rcs_target and len(cand.faces) > rcs_target:
                 try:
@@ -642,7 +650,10 @@ def main():
                 cand.update_faces(cand.unique_faces())
                 cand.remove_unreferenced_vertices()
                 cand.vertices = cand.vertices.astype(np.float32).astype(np.float64)
-                cand.merge_vertices()
+                # Merge at a tolerance COARSER than the float32 ULP at aircraft
+                # scale (~2.4e-6 m at 10 m): pairs within 1e-5 collapse to one
+                # vertex, so the float32 round trip cannot re-split them.
+                cand.merge_vertices(digits_vertex=5)
             trimesh.repair.fix_normals(cand)
             if not cand.is_watertight:
                 trimesh.repair.fill_holes(cand)
@@ -661,6 +672,25 @@ def main():
             tmp_stl = outdir / "model_rcs.tmp.stl"
             cand.export(tmp_stl)
             reloaded = trimesh.load(tmp_stl)
+            # File-level closure fallback: if the round trip re-opened the
+            # shell, first snap-merge the reloaded vertices onto a 1e-5 grid
+            # (collapses the f32-split pairs deterministically; grid values
+            # are f32-stable so the re-export cannot re-split), then
+            # fan-triangulate any remaining boundary loops and re-export.
+            # Up to 3 rounds.  Degenerate faces are NOT removed here: in a
+            # closed shell every edge is shared twice, so removing one opens
+            # the shell again.
+            for _round in range(3):
+                if reloaded.is_watertight:
+                    break
+                reloaded.vertices = np.round(reloaded.vertices, 5).astype(np.float32).astype(np.float64)
+                reloaded.merge_vertices(digits_vertex=5)
+                reloaded.remove_unreferenced_vertices()
+                trimesh.repair.fix_normals(reloaded)
+                reloaded = close_boundary_loops(reloaded)
+                trimesh.repair.fix_normals(reloaded)
+                reloaded.export(tmp_stl)
+                reloaded = trimesh.load(tmp_stl)
             if reloaded.is_watertight:
                 tmp_stl.replace(outdir / "model_rcs.stl")
                 rcs_mesh = reloaded
@@ -668,6 +698,47 @@ def main():
                     print(f"  [{bp['id']}] rcs mesh watertight after round trip at target {rcs_target or 'none'} ({len(reloaded.faces)} faces)")
                 break
             print(f"  [{bp['id']}] target {rcs_target or 'none'}: watertight in memory but open after STL round trip; trying next target")
+        if rcs_mesh is None:
+            # Every decimation rung failed: quadric decimation pinches thin
+            # features into non-manifold edges (measured on ju88a4: 12 edges
+            # shared by 3+ faces) that no hole filling repairs, and the
+            # undecimated surface exceeds the solver's 40k CAD cap.  Re-extract
+            # the surface on a coarser grid instead: marching cubes on an
+            # occupancy grid is watertight by construction, the face count
+            # scales with res^2, and at grid>=150 the voxels (~7-9 cm) are
+            # still far below the 3 cm wavelength at 10 GHz-equivalent ka.
+            for rcs_res in (190, 170, 150):
+                occ2, origin2, vox2 = occupancy(bp, rcs_res)
+                if not occ2.any():
+                    continue
+                verts2, faces2 = mesh_from_occ(occ2, origin2, vox2)
+                cand = trimesh.Trimesh(vertices=verts2, faces=faces2, process=True)
+                cand.merge_vertices()
+                cand.vertices = cand.vertices.astype(np.float32).astype(np.float64)
+                cand.merge_vertices()
+                trimesh.repair.fix_normals(cand)
+                if not cand.is_watertight:
+                    trimesh.repair.fill_holes(cand)
+                    cand.remove_unreferenced_vertices()
+                    cand.vertices = cand.vertices.astype(np.float32).astype(np.float64)
+                    cand.merge_vertices()
+                if not cand.is_watertight:
+                    cand = close_boundary_loops(cand)
+                    cand.vertices = cand.vertices.astype(np.float32).astype(np.float64)
+                    cand.merge_vertices()
+                if not cand.is_watertight or len(cand.faces) > RCS_TRI_CAP:
+                    print(f"  [{bp['id']}] grid {rcs_res}^3: {len(cand.faces)} faces, watertight={cand.is_watertight}; trying coarser grid")
+                    continue
+                cand.apply_translation(-cand.bounds.mean(axis=0))
+                tmp_stl = outdir / "model_rcs.tmp.stl"
+                cand.export(tmp_stl)
+                reloaded = trimesh.load(tmp_stl)
+                if reloaded.is_watertight:
+                    tmp_stl.replace(outdir / "model_rcs.stl")
+                    rcs_mesh = reloaded
+                    print(f"  [{bp['id']}] rcs mesh re-extracted at grid {rcs_res}^3 ({len(reloaded.faces)} faces, under the 40k CAD cap)")
+                    break
+                print(f"  [{bp['id']}] grid {rcs_res}^3: re-extraction open after round trip; trying coarser grid")
         if rcs_mesh is None:
             raise RuntimeError(f"{bp['id']}: model_rcs.stl watertight at no decimation target; refusing to ship an open shell")
         bb = mesh.extents

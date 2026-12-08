@@ -113,7 +113,17 @@ pre { background: #f5f7fa; border: 1px solid #e1e6ec; padding: 8px 10px; overflo
 <tr><td>cgZ</td><td><b>-0.09368</b> -</td><td>-0.6</td><td>0.3</td><td></td></tr>
 </table>
 <h2>Hertzon RCS baseline</h2>
-<p class="warn">No Hertzon baseline is merged yet for this blueprint. Run <code>python blueprints/run_rcs.py</code> and re-run <code>write_catalog_encoded</code>.</p>
+<h3>3 GHz · ka 10.0</h3>
+<table class="">
+<tr><th>Aspect</th><th>σ (m²)</th><th>σ (dBsm)</th><th>Mesh-converged</th></tr>
+<tr><td>0°</td><td>5.643</td><td>7.515</td><td>no</td></tr>
+<tr><td>45°</td><td>8.233</td><td>9.156</td><td>no</td></tr>
+<tr><td>90°</td><td>126</td><td>21</td><td>no</td></tr>
+<tr><td>135°</td><td>3.38</td><td>5.289</td><td>no</td></tr>
+<tr><td>180°</td><td>9.857</td><td>9.937</td><td>no</td></tr>
+</table>
+<figure><img src="../f4e/rcs_polar.png" alt="f4e RCS polar"><figcaption>Monostatic RCS, vertical polarisation, horizontal incidence. 0° = nose-on. The 3 GHz cases use ka = 10 similarity scaling; the P-38 0.2 GHz case is solved at true size (ka = 15.25).</figcaption></figure>
+<p class="note">A <b>false</b> mesh-converged flag means the solver stopped after its single adaptive pass (MaximumPasses = 2, MaximumDeltaEnergy = 0.005) and the RCS is a one-pass estimate, not a mesh-converged value. Treat differences below about 1–2 dB as within the numerical uncertainty.</p>
 <h2>Figures</h2><div class="figrow"><figure><img src="../f4e/drawing.png" alt="f4e three-view"><figcaption>Three-view drawing with published dimensions and clean mesh height.</figcaption></figure><figure><img src="../f4e/render.png" alt="f4e render"><figcaption>Shaded reconstruction of the RCS mesh.</figcaption></figure></div>
 <h2>Sources and licence</h2><ul>
 <li><a href="https://en.wikipedia.org/wiki/McDonnell_Douglas_F-4_Phantom_II" rel="noopener">Wikipedia F-4 Phantom II spec block</a><br><span class="note">CC BY-SA 4.0, facts reused</span></li>
