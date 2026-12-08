@@ -76,13 +76,17 @@ def run_one(pid, freq, ang, ka, max_passes, timeout, lambda_target=None, max_ref
     # RAM pre-flight: a 40k-face solve needs up to ~8 GB; starting one with
     # too little free RAM risks an OOM kill of the whole process tree
     # (measured: c47a 45deg, chain v2, ~5 h lost).  Threshold calibrated to
-    # this 16 GB machine: idle free RAM measures 7.0-7.1 GB, and the
-    # me262a1 45deg solve SUCCEEDED at 7.0 GB free (1089 s, valid result),
-    # so 9 GB would throttle forever.  6.5 GB = measured safe floor with
-    # 1-worker serialization as the primary guard (never two 8 GB solves).
+    # the LARGEST mesh in the queue (D1): 66 driver-log statements scanned,
+    # max need 8.6 GB (me262a1, 132155 tets; sr71a 8.5 GB), and that solve
+    # SUCCEEDED at 7.0-7.1 GB available (standby reclaim covers the gap,
+    # 1089 s, valid result).  7.0 GB = demonstrated-working floor at the
+    # largest mesh; 1-worker serialization remains the primary guard.  A job
+    # whose need exceeds what the machine can ever free hits the 4 h
+    # ram-timeout and is reported failed (PARTIAL), never OOM-killing the
+    # tree.
     waited = 0
-    while free_ram_gb() < 6.5:
-        print(f"throttling: free RAM {free_ram_gb():.1f} GB < 6.5 GB; waiting 60 s ({pid} {ang}deg)", flush=True)
+    while free_ram_gb() < 7.0:
+        print(f"throttling: free RAM {free_ram_gb():.1f} GB < 7.0 GB; waiting 60 s ({pid} {ang}deg)", flush=True)
         time.sleep(60)
         waited += 60
         if waited >= 4 * 3600:
