@@ -91,12 +91,12 @@
  "notes": "Flight-hour evidence: ~6,100 built; RAF Bomber Command operational 1941-45 (https://en.wikipedia.org/wiki/Handley_Page_Halifax)",
  "mesh_stats": {
   "file": "model.stl",
-  "triangles": 25953,
-  "vertices": 12988,
-  "watertight": false,
+  "triangles": 25974,
+  "vertices": 12989,
+  "watertight": true,
   "winding_consistent": true,
-  "volume_m3": -147.5039,
-  "surface_area_m2": 474.781,
+  "volume_m3": 147.5039,
+  "surface_area_m2": 475.447,
   "bbox_m": [
    21.659,
    31.681,
@@ -110,8 +110,8 @@
   "voxel_m": 0.1616,
   "thin_surface_padding_m": 0.4041,
   "rcs_file": "model_rcs.stl",
-  "rcs_triangles": 8991,
-  "rcs_watertight": false,
+  "rcs_triangles": 32056,
+  "rcs_watertight": true,
   "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
  }
 }

@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "typhoon",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\typhoon\\model_rcs.stl",
+   "bbox_m": [
+    15.751,
+    10.872,
+    2.996
+   ],
+   "r_eq_m": 4.002752670214125,
+   "scale": 0.039733866102879496,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    180.0
+   ],
+   "sigma_model_m2": [
+    0.017044071887086964
+   ],
+   "sigma_m2": [
+    10.795722418817148
+   ],
+   "rcs_dbsm": [
+    10.333
+   ],
+   "converged": false,
+   "seconds": 185.8,
+   "triangles": 8994
+  }
+ ],
+ "errors": []
+}

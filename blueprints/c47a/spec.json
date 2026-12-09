@@ -90,12 +90,12 @@
  "notes": "Flight-hour evidence: ~10,000 built; transport fleets logged the type for decades, far beyond 100 type-hours (https://en.wikipedia.org/wiki/Douglas_C-47_Skytrain)",
  "mesh_stats": {
   "file": "model.stl",
-  "triangles": 25955,
-  "vertices": 12989,
-  "watertight": false,
+  "triangles": 25976,
+  "vertices": 12990,
+  "watertight": true,
   "winding_consistent": true,
-  "volume_m3": -106.4725,
-  "surface_area_m2": 367.835,
+  "volume_m3": 106.4725,
+  "surface_area_m2": 368.68,
   "bbox_m": [
    19.414,
    29.195,
@@ -109,8 +109,8 @@
   "voxel_m": 0.1482,
   "thin_surface_padding_m": 0.3705,
   "rcs_file": "model_rcs.stl",
-  "rcs_triangles": 8991,
-  "rcs_watertight": false,
+  "rcs_triangles": 38664,
+  "rcs_watertight": true,
   "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
  }
 }

@@ -1,0 +1,43 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "neuron",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\neuron\\model_rcs.stl",
+   "bbox_m": [
+    7.824,
+    12.435,
+    0.988
+   ],
+   "r_eq_m": 2.2905672600613585,
+   "scale": 0.06943469480873092,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    90.0
+   ],
+   "sigma_model_m2": [
+    null
+   ],
+   "sigma_m2": [
+    null
+   ],
+   "rcs_dbsm": [
+    null
+   ],
+   "converged": null,
+   "seconds": 3600.1,
+   "triangles": 33628
+  }
+ ],
+ "errors": [
+  {
+   "id": "neuron",
+   "angle": 90.0,
+   "error": "timeout"
+  }
+ ]
+}

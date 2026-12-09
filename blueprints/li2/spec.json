@@ -90,12 +90,12 @@
  "notes": "Flight-hour evidence: ~2,700 built; Aeroflot and VVS transport service 1940s-1950s (https://en.wikipedia.org/wiki/Lisunov_Li-2)",
  "mesh_stats": {
   "file": "model.stl",
-  "triangles": 25964,
-  "vertices": 12995,
-  "watertight": false,
+  "triangles": 25988,
+  "vertices": 12996,
+  "watertight": true,
   "winding_consistent": true,
-  "volume_m3": -105.4099,
-  "surface_area_m2": 363.641,
+  "volume_m3": 105.4099,
+  "surface_area_m2": 364.533,
   "bbox_m": [
    19.507,
    28.894,
@@ -109,8 +109,8 @@
   "voxel_m": 0.1467,
   "thin_surface_padding_m": 0.3667,
   "rcs_file": "model_rcs.stl",
-  "rcs_triangles": 8994,
-  "rcs_watertight": false,
+  "rcs_triangles": 39030,
+  "rcs_watertight": true,
   "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
  }
 }

@@ -86,7 +86,7 @@ pre { background: #f5f7fa; border: 1px solid #e1e6ec; padding: 8px 10px; overflo
 <table class="">
 <tr><th>Item</th><th>Value</th></tr>
 <tr><td>Mesh file</td><td><a href="../me262a1/model.stl">model.stl</a></td></tr>
-<tr><td>Display / Hertzon triangles</td><td>25,894 / 9,000</td></tr>
+<tr><td>Display / Hertzon triangles</td><td>25,894 / 52,200</td></tr>
 <tr><td>Watertight (display / Hertzon)</td><td>yes / yes</td></tr>
 <tr><td>Mesh bounding box L×b×h (m)</td><td>10.56 × 12.54 × 2.8</td></tr>
 <tr><td>Surface area / volume</td><td>90.77 m² / 15.24 m³</td></tr>
@@ -113,7 +113,17 @@ pre { background: #f5f7fa; border: 1px solid #e1e6ec; padding: 8px 10px; overflo
 <tr><td>cgZ</td><td><b>-0.0464</b> -</td><td>-0.6</td><td>0.3</td><td></td></tr>
 </table>
 <h2>Hertzon RCS baseline</h2>
-<p class="warn">No Hertzon baseline is merged yet for this blueprint. Run <code>python blueprints/run_rcs.py</code> and re-run <code>write_catalog_encoded</code>.</p>
+<h3>3 GHz · ka 10.0</h3>
+<table class="">
+<tr><th>Aspect</th><th>σ (m²)</th><th>σ (dBsm)</th><th>Mesh-converged</th></tr>
+<tr><td>0°</td><td>4.018e-16</td><td>-120</td><td>no</td></tr>
+<tr><td>45°</td><td>1.847e-20</td><td>-120</td><td>no</td></tr>
+<tr><td>90°</td><td>1.434e-15</td><td>-120</td><td>no</td></tr>
+<tr><td>135°</td><td>1.847e-20</td><td>-120</td><td>no</td></tr>
+<tr><td>180°</td><td>4.018e-16</td><td>-120</td><td>no</td></tr>
+</table>
+<figure><img src="../me262a1/rcs_polar.png" alt="me262a1 RCS polar"><figcaption>Monostatic RCS, vertical polarisation, horizontal incidence. 0° = nose-on. The 3 GHz cases use ka = 10 similarity scaling; the P-38 0.2 GHz case is solved at true size (ka = 15.25).</figcaption></figure>
+<p class="note">A <b>false</b> mesh-converged flag means the solver stopped after its single adaptive pass (MaximumPasses = 2, MaximumDeltaEnergy = 0.005) and the RCS is a one-pass estimate, not a mesh-converged value. Treat differences below about 1–2 dB as within the numerical uncertainty.</p>
 <h2>Figures</h2><div class="figrow"><figure><img src="../me262a1/drawing.png" alt="me262a1 three-view"><figcaption>Three-view drawing with published dimensions and clean mesh height.</figcaption></figure><figure><img src="../me262a1/render.png" alt="me262a1 render"><figcaption>Shaded reconstruction of the RCS mesh.</figcaption></figure></div>
 <h2>Sources and licence</h2><ul>
 <li><a href="https://en.wikipedia.org/wiki/Messerschmitt_Me_262" rel="noopener">Wikipedia Me 262 spec block</a><br><span class="note">CC BY-SA 4.0, facts reused</span></li>

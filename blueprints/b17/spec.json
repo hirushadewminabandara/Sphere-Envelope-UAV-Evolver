@@ -69,7 +69,7 @@
  },
  "sources": [
   {
-   "title": "Boeing B-17 Flying Fortress \u2014 Specifications (B-17G)",
+   "title": "Boeing B-17 Flying Fortress — Specifications (B-17G)",
    "url": "https://en.wikipedia.org/wiki/Boeing_B-17_Flying_Fortress",
    "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
   },
@@ -111,5 +111,10 @@
   "rcs_triangles": 8988,
   "rcs_watertight": true,
   "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ },
+ "flightHours": {
+  "hours": null,
+  "evidence": "12,731 built; US service 1938-1968 (some civil); every airframe far exceeds 100 h",
+  "source_url": "https://en.wikipedia.org/wiki/Boeing_B-17_Flying_Fortress"
  }
 }

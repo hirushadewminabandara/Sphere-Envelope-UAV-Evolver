@@ -44,6 +44,16 @@ const BP_ASSETS = {
 fs.mkdirSync(RUNS, { recursive: true });
 fs.mkdirSync(UPLOADS, { recursive: true });
 
+// Number of blueprint seeds in the shipped catalogue (locked spec: exactly 100).
+let _catalogLen = null;
+function catalogLength() {
+  if (_catalogLen === null) {
+    try { _catalogLen = JSON.parse(fs.readFileSync(path.join(BLUEPRINTS, 'catalog.json'), 'utf8')).length; }
+    catch { _catalogLen = 100; } // catalogue unreadable: fall back to the locked count
+  }
+  return _catalogLen;
+}
+
 // ---------- helpers ---------------------------------------------------------
 function findMatlab() {
   if (process.env.MATLAB_EXE) return { exe: process.env.MATLAB_EXE, found: fs.existsSync(process.env.MATLAB_EXE) };
@@ -310,9 +320,19 @@ async function api(req, res, parts) {
     if (req.method === 'GET') return send(res, 200, listRuns());
     if (req.method !== 'POST') return send(res, 405, { error: 'Method not allowed' });
     if (active) return send(res, 409, { error: `Run ${active.id} is still active. Stop it first.` });
-    if (!MATLAB.found) return send(res, 503, { error: `MATLAB executable not found (${MATLAB.exe}). Set MATLAB_EXE.` });
     const body = await readBody(req);
     if (!body || typeof body.config !== 'object' || Array.isArray(body.config)) return send(res, 400, { error: 'Body must be {config: {...}, name?: string}' });
+    // Locked spec section 2: population 100 must be exactly the 100 blueprint
+    // seeds, generation 0 fully history-seeded. A sub-100 selection is a hard
+    // error unless the caller opts in with allowRandomFill (research ablations).
+    const eaReq = body.config.ea || {};
+    const popReq = Number(eaReq.popSize) || 100;
+    if (popReq === 100 && body.config.allowRandomFill !== true) {
+      const sb = Array.isArray(body.config.seedBlueprints) ? body.config.seedBlueprints : ['all'];
+      const effSeeds = sb.includes('all') ? catalogLength() : sb.filter((s) => s !== 'all').length;
+      if (effSeeds < 100) return send(res, 400, { error: `Locked spec: population 100 requires all 100 blueprint seeds (got ${effSeeds}). Select all 100 blueprints, or set allowRandomFill:true for research ablations.` });
+    }
+    if (!MATLAB.found) return send(res, 503, { error: `MATLAB executable not found (${MATLAB.exe}). Set MATLAB_EXE.` });
     const now = new Date();
     const stamp = now.toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
     const newId = `r${stamp}-${crypto.randomBytes(2).toString('hex')}`;
@@ -365,8 +385,20 @@ async function api(req, res, parts) {
     if (!command) return send(res, 400, { error: 'action must be pause | resume | stop' });
     writeJson(ctl, { command });
     if (command === 'stop' && active.proc) {
+      // Force-kill only when MATLAB stops responding. Exports after a stop are
+      // legitimate work and can take minutes under solver load; a blind timer
+      // used to kill MATLAB mid-export (exit code 1, bogus 'error' status).
       const pid = active.proc.pid;
-      active.killTimer = setTimeout(() => killTree(pid), STOP_KILL_MS);
+      const stopAt = Date.now() + 15 * 60 * 1000; // hard cap: 15 min
+      active.killTimer = setInterval(() => {
+        const st = readJson(path.join(runDir(id), 'state.json')) || {};
+        const age = Date.now() / 1000 - (Number(st.heartbeat) || 0);
+        const exporting = st.status === 'exporting';
+        if ((age > STALE_S && !exporting) || Date.now() > stopAt) {
+          clearInterval(active.killTimer);
+          killTree(pid);
+        }
+      }, 5000);
     }
     broadcast('log', { id, lines: [`[server] ${action} requested`] });
     return send(res, 200, { ok: true });

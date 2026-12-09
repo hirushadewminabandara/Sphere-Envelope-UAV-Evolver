@@ -90,12 +90,12 @@
  "notes": "Flight-hour evidence: ~5,250 built; VVS long-range aviation 1941-45 (https://en.wikipedia.org/wiki/Ilyushin_Il-4)",
  "mesh_stats": {
   "file": "model.stl",
-  "triangles": 25929,
-  "vertices": 12976,
-  "watertight": false,
+  "triangles": 25950,
+  "vertices": 12977,
+  "watertight": true,
   "winding_consistent": true,
-  "volume_m3": -60.0714,
-  "surface_area_m2": 251.897,
+  "volume_m3": 60.0714,
+  "surface_area_m2": 252.463,
   "bbox_m": [
    14.626,
    21.502,
@@ -109,8 +109,8 @@
   "voxel_m": 0.1091,
   "thin_surface_padding_m": 0.2729,
   "rcs_file": "model_rcs.stl",
-  "rcs_triangles": 8986,
-  "rcs_watertight": false,
+  "rcs_triangles": 36306,
+  "rcs_watertight": true,
   "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
  }
 }

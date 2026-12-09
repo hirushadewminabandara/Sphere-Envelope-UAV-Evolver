@@ -62,18 +62,38 @@ if ~isempty(mdl.beta) && isfield(mdl, 'beta')
         if isfield(mdl, 'featureIndex') && ~isempty(mdl.featureIndex)
             X = X(:, mdl.featureIndex);
         end
-        Z = (X - mdl.mu) ./ mdl.sd;
-        if isfield(mdl, 'polynomialDegree') && mdl.polynomialDegree > 1
-            Z = [ones(size(Z, 1), 1), Z, Z.^2];
-        else
-            Z = [ones(size(Z, 1), 1), Z];
-        end
-        % A surrogate fitted with a different feature set (or an older .mat
-        % without featureIndex) must not be applied with the wrong columns.
-        if size(Z, 2) ~= size(mdl.beta, 1)
+        useAnalytic = isfield(mdl, 'method') && numel(mdl.method) >= j ...
+            && any(strcmp(mdl.method(j), {'analytic', '"analytic"'}));
+        if useAnalytic
+            % LOOCV acceptance gate (R2 > 0.7) failed for this aspect: the
+            % analytic PO baseline stands and NO surrogate residual is
+            % applied.  Declared in model.gate / model.source - never silent.
             continue;
         end
-        resid = Z * mdl.beta(:, j);
+        useGp = isfield(mdl, 'method') && numel(mdl.method) >= j && isfield(mdl, 'gp') ...
+            && isfield(mdl.gp, 'Xs') && j <= size(mdl.gp.alpha, 2) ...
+            && any(strcmp(mdl.method(j), {'gp', '"gp"'}));
+        if useGp
+            % Kriging residual: kernel vector between the query point and the
+            % stored standardized DoE samples, applied to the fitted alpha.
+            zq = (X - mdl.mu) ./ mdl.sd;
+            gp = mdl.gp;
+            kv = gp.sf2(j) * exp(-0.5 * sum(((gp.Xs - zq).^2) / gp.ell(j)^2, 2));
+            resid = kv' * gp.alpha(:, j);
+        else
+            Z = (X - mdl.mu) ./ mdl.sd;
+            if isfield(mdl, 'polynomialDegree') && mdl.polynomialDegree > 1
+                Z = [ones(size(Z, 1), 1), Z, Z.^2];
+            else
+                Z = [ones(size(Z, 1), 1), Z];
+            end
+            % A surrogate fitted with a different feature set (or an older .mat
+            % without featureIndex) must not be applied with the wrong columns.
+            if size(Z, 2) ~= size(mdl.beta, 1)
+                continue;
+            end
+            resid = Z * mdl.beta(:, j);
+        end
         if isfield(mdl, 'residualRange') && size(mdl.residualRange, 1) >= j
             resid = min(max(resid, mdl.residualRange(j, 1)), mdl.residualRange(j, 2));
         end

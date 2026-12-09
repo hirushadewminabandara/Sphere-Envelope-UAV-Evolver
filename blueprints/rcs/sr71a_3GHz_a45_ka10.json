@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "sr71a",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\sr71a\\model_rcs.stl",
+   "bbox_m": [
+    32.311,
+    16.858,
+    4.215
+   ],
+   "r_eq_m": 6.595910652478289,
+   "scale": 0.024112642972426154,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    45.0
+   ],
+   "sigma_model_m2": [
+    0.003604962640783766
+   ],
+   "sigma_m2": [
+    6.200277637492863
+   ],
+   "rcs_dbsm": [
+    7.924
+   ],
+   "converged": false,
+   "seconds": 1182.9,
+   "triangles": 37792
+  }
+ ],
+ "errors": []
+}

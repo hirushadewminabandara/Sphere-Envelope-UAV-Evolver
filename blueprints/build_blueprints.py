@@ -399,6 +399,61 @@ def mesh_from_occ(occ, origin, vox):
     return verts, faces
 
 
+def close_boundary_loops(m, max_rounds=8):
+    """Fan-triangulate every open boundary loop (marching-cubes clip or
+    decimation hole larger than fill_holes' tri/quad cases)."""
+    import collections
+    import numpy as np
+    import trimesh
+    for _ in range(max_rounds):
+        ec = collections.Counter(tuple(sorted((int(a), int(b)))) for a, b in m.edges)
+        bnd = [e for e, c in ec.items() if c == 1]
+        if not bnd:
+            return m
+        # chain boundary edges into loops (each clean boundary vertex touches 2)
+        adj = collections.defaultdict(list)
+        for a, b in bnd:
+            adj[a].append(b); adj[b].append(a)
+        seen_e = set(); loops = []
+        for a, b in bnd:
+            if (a, b) in seen_e:
+                continue
+            loop = [a, b]; seen_e.add((a, b)); seen_e.add((b, a))
+            while True:
+                nxt = [v for v in adj[loop[-1]]
+                       if (loop[-1], v) not in seen_e and (v, loop[-1]) not in seen_e]
+                if not nxt:
+                    break
+                v = nxt[0]
+                seen_e.add((loop[-1], v)); seen_e.add((v, loop[-1]))
+                loop.append(v)
+            if len(loop) >= 4 and loop[-1] == loop[0]:
+                loops.append(loop[:-1])
+        if not loops:
+            break
+        extra_v = []; extra_f = []
+        base = len(m.vertices)
+        for loop in loops:
+            pts = m.vertices[loop]
+            c = pts.mean(axis=0)
+            ci = base + len(extra_v)
+            extra_v.append(c)
+            for i in range(len(loop)):
+                extra_f.append([loop[i], loop[(i + 1) % len(loop)], ci])
+        m = trimesh.Trimesh(
+            vertices=np.vstack([m.vertices, np.asarray(extra_v, dtype=m.vertices.dtype)]),
+            faces=np.vstack([m.faces, np.asarray(extra_f, dtype=np.int64)]),
+            process=False)
+        m.merge_vertices(); m.remove_unreferenced_vertices()
+        trimesh.repair.fix_normals(m)
+    return m
+
+
+def _closure(adj, loop):
+    """Return the vertex that closes the walk (loop[-1] -> loop[0]) or None."""
+    return loop[0] if loop[0] in adj.get(loop[-1], ()) else None
+
+
 def clean_mesh(verts, faces, target=TARGET_FACES):
     import trimesh
     m = trimesh.Trimesh(vertices=verts, faces=faces, process=True)
@@ -411,6 +466,8 @@ def clean_mesh(verts, faces, target=TARGET_FACES):
     m.update_faces(m.nondegenerate_faces())
     m.update_faces(m.unique_faces())
     m.remove_unreferenced_vertices()
+    trimesh.repair.fix_normals(m)
+    m = close_boundary_loops(m)
     trimesh.repair.fix_normals(m)
     return m
 
@@ -557,9 +614,133 @@ def main():
         # A lighter copy for the FEM solver: the boundary/far-field setup cost
         # scales with the surface triangle count, while ka~10 does not need
         # 26k facets.  Kept watertight by construction, verified below.
-        rcs_mesh = clean_mesh(verts, faces, target=9000)
-        rcs_mesh.apply_translation(-rcs_mesh.bounds.mean(axis=0))
-        rcs_mesh.export(outdir / "model_rcs.stl")
+        # Hertzon only imports closed shells: quadric decimation can leave
+        # small holes (measured: 9 of 100 aircraft had 11-21 boundary edges).
+        # Fill holes; if any hole is too large to fill, retry decimation at a
+        # coarser target (up to no decimation) before refusing to ship.
+        import trimesh
+        # Hertzon only imports closed shells.  Three measured failure modes:
+        # (a) the raw marching-cubes surface can be clipped open (mq25: 46
+        #     boundary edges); (b) quadric decimation opens 11-21-edge holes
+        #     (9 of 100 aircraft); (c) a binary STL stores float32 vertices,
+        #     and vertex pairs ~1e-8 apart in float64 stop merging on reload,
+        #     re-opening shells that were watertight in memory.  Order the
+        #     fixes accordingly: close loops, quantize, decimate, close again.
+        base = clean_mesh(verts, faces, target=10 ** 9)
+        base.vertices = base.vertices.astype(np.float32).astype(np.float64)
+        base.merge_vertices()
+        trimesh.repair.fix_normals(base)
+        rcs_mesh = None
+        # Hertzon's CAD importer rejects any STL above 40 000 triangles
+        # ("more than 40000 are too many for a CAD solid"), so the ladder
+        # ends at a 38 000-triangle rung; the undecimated rung only applies
+        # when the raw surface is already under the cap.
+        RCS_TRI_CAP = 40000
+        for rcs_target in (9000, 11000, 13000, 17000, 38000, 0):
+            if rcs_target == 0 and len(base.faces) > RCS_TRI_CAP:
+                print(f"  [{bp['id']}] undecimated mesh ({len(base.faces)} faces) exceeds the solver's 40000-triangle CAD cap; skipping")
+                continue
+            cand = base.copy()
+            if rcs_target and len(cand.faces) > rcs_target:
+                try:
+                    cand = cand.simplify_quadric_decimation(face_count=rcs_target)
+                except Exception as exc:  # noqa: BLE001
+                    print(f"  [{bp['id']}] decimation to {rcs_target} unavailable ({exc}); keeping {len(cand.faces)} faces")
+                cand.update_faces(cand.nondegenerate_faces())
+                cand.update_faces(cand.unique_faces())
+                cand.remove_unreferenced_vertices()
+                cand.vertices = cand.vertices.astype(np.float32).astype(np.float64)
+                # Merge at a tolerance COARSER than the float32 ULP at aircraft
+                # scale (~2.4e-6 m at 10 m): pairs within 1e-5 collapse to one
+                # vertex, so the float32 round trip cannot re-split them.
+                cand.merge_vertices(digits_vertex=5)
+            trimesh.repair.fix_normals(cand)
+            if not cand.is_watertight:
+                trimesh.repair.fill_holes(cand)
+                cand.remove_unreferenced_vertices()
+                cand.vertices = cand.vertices.astype(np.float32).astype(np.float64)
+                cand.merge_vertices()
+            if not cand.is_watertight:
+                cand = close_boundary_loops(cand)
+                cand.vertices = cand.vertices.astype(np.float32).astype(np.float64)
+                cand.merge_vertices()
+            if not cand.is_watertight:
+                continue
+            # Only the exported FILE is the deliverable: verify the float32
+            # round trip (translate + write + reload) before accepting a rung.
+            cand.apply_translation(-cand.bounds.mean(axis=0))
+            tmp_stl = outdir / "model_rcs.tmp.stl"
+            cand.export(tmp_stl)
+            reloaded = trimesh.load(tmp_stl)
+            # File-level closure fallback: if the round trip re-opened the
+            # shell, first snap-merge the reloaded vertices onto a 1e-5 grid
+            # (collapses the f32-split pairs deterministically; grid values
+            # are f32-stable so the re-export cannot re-split), then
+            # fan-triangulate any remaining boundary loops and re-export.
+            # Up to 3 rounds.  Degenerate faces are NOT removed here: in a
+            # closed shell every edge is shared twice, so removing one opens
+            # the shell again.
+            for _round in range(3):
+                if reloaded.is_watertight:
+                    break
+                reloaded.vertices = np.round(reloaded.vertices, 5).astype(np.float32).astype(np.float64)
+                reloaded.merge_vertices(digits_vertex=5)
+                reloaded.remove_unreferenced_vertices()
+                trimesh.repair.fix_normals(reloaded)
+                reloaded = close_boundary_loops(reloaded)
+                trimesh.repair.fix_normals(reloaded)
+                reloaded.export(tmp_stl)
+                reloaded = trimesh.load(tmp_stl)
+            if reloaded.is_watertight:
+                tmp_stl.replace(outdir / "model_rcs.stl")
+                rcs_mesh = reloaded
+                if rcs_target != 9000:
+                    print(f"  [{bp['id']}] rcs mesh watertight after round trip at target {rcs_target or 'none'} ({len(reloaded.faces)} faces)")
+                break
+            print(f"  [{bp['id']}] target {rcs_target or 'none'}: watertight in memory but open after STL round trip; trying next target")
+        if rcs_mesh is None:
+            # Every decimation rung failed: quadric decimation pinches thin
+            # features into non-manifold edges (measured on ju88a4: 12 edges
+            # shared by 3+ faces) that no hole filling repairs, and the
+            # undecimated surface exceeds the solver's 40k CAD cap.  Re-extract
+            # the surface on a coarser grid instead: marching cubes on an
+            # occupancy grid is watertight by construction, the face count
+            # scales with res^2, and at grid>=150 the voxels (~7-9 cm) are
+            # still far below the 3 cm wavelength at 10 GHz-equivalent ka.
+            for rcs_res in (190, 170, 150):
+                occ2, origin2, vox2 = occupancy(bp, rcs_res)
+                if not occ2.any():
+                    continue
+                verts2, faces2 = mesh_from_occ(occ2, origin2, vox2)
+                cand = trimesh.Trimesh(vertices=verts2, faces=faces2, process=True)
+                cand.merge_vertices()
+                cand.vertices = cand.vertices.astype(np.float32).astype(np.float64)
+                cand.merge_vertices()
+                trimesh.repair.fix_normals(cand)
+                if not cand.is_watertight:
+                    trimesh.repair.fill_holes(cand)
+                    cand.remove_unreferenced_vertices()
+                    cand.vertices = cand.vertices.astype(np.float32).astype(np.float64)
+                    cand.merge_vertices()
+                if not cand.is_watertight:
+                    cand = close_boundary_loops(cand)
+                    cand.vertices = cand.vertices.astype(np.float32).astype(np.float64)
+                    cand.merge_vertices()
+                if not cand.is_watertight or len(cand.faces) > RCS_TRI_CAP:
+                    print(f"  [{bp['id']}] grid {rcs_res}^3: {len(cand.faces)} faces, watertight={cand.is_watertight}; trying coarser grid")
+                    continue
+                cand.apply_translation(-cand.bounds.mean(axis=0))
+                tmp_stl = outdir / "model_rcs.tmp.stl"
+                cand.export(tmp_stl)
+                reloaded = trimesh.load(tmp_stl)
+                if reloaded.is_watertight:
+                    tmp_stl.replace(outdir / "model_rcs.stl")
+                    rcs_mesh = reloaded
+                    print(f"  [{bp['id']}] rcs mesh re-extracted at grid {rcs_res}^3 ({len(reloaded.faces)} faces, under the 40k CAD cap)")
+                    break
+                print(f"  [{bp['id']}] grid {rcs_res}^3: re-extraction open after round trip; trying coarser grid")
+        if rcs_mesh is None:
+            raise RuntimeError(f"{bp['id']}: model_rcs.stl watertight at no decimation target; refusing to ship an open shell")
         bb = mesh.extents
         spec = dict(bp)
         spec["mesh_stats"] = dict(

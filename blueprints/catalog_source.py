@@ -384,6 +384,38 @@ def _normalise_research(bp):
     return bp
 
 
+# Structured flight-hour records for the 7 hand-tuned archetypes (Fix 4).
+# Mass-production types do not publish per-type fleet hours, so `hours` is
+# None and the evidence carries the production counts and service span that
+# establish each type flew far beyond the 100-hour bar.  RQ-170 hours are
+# classified and marked as such.
+_ARCHETYPE_FLIGHT_HOURS = {
+    "p38": dict(hours=None,
+                evidence="10,037 built; US service 1942-1948; every airframe far exceeds 100 h",
+                source_url="https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning"),
+    "spitfire": dict(hours=None,
+                     evidence="20,351 built; RAF service 1938-1961; every airframe far exceeds 100 h",
+                     source_url="https://en.wikipedia.org/wiki/Supermarine_Spitfire"),
+    "b17": dict(hours=None,
+                evidence="12,731 built; US service 1938-1968 (some civil); every airframe far exceeds 100 h",
+                source_url="https://en.wikipedia.org/wiki/Boeing_B-17_Flying_Fortress"),
+    "mig15": dict(hours=None,
+                  evidence="approx. 13,000 built incl. licence; service 1949-2000s; every airframe far exceeds 100 h",
+                  source_url="https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-15"),
+    "f104": dict(hours=None,
+                 evidence="approx. 2,578 built; first flight 1954; NATO service into the 2000s; every airframe far exceeds 100 h",
+                 source_url="https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter"),
+    "f16": dict(hours=None,
+                evidence="over 4,600 built; first flight 1974; continuous production and service since; every airframe far exceeds 100 h",
+                source_url="https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon"),
+    "rq170": dict(hours=None,
+                  evidence="operational since approx. 2007; programme hours classified; hours not published",
+                  source_url="https://en.wikipedia.org/wiki/Lockheed_Martin_RQ-170_Sentinel"),
+}
+for _bp in BLUEPRINTS:
+    if _bp["id"] in _ARCHETYPE_FLIGHT_HOURS and not _bp.get("flightHours"):
+        _bp["flightHours"] = _ARCHETYPE_FLIGHT_HOURS[_bp["id"]]
+
 _RESEARCH_LOADED = []
 if _RESEARCH_DIR.is_dir():
     for _f in sorted(_RESEARCH_DIR.glob("*.json")):

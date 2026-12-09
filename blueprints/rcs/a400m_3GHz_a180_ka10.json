@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "a400m",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\a400m\\model_rcs.stl",
+   "bbox_m": [
+    44.51,
+    42.574,
+    8.95
+   ],
+   "r_eq_m": 12.846454784656274,
+   "scale": 0.012380445913466617,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    180.0
+   ],
+   "sigma_model_m2": [
+    0.002931845287468846
+   ],
+   "sigma_m2": [
+    19.12795205826608
+   ],
+   "rcs_dbsm": [
+    12.817
+   ],
+   "converged": false,
+   "seconds": 131.9,
+   "triangles": 8990
+  }
+ ],
+ "errors": []
+}

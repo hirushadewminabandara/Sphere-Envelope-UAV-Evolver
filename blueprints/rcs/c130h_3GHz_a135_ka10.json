@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "c130h",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\c130h\\model_rcs.stl",
+   "bbox_m": [
+    29.418,
+    40.528,
+    6.995
+   ],
+   "r_eq_m": 10.13945456173974,
+   "scale": 0.015685739077264754,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    135.0
+   ],
+   "sigma_model_m2": [
+    0.007481825794288332
+   ],
+   "sigma_m2": [
+    30.40868353599662
+   ],
+   "rcs_dbsm": [
+    14.83
+   ],
+   "converged": false,
+   "seconds": 114.4,
+   "triangles": 8990
+  }
+ ],
+ "errors": []
+}

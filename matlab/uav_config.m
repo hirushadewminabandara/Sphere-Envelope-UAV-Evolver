@@ -54,6 +54,11 @@ cfg.seedDesigns = {};
 if isfield(override, 'seedDesigns') && ~isempty(override.seedDesigns)
     cfg.seedDesigns = cellstr(string(override.seedDesigns(:)'));
 end
+% Research opt-in: permit a sub-100 random-filled population (ablations only).
+% The locked shipped spec keeps the hard error in uav_ea_run.
+if isfield(override, 'allowRandomFill') && ~isempty(override.allowRandomFill)
+    cfg.allowRandomFill = logical(override.allowRandomFill);
+end
 [cfg.seedGenomes, cfg.seedInfo] = uav_seed_designs(cfg, cfg.seedDesigns);
 
 % ---- Historical blueprint seeds (4-7 designs, injected before the random

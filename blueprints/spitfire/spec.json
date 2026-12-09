@@ -6,7 +6,7 @@
  "year": 1941,
  "origin": "UK",
  "role": "Single-engine interceptor / air-superiority fighter",
- "archetype_note": "The classic single-engine fighter of the Battle of Britain era: one compact fuselage, one large frontal engine face and an elliptical wing \u2014 the opposite geometric philosophy to the P-38.",
+ "archetype_note": "The classic single-engine fighter of the Battle of Britain era: one compact fuselage, one large frontal engine face and an elliptical wing — the opposite geometric philosophy to the P-38.",
  "published": {
   "length_m": 9.12,
   "span_m": 11.23,
@@ -69,7 +69,7 @@
  },
  "sources": [
   {
-   "title": "Supermarine Spitfire \u2014 Specifications (Mk Vb)",
+   "title": "Supermarine Spitfire — Specifications (Mk Vb)",
    "url": "https://en.wikipedia.org/wiki/Supermarine_Spitfire",
    "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
   },
@@ -111,5 +111,10 @@
   "rcs_triangles": 8996,
   "rcs_watertight": true,
   "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ },
+ "flightHours": {
+  "hours": null,
+  "evidence": "20,351 built; RAF service 1938-1961; every airframe far exceeds 100 h",
+  "source_url": "https://en.wikipedia.org/wiki/Supermarine_Spitfire"
  }
 }

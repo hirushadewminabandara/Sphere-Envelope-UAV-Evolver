@@ -284,7 +284,7 @@ The model stores one genome per row, feature normalisation, coefficients, per-as
 | 45° | 0.6550 | -1.7986 | 3.2026 dB |
 | 90° | 0.9879 | 0.8737 | 2.0480 dB |
 
-Negative LOOCV R² means the model is worse than the mean training residual at that aspect. **The current surrogate is not validated for 0° or 45°.** Its UI and report metrics must be read together with the final full-wave comparison, not replaced by a training score. More converged DoE samples are required before relying on those aspects.
+Negative LOOCV R² means the model is worse than the mean training residual at that aspect. **The shipped RCS surrogate does not meet the acceptance criterion at 0°, 30°, 45°, 120° or 180°** (0°/30°/180° fail the LOOCV R² > 0.7 gate even on converged DoE solves; 45°/120° have too few converged solves to fit) and ships a declared analytic fallback at those aspects instead. At 60° and 90° it passes the R² gate (0.944 / 0.967) but its LOOCV RMSE is 6.5 dB / 9.8 dB, and the gated winner's direct-Hertzon errors are 2.6 / 6.8 / 14.9 dB at 0°/45°/90° — the 90° error exceeds the shipped RMSE class because the EA selects exactly the atypical geometry (see `audit/surrogate_deception_index.csv`: the same surrogate errs by ~110 dB on the P-38/Spitfire/B-17 references). **R² is variance-relative; it does not bound absolute error.** See the gate report for the full per-aspect R²/RMSE/max-error table. Its UI and report metrics must be read together with the final full-wave comparison, not replaced by a training score. The stale 12-sample DoE table above predates the 31-sample rebuild; the authoritative per-aspect table is in `audit/report_fix.md`.
 
 A Gaussian-process/Kriging model was not selected: a high-dimensional genome cannot support a stable GP with only 12 samples. The compact ridge model is deterministic and inexpensive, but that does not make its predictions accurate.
 
@@ -451,7 +451,7 @@ End-to-end browser test: `cd server && node test-ui-blueprints.js` (writes `blue
 
 ## Toolchain and Install Paths
 
-All external analysis tools are optional to the evolution itself (the EA and RCS surrogate are pure MATLAB), but the bridge reports their availability in `/api/health` and the UI toolchain panel.
+External tools are optional for basic evolution (the EA itself is pure MATLAB), but **the stealth/RCS findings in this work are not reproducible without Hertzon and the Python RCS pipeline — they are a required dependency for the RCS results, not an optional extra.** The bridge reports their availability in `/api/health` and the UI toolchain panel.
 
 | Tool | Version found | Path / status |
 |:---|:---|:---|

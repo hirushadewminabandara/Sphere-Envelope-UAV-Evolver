@@ -49,38 +49,38 @@
     "angles": [
      {
       "angle_deg": 0,
-      "sigma_m2": 3.347852301654879,
-      "sigma_dbsm": 5.248,
+      "sigma_m2": 6.265336346744794,
+      "sigma_dbsm": 7.969,
       "converged": false,
-      "seconds": 253.9
+      "seconds": 210.6
      },
      {
       "angle_deg": 45,
-      "sigma_m2": 2.1917275069656093,
-      "sigma_dbsm": 3.408,
+      "sigma_m2": 1.6343054904727226,
+      "sigma_dbsm": 2.133,
       "converged": false,
-      "seconds": 253.5
+      "seconds": 178.0
      },
      {
       "angle_deg": 90,
-      "sigma_m2": 65.97401508508491,
-      "sigma_dbsm": 18.194,
+      "sigma_m2": 73.87444975896952,
+      "sigma_dbsm": 18.685,
       "converged": false,
-      "seconds": 269.0
+      "seconds": 180.7
      },
      {
       "angle_deg": 135,
-      "sigma_m2": 20.26963455069112,
-      "sigma_dbsm": 13.068,
+      "sigma_m2": 12.647505420636419,
+      "sigma_dbsm": 11.02,
       "converged": false,
-      "seconds": 268.6
+      "seconds": 175.0
      },
      {
       "angle_deg": 180,
-      "sigma_m2": 2.3806173269035424,
-      "sigma_dbsm": 3.767,
+      "sigma_m2": 2.4938743667813785,
+      "sigma_dbsm": 3.969,
       "converged": false,
-      "seconds": 122.1
+      "seconds": 172.5
      }
     ]
    }
@@ -137,38 +137,38 @@
     "angles": [
      {
       "angle_deg": 0,
-      "sigma_m2": 5.883666734214689,
-      "sigma_dbsm": 7.696,
+      "sigma_m2": 7.313491396832416,
+      "sigma_dbsm": 8.641,
       "converged": false,
-      "seconds": 208.0
+      "seconds": 275.8
      },
      {
       "angle_deg": 45,
-      "sigma_m2": 3.2060809963332,
-      "sigma_dbsm": 5.06,
+      "sigma_m2": 5.141535949725126,
+      "sigma_dbsm": 7.111,
       "converged": false,
-      "seconds": 210.9
+      "seconds": 282.8
      },
      {
       "angle_deg": 90,
-      "sigma_m2": 166.29713008701873,
-      "sigma_dbsm": 22.209,
+      "sigma_m2": 166.3642358311861,
+      "sigma_dbsm": 22.211,
       "converged": false,
-      "seconds": 195.6
+      "seconds": 272.6
      },
      {
       "angle_deg": 135,
-      "sigma_m2": 2.4695666441311883,
-      "sigma_dbsm": 3.926,
+      "sigma_m2": 1.1572486774047872,
+      "sigma_dbsm": 0.634,
       "converged": false,
-      "seconds": 190.5
+      "seconds": 279.8
      },
      {
       "angle_deg": 180,
-      "sigma_m2": 18.739436881878007,
-      "sigma_dbsm": 12.728,
+      "sigma_m2": 9.047707211219498,
+      "sigma_dbsm": 9.565,
       "converged": false,
-      "seconds": 205.9
+      "seconds": 266.3
      }
     ]
    }
@@ -225,38 +225,38 @@
     "angles": [
      {
       "angle_deg": 0,
-      "sigma_m2": 39.92125973102782,
-      "sigma_dbsm": 16.012,
+      "sigma_m2": 39.839268411730956,
+      "sigma_dbsm": 16.003,
+      "converged": false,
+      "seconds": 189.1
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 9.265307526788023,
+      "sigma_dbsm": 9.669,
       "converged": false,
       "seconds": 181.7
      },
      {
-      "angle_deg": 45,
-      "sigma_m2": 25.75826278176392,
-      "sigma_dbsm": 14.109,
-      "converged": false,
-      "seconds": 123.3
-     },
-     {
       "angle_deg": 90,
-      "sigma_m2": 763.2232502917084,
-      "sigma_dbsm": 28.827,
+      "sigma_m2": 874.8992599669477,
+      "sigma_dbsm": 29.42,
       "converged": false,
-      "seconds": 106.2
+      "seconds": 164.6
      },
      {
       "angle_deg": 135,
-      "sigma_m2": 18.33239459567855,
-      "sigma_dbsm": 12.632,
+      "sigma_m2": 8.35050970778444,
+      "sigma_dbsm": 9.217,
       "converged": false,
-      "seconds": 123.2
+      "seconds": 180.7
      },
      {
       "angle_deg": 180,
-      "sigma_m2": 48.13492021633805,
-      "sigma_dbsm": 16.825,
+      "sigma_m2": 67.58934654098634,
+      "sigma_dbsm": 18.299,
       "converged": false,
-      "seconds": 134.6
+      "seconds": 182.7
      }
     ]
    }
@@ -567,6 +567,4263 @@
       "sigma_dbsm": -1.43,
       "converged": false,
       "seconds": 226.9
+     }
+    ]
+   }
+  ]
+ },
+ "b52g": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 66.19454063640147,
+      "sigma_dbsm": 18.208,
+      "converged": false,
+      "seconds": 283.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 49.72799833297573,
+      "sigma_dbsm": 16.966,
+      "converged": false,
+      "seconds": 283.4
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 1897.5231241395568,
+      "sigma_dbsm": 32.782,
+      "converged": false,
+      "seconds": 384.3
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 14.758557268727932,
+      "sigma_dbsm": 11.69,
+      "converged": false,
+      "seconds": 384.3
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 90.91483960540306,
+      "sigma_dbsm": 19.586,
+      "converged": false,
+      "seconds": 247.7
+     }
+    ]
+   }
+  ]
+ },
+ "b58a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 7.850536499081937,
+      "sigma_dbsm": 8.949,
+      "converged": false,
+      "seconds": 297.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 5.890573750808527,
+      "sigma_dbsm": 7.702,
+      "converged": false,
+      "seconds": 278.7
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 304.8286145552658,
+      "sigma_dbsm": 24.841,
+      "converged": false,
+      "seconds": 269.4
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 10.980079012570737,
+      "sigma_dbsm": 10.406,
+      "converged": false,
+      "seconds": 263.6
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 32.97609986082637,
+      "sigma_dbsm": 15.182,
+      "converged": false,
+      "seconds": 267.5
+     }
+    ]
+   }
+  ]
+ },
+ "tu95ms": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 21.290869911640215,
+      "sigma_dbsm": 13.282,
+      "converged": false,
+      "seconds": 264.8
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 111.13423748969315,
+      "sigma_dbsm": 20.458,
+      "converged": false,
+      "seconds": 255.1
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 1910.950769058009,
+      "sigma_dbsm": 32.812,
+      "converged": false,
+      "seconds": 259.5
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 36.280766350532375,
+      "sigma_dbsm": 15.597,
+      "converged": false,
+      "seconds": 266.4
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 91.98671327191522,
+      "sigma_dbsm": 19.637,
+      "converged": false,
+      "seconds": 249.5
+     }
+    ]
+   }
+  ]
+ },
+ "tu16": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 16.338697181538176,
+      "sigma_dbsm": 12.132,
+      "converged": false,
+      "seconds": 277.1
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 75.4132956278028,
+      "sigma_dbsm": 18.774,
+      "converged": false,
+      "seconds": 248.2
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 778.7895353641209,
+      "sigma_dbsm": 28.914,
+      "converged": false,
+      "seconds": 248.4
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 39.19341034020694,
+      "sigma_dbsm": 15.932,
+      "converged": false,
+      "seconds": 247.7
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 21.99198328816985,
+      "sigma_dbsm": 13.423,
+      "converged": false,
+      "seconds": 247.8
+     }
+    ]
+   }
+  ]
+ },
+ "tu22": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 76.9126062381155,
+      "sigma_dbsm": 18.86,
+      "converged": false,
+      "seconds": 133.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 36.54134219282677,
+      "sigma_dbsm": 15.628,
+      "converged": false,
+      "seconds": 131.9
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 1360.793417984147,
+      "sigma_dbsm": 31.338,
+      "converged": false,
+      "seconds": 133.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 20.848238396790027,
+      "sigma_dbsm": 13.191,
+      "converged": false,
+      "seconds": 133.1
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 22.179072014667124,
+      "sigma_dbsm": 13.459,
+      "converged": false,
+      "seconds": 134.0
+     }
+    ]
+   }
+  ]
+ },
+ "vulcan_b2": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 63.49009526956791,
+      "sigma_dbsm": 18.027,
+      "converged": false,
+      "seconds": 409.9
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 12.027475948693354,
+      "sigma_dbsm": 10.802,
+      "converged": false,
+      "seconds": 412.9
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 825.7565668685255,
+      "sigma_dbsm": 29.169,
+      "converged": false,
+      "seconds": 417.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 16.00277306670202,
+      "sigma_dbsm": 12.042,
+      "converged": false,
+      "seconds": 418.8
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 134.69718879100822,
+      "sigma_dbsm": 21.294,
+      "converged": false,
+      "seconds": 450.3
+     }
+    ]
+   }
+  ]
+ },
+ "victor_k2": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 7.812050153825798,
+      "sigma_dbsm": 8.928,
+      "converged": false,
+      "seconds": 147.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 4.0527738981977395,
+      "sigma_dbsm": 6.078,
+      "converged": false,
+      "seconds": 150.8
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 1086.095336576434,
+      "sigma_dbsm": 30.359,
+      "converged": false,
+      "seconds": 197.1
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 0.5690682352531645,
+      "sigma_dbsm": -2.448,
+      "converged": false,
+      "seconds": 185.7
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 8.994845791530757,
+      "sigma_dbsm": 9.54,
+      "converged": false,
+      "seconds": 165.2
+     }
+    ]
+   }
+  ]
+ },
+ "b1b": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 1.2132075482508884,
+      "sigma_dbsm": 0.839,
+      "converged": false,
+      "seconds": 203.8
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 40.76766561247013,
+      "sigma_dbsm": 16.103,
+      "converged": false,
+      "seconds": 209.9
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 1461.5430953050559,
+      "sigma_dbsm": 31.648,
+      "converged": false,
+      "seconds": 218.9
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 21.151809179189506,
+      "sigma_dbsm": 13.253,
+      "converged": false,
+      "seconds": 222.7
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 61.700170436734005,
+      "sigma_dbsm": 17.903,
+      "converged": false,
+      "seconds": 216.3
+     }
+    ]
+   }
+  ]
+ },
+ "sr71a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 30.826855821124703,
+      "sigma_dbsm": 14.889,
+      "converged": false,
+      "seconds": 1517.5
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 6.200277637492863,
+      "sigma_dbsm": 7.924,
+      "converged": false,
+      "seconds": 1182.9
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 72.86576371484655,
+      "sigma_dbsm": 18.625,
+      "converged": false,
+      "seconds": 934.5
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 14.373820236222922,
+      "sigma_dbsm": 11.576,
+      "converged": false,
+      "seconds": 896.1
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 64.51773672830062,
+      "sigma_dbsm": 18.097,
+      "converged": false,
+      "seconds": 725.7
+     }
+    ]
+   }
+  ]
+ },
+ "u2r": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 38.903197760981264,
+      "sigma_dbsm": 15.9,
+      "converged": false,
+      "seconds": 69.1
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 28.283495051857415,
+      "sigma_dbsm": 14.515,
+      "converged": false,
+      "seconds": 71.8
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 241.5519090472262,
+      "sigma_dbsm": 23.83,
+      "converged": false,
+      "seconds": 142.8
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 12.069706476303102,
+      "sigma_dbsm": 10.817,
+      "converged": false,
+      "seconds": 107.9
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 60.02055494391622,
+      "sigma_dbsm": 17.783,
+      "converged": false,
+      "seconds": 161.6
+     }
+    ]
+   }
+  ]
+ },
+ "c130h": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 152.319186626061,
+      "sigma_dbsm": 21.828,
+      "converged": false,
+      "seconds": 127.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 51.798592980042194,
+      "sigma_dbsm": 17.143,
+      "converged": false,
+      "seconds": 113.2
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 588.021714712574,
+      "sigma_dbsm": 27.694,
+      "converged": false,
+      "seconds": 114.5
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 30.40868353599662,
+      "sigma_dbsm": 14.83,
+      "converged": false,
+      "seconds": 114.4
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 37.08791296200385,
+      "sigma_dbsm": 15.692,
+      "converged": false,
+      "seconds": 113.9
+     }
+    ]
+   }
+  ]
+ },
+ "c141b": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 119.00919046973506,
+      "sigma_dbsm": 20.756,
+      "converged": false,
+      "seconds": 163.9
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 41.13922482604707,
+      "sigma_dbsm": 16.143,
+      "converged": false,
+      "seconds": 164.6
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 1467.2190662318362,
+      "sigma_dbsm": 31.665,
+      "converged": false,
+      "seconds": 165.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 106.34941273447552,
+      "sigma_dbsm": 20.267,
+      "converged": false,
+      "seconds": 165.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 4.085395931199323,
+      "sigma_dbsm": 6.112,
+      "converged": false,
+      "seconds": 164.8
+     }
+    ]
+   }
+  ]
+ },
+ "il76md": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 18.367022418369217,
+      "sigma_dbsm": 12.64,
+      "converged": false,
+      "seconds": 159.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 30.552533672729435,
+      "sigma_dbsm": 14.85,
+      "converged": false,
+      "seconds": 161.0
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 1072.6975653039542,
+      "sigma_dbsm": 30.305,
+      "converged": false,
+      "seconds": 161.3
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 100.96932820911901,
+      "sigma_dbsm": 20.042,
+      "converged": false,
+      "seconds": 163.5
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 13.810052905747845,
+      "sigma_dbsm": 11.402,
+      "converged": false,
+      "seconds": 160.3
+     }
+    ]
+   }
+  ]
+ },
+ "f86f": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 20.5569779441363,
+      "sigma_dbsm": 13.13,
+      "converged": false,
+      "seconds": 334.5
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 0.9889640583508035,
+      "sigma_dbsm": -0.048,
+      "converged": false,
+      "seconds": 334.3
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 80.37546128391797,
+      "sigma_dbsm": 19.051,
+      "converged": false,
+      "seconds": 335.1
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 4.303602109613089,
+      "sigma_dbsm": 6.338,
+      "converged": false,
+      "seconds": 333.9
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 3.9427604852826192,
+      "sigma_dbsm": 5.958,
+      "converged": false,
+      "seconds": 348.7
+     }
+    ]
+   }
+  ]
+ },
+ "mig17f": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 4.554586860700742,
+      "sigma_dbsm": 6.584,
+      "converged": false,
+      "seconds": 189.0
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 12.497554247187564,
+      "sigma_dbsm": 10.968,
+      "converged": false,
+      "seconds": 209.7
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 117.0084667835607,
+      "sigma_dbsm": 20.682,
+      "converged": false,
+      "seconds": 205.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 1.9397397978276298,
+      "sigma_dbsm": 2.877,
+      "converged": false,
+      "seconds": 205.2
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 2.329093799743478,
+      "sigma_dbsm": 3.672,
+      "converged": false,
+      "seconds": 206.8
+     }
+    ]
+   }
+  ]
+ },
+ "mig21mf": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 15.122877814114664,
+      "sigma_dbsm": 11.796,
+      "converged": false,
+      "seconds": 197.5
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 4.059280460980273,
+      "sigma_dbsm": 6.084,
+      "converged": false,
+      "seconds": 201.5
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 206.98745625508295,
+      "sigma_dbsm": 23.159,
+      "converged": false,
+      "seconds": 206.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 7.414573314383551,
+      "sigma_dbsm": 8.701,
+      "converged": false,
+      "seconds": 206.3
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 10.563331880704354,
+      "sigma_dbsm": 10.238,
+      "converged": false,
+      "seconds": 201.2
+     }
+    ]
+   }
+  ]
+ },
+ "f4e": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 5.642607708315502,
+      "sigma_dbsm": 7.515,
+      "converged": false,
+      "seconds": 167.8
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 8.233209359225205,
+      "sigma_dbsm": 9.156,
+      "converged": false,
+      "seconds": 167.3
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 125.9752270348836,
+      "sigma_dbsm": 21.003,
+      "converged": false,
+      "seconds": 166.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 3.3800775844327506,
+      "sigma_dbsm": 5.289,
+      "converged": false,
+      "seconds": 168.1
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 9.856933054709954,
+      "sigma_dbsm": 9.937,
+      "converged": false,
+      "seconds": 172.6
+     }
+    ]
+   }
+  ]
+ },
+ "f105d": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 6.367814334460806,
+      "sigma_dbsm": 8.04,
+      "converged": false,
+      "seconds": 228.9
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 1.33085516471065,
+      "sigma_dbsm": 1.241,
+      "converged": false,
+      "seconds": 229.2
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 226.0975741391764,
+      "sigma_dbsm": 23.543,
+      "converged": false,
+      "seconds": 231.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 4.210935438163529,
+      "sigma_dbsm": 6.244,
+      "converged": false,
+      "seconds": 230.2
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 18.33736843777044,
+      "sigma_dbsm": 12.633,
+      "converged": false,
+      "seconds": 241.3
+     }
+    ]
+   }
+  ]
+ },
+ "f8e": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 4.308009924503829,
+      "sigma_dbsm": 6.343,
+      "converged": false,
+      "seconds": 116.0
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 2.3121961286033876,
+      "sigma_dbsm": 3.64,
+      "converged": false,
+      "seconds": 129.7
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 110.48910004857146,
+      "sigma_dbsm": 20.433,
+      "converged": false,
+      "seconds": 128.9
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 8.018148235749672,
+      "sigma_dbsm": 9.041,
+      "converged": false,
+      "seconds": 128.6
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 13.552242974269918,
+      "sigma_dbsm": 11.32,
+      "converged": false,
+      "seconds": 128.1
+     }
+    ]
+   }
+  ]
+ },
+ "a4e": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 7.07461279452186,
+      "sigma_dbsm": 8.497,
+      "converged": false,
+      "seconds": 243.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 5.928499190156593,
+      "sigma_dbsm": 7.729,
+      "converged": false,
+      "seconds": 246.1
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 92.47022118228958,
+      "sigma_dbsm": 19.66,
+      "converged": false,
+      "seconds": 244.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 1.7083719534542356,
+      "sigma_dbsm": 2.326,
+      "converged": false,
+      "seconds": 242.4
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 0.9302172935805784,
+      "sigma_dbsm": -0.314,
+      "converged": false,
+      "seconds": 254.1
+     }
+    ]
+   }
+  ]
+ },
+ "a6e": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 22.811253781295623,
+      "sigma_dbsm": 13.581,
+      "converged": false,
+      "seconds": 168.8
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 12.541982194362493,
+      "sigma_dbsm": 10.984,
+      "converged": false,
+      "seconds": 182.7
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 63.11986478581521,
+      "sigma_dbsm": 18.002,
+      "converged": false,
+      "seconds": 179.3
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 10.461776908829812,
+      "sigma_dbsm": 10.196,
+      "converged": false,
+      "seconds": 179.2
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 25.11607773666754,
+      "sigma_dbsm": 14.0,
+      "converged": false,
+      "seconds": 176.8
+     }
+    ]
+   }
+  ]
+ },
+ "f111a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 31.997525470699717,
+      "sigma_dbsm": 15.051,
+      "converged": false,
+      "seconds": 221.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 8.754202546539917,
+      "sigma_dbsm": 9.422,
+      "converged": false,
+      "seconds": 221.8
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 223.13480123289207,
+      "sigma_dbsm": 23.486,
+      "converged": false,
+      "seconds": 221.3
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 6.918494922919047,
+      "sigma_dbsm": 8.4,
+      "converged": false,
+      "seconds": 222.4
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 5.826795436696248,
+      "sigma_dbsm": 7.654,
+      "converged": false,
+      "seconds": 239.1
+     }
+    ]
+   }
+  ]
+ },
+ "su7b": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 2.564631078394889,
+      "sigma_dbsm": 4.09,
+      "converged": false,
+      "seconds": 296.6
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 7.404361510631352,
+      "sigma_dbsm": 8.695,
+      "converged": false,
+      "seconds": 236.9
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 165.68068743290763,
+      "sigma_dbsm": 22.193,
+      "converged": false,
+      "seconds": 214.8
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 9.14506812242553,
+      "sigma_dbsm": 9.612,
+      "converged": false,
+      "seconds": 214.5
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 5.829228621636921,
+      "sigma_dbsm": 7.656,
+      "converged": false,
+      "seconds": 214.2
+     }
+    ]
+   }
+  ]
+ },
+ "su22m4": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 48.76321056529289,
+      "sigma_dbsm": 16.881,
+      "converged": false,
+      "seconds": 185.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 2.472030199529046,
+      "sigma_dbsm": 3.931,
+      "converged": false,
+      "seconds": 241.0
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 242.33048411577974,
+      "sigma_dbsm": 23.844,
+      "converged": false,
+      "seconds": 265.4
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 2.5645593938995157,
+      "sigma_dbsm": 4.09,
+      "converged": false,
+      "seconds": 266.1
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 0.8424713342509682,
+      "sigma_dbsm": -0.744,
+      "converged": false,
+      "seconds": 279.8
+     }
+    ]
+   }
+  ]
+ },
+ "mig23ml": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 15.810200589664625,
+      "sigma_dbsm": 11.989,
+      "converged": false,
+      "seconds": 257.8
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 3.2626841628445864,
+      "sigma_dbsm": 5.136,
+      "converged": false,
+      "seconds": 179.6
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 247.2093748876594,
+      "sigma_dbsm": 23.931,
+      "converged": false,
+      "seconds": 149.9
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 2.434492436988343,
+      "sigma_dbsm": 3.864,
+      "converged": false,
+      "seconds": 149.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 1.5440648590485426,
+      "sigma_dbsm": 1.887,
+      "converged": false,
+      "seconds": 149.7
+     }
+    ]
+   }
+  ]
+ },
+ "mig25rb": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 12.359909494832836,
+      "sigma_dbsm": 10.92,
+      "converged": false,
+      "seconds": 157.7
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 6.465928220516287,
+      "sigma_dbsm": 8.106,
+      "converged": false,
+      "seconds": 155.2
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 159.62117915600837,
+      "sigma_dbsm": 22.031,
+      "converged": false,
+      "seconds": 152.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 5.1964208713056275,
+      "sigma_dbsm": 7.157,
+      "converged": false,
+      "seconds": 153.7
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 19.263967837815436,
+      "sigma_dbsm": 12.847,
+      "converged": false,
+      "seconds": 153.7
+     }
+    ]
+   }
+  ]
+ },
+ "mig29a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 4.7283797281352795,
+      "sigma_dbsm": 6.747,
+      "converged": false,
+      "seconds": 237.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 0.9825217900634793,
+      "sigma_dbsm": -0.077,
+      "converged": false,
+      "seconds": 239.5
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 127.5109675106003,
+      "sigma_dbsm": 21.055,
+      "converged": false,
+      "seconds": 237.9
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 4.759616588490219,
+      "sigma_dbsm": 6.776,
+      "converged": false,
+      "seconds": 238.8
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 57.84545417738463,
+      "sigma_dbsm": 17.623,
+      "converged": false,
+      "seconds": 265.1
+     }
+    ]
+   }
+  ]
+ },
+ "su27s": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 15.253402480309154,
+      "sigma_dbsm": 11.834,
+      "converged": false,
+      "seconds": 260.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 6.563624720818186,
+      "sigma_dbsm": 8.171,
+      "converged": false,
+      "seconds": 189.2
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 169.96655416450247,
+      "sigma_dbsm": 22.304,
+      "converged": false,
+      "seconds": 166.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 5.907917140582229,
+      "sigma_dbsm": 7.714,
+      "converged": false,
+      "seconds": 168.5
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 63.954551600593014,
+      "sigma_dbsm": 18.059,
+      "converged": false,
+      "seconds": 167.2
+     }
+    ]
+   }
+  ]
+ },
+ "f14a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 91.37949355267853,
+      "sigma_dbsm": 19.608,
+      "converged": false,
+      "seconds": 256.9
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 6.55081698830929,
+      "sigma_dbsm": 8.163,
+      "converged": false,
+      "seconds": 260.0
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 82.12689750892531,
+      "sigma_dbsm": 19.145,
+      "converged": false,
+      "seconds": 258.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 10.351032856216362,
+      "sigma_dbsm": 10.15,
+      "converged": false,
+      "seconds": 258.9
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 6.795398607301131,
+      "sigma_dbsm": 8.322,
+      "converged": false,
+      "seconds": 274.6
+     }
+    ]
+   }
+  ]
+ },
+ "f15c": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 25.76780621257048,
+      "sigma_dbsm": 14.111,
+      "converged": false,
+      "seconds": 159.7
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 21.288632218066194,
+      "sigma_dbsm": 13.281,
+      "converged": false,
+      "seconds": 172.7
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 84.74235968035384,
+      "sigma_dbsm": 19.281,
+      "converged": false,
+      "seconds": 171.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 6.951042217996167,
+      "sigma_dbsm": 8.42,
+      "converged": false,
+      "seconds": 170.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 16.022153567447976,
+      "sigma_dbsm": 12.047,
+      "converged": false,
+      "seconds": 169.1
+     }
+    ]
+   }
+  ]
+ },
+ "fa18c": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 51.01286781543448,
+      "sigma_dbsm": 17.077,
+      "converged": false,
+      "seconds": 248.6
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 0.6769430765355449,
+      "sigma_dbsm": -1.694,
+      "converged": false,
+      "seconds": 248.4
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 76.96711779254862,
+      "sigma_dbsm": 18.863,
+      "converged": false,
+      "seconds": 247.3
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 2.3209574454913207,
+      "sigma_dbsm": 3.657,
+      "converged": false,
+      "seconds": 247.8
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 13.074318987186098,
+      "sigma_dbsm": 11.164,
+      "converged": false,
+      "seconds": 266.4
+     }
+    ]
+   }
+  ]
+ },
+ "harrier_gr3": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 12.929622915023327,
+      "sigma_dbsm": 11.116,
+      "converged": false,
+      "seconds": 110.8
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 0.8107486354922446,
+      "sigma_dbsm": -0.911,
+      "converged": false,
+      "seconds": 133.5
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 219.05125470621078,
+      "sigma_dbsm": 23.405,
+      "converged": false,
+      "seconds": 133.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 2.289859187100277,
+      "sigma_dbsm": 3.598,
+      "converged": false,
+      "seconds": 202.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 1.4963503941450582,
+      "sigma_dbsm": 1.75,
+      "converged": false,
+      "seconds": 156.9
+     }
+    ]
+   }
+  ]
+ },
+ "yak38": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 27.069029681944837,
+      "sigma_dbsm": 14.325,
+      "converged": false,
+      "seconds": 128.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 19.87009119112444,
+      "sigma_dbsm": 12.982,
+      "converged": false,
+      "seconds": 124.9
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 142.65759078029868,
+      "sigma_dbsm": 21.543,
+      "converged": false,
+      "seconds": 125.6
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 1.0163417799310104,
+      "sigma_dbsm": 0.07,
+      "converged": false,
+      "seconds": 125.1
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 2.5912062760582772,
+      "sigma_dbsm": 4.135,
+      "converged": false,
+      "seconds": 126.5
+     }
+    ]
+   }
+  ]
+ },
+ "f22a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 15.776029378176442,
+      "sigma_dbsm": 11.98,
+      "converged": false,
+      "seconds": 214.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 5.793180391081218,
+      "sigma_dbsm": 7.629,
+      "converged": false,
+      "seconds": 215.3
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 74.81049840233173,
+      "sigma_dbsm": 18.74,
+      "converged": false,
+      "seconds": 214.8
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 10.652253965059012,
+      "sigma_dbsm": 10.274,
+      "converged": false,
+      "seconds": 215.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 12.252401900634736,
+      "sigma_dbsm": 10.882,
+      "converged": false,
+      "seconds": 214.0
+     }
+    ]
+   }
+  ]
+ },
+ "f35a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 19.631322156249496,
+      "sigma_dbsm": 12.929,
+      "converged": false,
+      "seconds": 260.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 7.559710378899995,
+      "sigma_dbsm": 8.785,
+      "converged": false,
+      "seconds": 268.5
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 63.50377893450615,
+      "sigma_dbsm": 18.028,
+      "converged": false,
+      "seconds": 267.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 5.779001569576043,
+      "sigma_dbsm": 7.619,
+      "converged": false,
+      "seconds": 268.6
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 2.481382168751276,
+      "sigma_dbsm": 3.947,
+      "converged": false,
+      "seconds": 271.3
+     }
+    ]
+   }
+  ]
+ },
+ "typhoon": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 17.958645038859206,
+      "sigma_dbsm": 12.543,
+      "converged": false,
+      "seconds": 189.9
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 10.009005540154352,
+      "sigma_dbsm": 10.004,
+      "converged": false,
+      "seconds": 182.5
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 84.40314678801933,
+      "sigma_dbsm": 19.264,
+      "converged": false,
+      "seconds": 183.1
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 4.303846913217157,
+      "sigma_dbsm": 6.339,
+      "converged": false,
+      "seconds": 185.2
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 10.795722418817148,
+      "sigma_dbsm": 10.333,
+      "converged": false,
+      "seconds": 185.8
+     }
+    ]
+   }
+  ]
+ },
+ "rafale_c": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 3.0111221585168995,
+      "sigma_dbsm": 4.787,
+      "converged": false,
+      "seconds": 331.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 1.8486074035564313,
+      "sigma_dbsm": 2.668,
+      "converged": false,
+      "seconds": 334.3
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 48.88475611689107,
+      "sigma_dbsm": 16.892,
+      "converged": false,
+      "seconds": 329.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 1.5348282140540384,
+      "sigma_dbsm": 1.861,
+      "converged": false,
+      "seconds": 331.5
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 9.296513810286038,
+      "sigma_dbsm": 9.683,
+      "converged": false,
+      "seconds": 357.1
+     }
+    ]
+   }
+  ]
+ },
+ "jas39c": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 11.72761289141278,
+      "sigma_dbsm": 10.692,
+      "converged": false,
+      "seconds": 115.5
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 6.870372114664385,
+      "sigma_dbsm": 8.37,
+      "converged": false,
+      "seconds": 122.2
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 84.52647624610239,
+      "sigma_dbsm": 19.27,
+      "converged": false,
+      "seconds": 133.9
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 5.817750533712228,
+      "sigma_dbsm": 7.648,
+      "converged": false,
+      "seconds": 130.1
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 3.72741159923139,
+      "sigma_dbsm": 5.714,
+      "converged": false,
+      "seconds": 130.0
+     }
+    ]
+   }
+  ]
+ },
+ "su35s": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 49.07072887510116,
+      "sigma_dbsm": 16.908,
+      "converged": false,
+      "seconds": 236.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 32.695859932245384,
+      "sigma_dbsm": 15.145,
+      "converged": false,
+      "seconds": 240.7
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 166.47399070088645,
+      "sigma_dbsm": 22.213,
+      "converged": false,
+      "seconds": 236.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 27.00031933986045,
+      "sigma_dbsm": 14.314,
+      "converged": false,
+      "seconds": 236.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 5.628260521131236,
+      "sigma_dbsm": 7.504,
+      "converged": false,
+      "seconds": 235.4
+     }
+    ]
+   }
+  ]
+ },
+ "su57": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 4.865430814858559,
+      "sigma_dbsm": 6.871,
+      "converged": false,
+      "seconds": 211.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 14.845641541977264,
+      "sigma_dbsm": 11.716,
+      "converged": false,
+      "seconds": 206.5
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 88.83218741931204,
+      "sigma_dbsm": 19.486,
+      "converged": false,
+      "seconds": 208.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 2.0878211632062103,
+      "sigma_dbsm": 3.197,
+      "converged": false,
+      "seconds": 208.7
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 18.636510616719857,
+      "sigma_dbsm": 12.704,
+      "converged": false,
+      "seconds": 208.2
+     }
+    ]
+   }
+  ]
+ },
+ "j20a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 6.438427331342401,
+      "sigma_dbsm": 8.088,
+      "converged": false,
+      "seconds": 224.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 3.6823342838244035,
+      "sigma_dbsm": 5.661,
+      "converged": false,
+      "seconds": 225.5
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 70.31295536952854,
+      "sigma_dbsm": 18.47,
+      "converged": false,
+      "seconds": 226.3
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 4.856264867512526,
+      "sigma_dbsm": 6.863,
+      "converged": false,
+      "seconds": 228.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 6.896159723256968,
+      "sigma_dbsm": 8.386,
+      "converged": false,
+      "seconds": 251.7
+     }
+    ]
+   }
+  ]
+ },
+ "fa18e": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 15.14482978020142,
+      "sigma_dbsm": 11.803,
+      "converged": false,
+      "seconds": 258.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 9.67674401562761,
+      "sigma_dbsm": 9.857,
+      "converged": false,
+      "seconds": 239.3
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 173.63013417423662,
+      "sigma_dbsm": 22.396,
+      "converged": false,
+      "seconds": 238.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 10.618578757869813,
+      "sigma_dbsm": 10.261,
+      "converged": false,
+      "seconds": 238.2
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 10.65817114262223,
+      "sigma_dbsm": 10.277,
+      "converged": false,
+      "seconds": 238.8
+     }
+    ]
+   }
+  ]
+ },
+ "f15e": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 25.76780621256818,
+      "sigma_dbsm": 14.111,
+      "converged": false,
+      "seconds": 172.6
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 21.288632218066507,
+      "sigma_dbsm": 13.281,
+      "converged": false,
+      "seconds": 169.6
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 84.74235968035367,
+      "sigma_dbsm": 19.281,
+      "converged": false,
+      "seconds": 170.8
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 6.951042217995513,
+      "sigma_dbsm": 8.42,
+      "converged": false,
+      "seconds": 171.2
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 16.022153567448246,
+      "sigma_dbsm": 12.047,
+      "converged": false,
+      "seconds": 171.4
+     }
+    ]
+   }
+  ]
+ },
+ "b2a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 81.93353196913314,
+      "sigma_dbsm": 19.135,
+      "converged": false,
+      "seconds": 690.9
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 4.388704285133638,
+      "sigma_dbsm": 6.423,
+      "converged": false,
+      "seconds": 696.1
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 12.086589982814015,
+      "sigma_dbsm": 10.823,
+      "converged": false,
+      "seconds": 703.3
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 6.052380758011841,
+      "sigma_dbsm": 7.819,
+      "converged": false,
+      "seconds": 698.1
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 234.03247980504497,
+      "sigma_dbsm": 23.693,
+      "converged": false,
+      "seconds": 719.8
+     }
+    ]
+   }
+  ]
+ },
+ "b21": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 72.41832412616705,
+      "sigma_dbsm": 18.598,
+      "converged": false,
+      "seconds": 542.6
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 3.9685644301762926,
+      "sigma_dbsm": 5.986,
+      "converged": false,
+      "seconds": 563.8
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 4.41398367762704,
+      "sigma_dbsm": 6.448,
+      "converged": false,
+      "seconds": 564.3
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 4.20307960908306,
+      "sigma_dbsm": 6.236,
+      "converged": false,
+      "seconds": 567.3
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 345.0617538241342,
+      "sigma_dbsm": 25.379,
+      "converged": false,
+      "seconds": 569.5
+     }
+    ]
+   }
+  ]
+ },
+ "tu160": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 57.56595892566713,
+      "sigma_dbsm": 17.602,
+      "converged": false,
+      "seconds": 147.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 78.89965871840225,
+      "sigma_dbsm": 18.971,
+      "converged": false,
+      "seconds": 138.1
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 2325.4070554967893,
+      "sigma_dbsm": 33.665,
+      "converged": false,
+      "seconds": 145.6
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 36.69007766805467,
+      "sigma_dbsm": 15.645,
+      "converged": false,
+      "seconds": 200.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 180.99146297289812,
+      "sigma_dbsm": 22.577,
+      "converged": false,
+      "seconds": 229.6
+     }
+    ]
+   }
+  ]
+ },
+ "c17": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 24.992333489618122,
+      "sigma_dbsm": 13.978,
+      "converged": false,
+      "seconds": 325.1
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 89.12495032661373,
+      "sigma_dbsm": 19.5,
+      "converged": false,
+      "seconds": 324.4
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 1492.41822383422,
+      "sigma_dbsm": 31.739,
+      "converged": false,
+      "seconds": 293.1
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 4.821633505387346,
+      "sigma_dbsm": 6.832,
+      "converged": false,
+      "seconds": 271.9
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 31.859350884330247,
+      "sigma_dbsm": 15.032,
+      "converged": false,
+      "seconds": 276.5
+     }
+    ]
+   }
+  ]
+ },
+ "a400m": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 22.71809886761156,
+      "sigma_dbsm": 13.564,
+      "converged": false,
+      "seconds": 118.6
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 34.09734775351318,
+      "sigma_dbsm": 15.327,
+      "converged": false,
+      "seconds": 139.2
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 375.3776299745273,
+      "sigma_dbsm": 25.745,
+      "converged": false,
+      "seconds": 137.6
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 54.48542198007771,
+      "sigma_dbsm": 17.363,
+      "converged": false,
+      "seconds": 135.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 19.12795205826608,
+      "sigma_dbsm": 12.817,
+      "converged": false,
+      "seconds": 131.9
+     }
+    ]
+   }
+  ]
+ },
+ "c5m": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 62.45782992554457,
+      "sigma_dbsm": 17.956,
+      "converged": false,
+      "seconds": 119.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 107.11504756849885,
+      "sigma_dbsm": 20.299,
+      "converged": false,
+      "seconds": 122.8
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 1882.007140418533,
+      "sigma_dbsm": 32.746,
+      "converged": false,
+      "seconds": 118.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 187.31936247815025,
+      "sigma_dbsm": 22.726,
+      "converged": false,
+      "seconds": 123.7
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 368.00735332022725,
+      "sigma_dbsm": 25.659,
+      "converged": false,
+      "seconds": 116.5
+     }
+    ]
+   }
+  ]
+ },
+ "xb70a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 98.57749408793094,
+      "sigma_dbsm": 19.938,
+      "converged": false,
+      "seconds": 247.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 71.40261005793413,
+      "sigma_dbsm": 18.537,
+      "converged": false,
+      "seconds": 249.7
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 855.7803278056992,
+      "sigma_dbsm": 29.324,
+      "converged": false,
+      "seconds": 248.3
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 112.90932860227525,
+      "sigma_dbsm": 20.527,
+      "converged": false,
+      "seconds": 250.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 35.46064282548879,
+      "sigma_dbsm": 15.497,
+      "converged": false,
+      "seconds": 253.4
+     }
+    ]
+   }
+  ]
+ },
+ "tornado_ids": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 26.80563039007707,
+      "sigma_dbsm": 14.282,
+      "converged": false,
+      "seconds": 155.7
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 12.825351212296278,
+      "sigma_dbsm": 11.081,
+      "converged": false,
+      "seconds": 178.9
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 161.65061311814824,
+      "sigma_dbsm": 22.086,
+      "converged": false,
+      "seconds": 174.6
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 5.729884890697793,
+      "sigma_dbsm": 7.581,
+      "converged": false,
+      "seconds": 173.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 0.3835746245842556,
+      "sigma_dbsm": -4.162,
+      "converged": false,
+      "seconds": 172.0
+     }
+    ]
+   }
+  ]
+ },
+ "mirage4a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 9.289153895134184,
+      "sigma_dbsm": 9.68,
+      "converged": false,
+      "seconds": 206.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 5.190472180686692,
+      "sigma_dbsm": 7.152,
+      "converged": false,
+      "seconds": 205.7
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 381.59861878612463,
+      "sigma_dbsm": 25.816,
+      "converged": false,
+      "seconds": 206.1
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 21.866935065693717,
+      "sigma_dbsm": 13.398,
+      "converged": false,
+      "seconds": 206.3
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 6.845889080313315,
+      "sigma_dbsm": 8.354,
+      "converged": false,
+      "seconds": 241.7
+     }
+    ]
+   }
+  ]
+ },
+ "mq1b": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 17.142172892047085,
+      "sigma_dbsm": 12.341,
+      "converged": false,
+      "seconds": 69.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 1.0053238352678522,
+      "sigma_dbsm": 0.023,
+      "converged": false,
+      "seconds": 75.7
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 35.15317109753608,
+      "sigma_dbsm": 15.46,
+      "converged": false,
+      "seconds": 84.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 7.3309211005122314,
+      "sigma_dbsm": 8.652,
+      "converged": false,
+      "seconds": 81.9
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 6.801664203392633,
+      "sigma_dbsm": 8.326,
+      "converged": false,
+      "seconds": 82.8
+     }
+    ]
+   }
+  ]
+ },
+ "mq9a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 30.61359824946476,
+      "sigma_dbsm": 14.859,
+      "converged": false,
+      "seconds": 99.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 0.587420373170363,
+      "sigma_dbsm": -2.311,
+      "converged": false,
+      "seconds": 100.0
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 176.68994667520928,
+      "sigma_dbsm": 22.472,
+      "converged": false,
+      "seconds": 101.1
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 21.42263246493036,
+      "sigma_dbsm": 13.309,
+      "converged": false,
+      "seconds": 102.1
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 5.767452271304681,
+      "sigma_dbsm": 7.61,
+      "converged": false,
+      "seconds": 101.5
+     }
+    ]
+   }
+  ]
+ },
+ "rq4b": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 109.51972682144914,
+      "sigma_dbsm": 20.395,
+      "converged": false,
+      "seconds": 137.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 28.66797960134155,
+      "sigma_dbsm": 14.574,
+      "converged": false,
+      "seconds": 139.8
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 148.03150629202668,
+      "sigma_dbsm": 21.704,
+      "converged": false,
+      "seconds": 140.1
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 30.147854318748,
+      "sigma_dbsm": 14.793,
+      "converged": false,
+      "seconds": 142.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 68.42974992942642,
+      "sigma_dbsm": 18.352,
+      "converged": false,
+      "seconds": 137.1
+     }
+    ]
+   }
+  ]
+ },
+ "x47b": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 4.018691685280788,
+      "sigma_dbsm": 6.041,
+      "converged": false,
+      "seconds": 680.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 2.6931902554639287,
+      "sigma_dbsm": 4.303,
+      "converged": false,
+      "seconds": 687.8
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 0.7836536460914123,
+      "sigma_dbsm": -1.059,
+      "converged": false,
+      "seconds": 685.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 0.9425595049806184,
+      "sigma_dbsm": -0.257,
+      "converged": false,
+      "seconds": 683.8
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 6.285831343236148,
+      "sigma_dbsm": 7.984,
+      "converged": false,
+      "seconds": 680.7
+     }
+    ]
+   }
+  ]
+ },
+ "neuron": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 8.13892623366573e-16,
+      "sigma_dbsm": -120.0,
+      "converged": false,
+      "seconds": 764.9
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 1.1355978729552932e-19,
+      "sigma_dbsm": -120.0,
+      "converged": false,
+      "seconds": 781.9
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 2.266181090363713e-18,
+      "sigma_dbsm": -120.0,
+      "converged": false,
+      "seconds": 781.4
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 1.1356374952499155e-19,
+      "sigma_dbsm": -120.0,
+      "converged": false,
+      "seconds": 770.9
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 8.138926233665734e-16,
+      "sigma_dbsm": -120.0,
+      "converged": false,
+      "seconds": 866.2
+     }
+    ]
+   }
+  ]
+ },
+ "tb2": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 2.2420947197392387,
+      "sigma_dbsm": 3.507,
+      "converged": false,
+      "seconds": 89.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 2.8120882648525654,
+      "sigma_dbsm": 4.49,
+      "converged": false,
+      "seconds": 168.1
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 43.06612921796245,
+      "sigma_dbsm": 16.341,
+      "converged": false,
+      "seconds": 130.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 1.589882073153122,
+      "sigma_dbsm": 2.014,
+      "converged": false,
+      "seconds": 188.8
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 1.9072671484432713,
+      "sigma_dbsm": 2.804,
+      "converged": false,
+      "seconds": 167.9
+     }
+    ]
+   }
+  ]
+ },
+ "tb3": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 9.978463305347244,
+      "sigma_dbsm": 9.991,
+      "converged": false,
+      "seconds": 212.5
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 1.3114944104972168,
+      "sigma_dbsm": 1.178,
+      "converged": false,
+      "seconds": 212.0
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 66.0854507192734,
+      "sigma_dbsm": 18.201,
+      "converged": false,
+      "seconds": 212.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 1.866023891253963,
+      "sigma_dbsm": 2.709,
+      "converged": false,
+      "seconds": 212.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 4.776520088188722,
+      "sigma_dbsm": 6.791,
+      "converged": false,
+      "seconds": 250.6
+     }
+    ]
+   }
+  ]
+ },
+ "akinci": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 23.673872919023278,
+      "sigma_dbsm": 13.743,
+      "converged": false,
+      "seconds": 127.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 11.224440227650202,
+      "sigma_dbsm": 10.502,
+      "converged": false,
+      "seconds": 102.4
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 290.9900463257828,
+      "sigma_dbsm": 24.639,
+      "converged": false,
+      "seconds": 164.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 6.8944347691189325,
+      "sigma_dbsm": 8.385,
+      "converged": false,
+      "seconds": 196.6
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 9.846794369768693,
+      "sigma_dbsm": 9.933,
+      "converged": false,
+      "seconds": 218.8
+     }
+    ]
+   }
+  ]
+ },
+ "b29a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 141.55138369589525,
+      "sigma_dbsm": 21.509,
+      "converged": false,
+      "seconds": 157.5
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 46.430054626886935,
+      "sigma_dbsm": 16.668,
+      "converged": false,
+      "seconds": 220.5
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 782.0973790347883,
+      "sigma_dbsm": 28.933,
+      "converged": false,
+      "seconds": 255.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 7.688990129664736,
+      "sigma_dbsm": 8.859,
+      "converged": false,
+      "seconds": 259.4
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 95.27201496650389,
+      "sigma_dbsm": 19.79,
+      "converged": false,
+      "seconds": 259.6
+     }
+    ]
+   }
+  ]
+ },
+ "g4m1": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 22.721583028741925,
+      "sigma_dbsm": 13.564,
+      "converged": false,
+      "seconds": 148.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 7.151119670103863,
+      "sigma_dbsm": 8.544,
+      "converged": false,
+      "seconds": 215.0
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 400.8465502729485,
+      "sigma_dbsm": 26.03,
+      "converged": false,
+      "seconds": 250.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 8.070983038190542,
+      "sigma_dbsm": 9.069,
+      "converged": false,
+      "seconds": 256.4
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 19.087681842400134,
+      "sigma_dbsm": 12.808,
+      "converged": false,
+      "seconds": 218.5
+     }
+    ]
+   }
+  ]
+ },
+ "il2m3": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 2.789814543018326,
+      "sigma_dbsm": 4.456,
+      "converged": false,
+      "seconds": 260.5
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 4.535152849187607,
+      "sigma_dbsm": 6.566,
+      "converged": false,
+      "seconds": 263.6
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 126.75829089487205,
+      "sigma_dbsm": 21.03,
+      "converged": false,
+      "seconds": 203.4
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 5.075431713913315,
+      "sigma_dbsm": 7.055,
+      "converged": false,
+      "seconds": 688.7
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 6.242782898855088,
+      "sigma_dbsm": 7.954,
+      "converged": false,
+      "seconds": 690.2
+     }
+    ]
+   }
+  ]
+ },
+ "ju52": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 41.9469642326002,
+      "sigma_dbsm": 16.227,
+      "converged": false,
+      "seconds": 342.6
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 18.193979844574912,
+      "sigma_dbsm": 12.599,
+      "converged": false,
+      "seconds": 763.0
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 248.15399211943426,
+      "sigma_dbsm": 23.947,
+      "converged": false,
+      "seconds": 759.9
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 7.925979430436173,
+      "sigma_dbsm": 8.991,
+      "converged": false,
+      "seconds": 651.1
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 14.034326559226422,
+      "sigma_dbsm": 11.472,
+      "converged": false,
+      "seconds": 652.9
+     }
+    ]
+   }
+  ]
+ },
+ "p51d": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 2.1991123282965876,
+      "sigma_dbsm": 3.422,
+      "converged": false,
+      "seconds": 378.1
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 5.690623444730549,
+      "sigma_dbsm": 7.552,
+      "converged": false,
+      "seconds": 387.9
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 26.225953266002474,
+      "sigma_dbsm": 14.187,
+      "converged": false,
+      "seconds": 316.3
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 7.392702492019007,
+      "sigma_dbsm": 8.688,
+      "converged": false,
+      "seconds": 306.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 5.883466104796688,
+      "sigma_dbsm": 7.696,
+      "converged": false,
+      "seconds": 287.9
+     }
+    ]
+   }
+  ]
+ },
+ "hurricane_iic": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 7.24370330791163,
+      "sigma_dbsm": 8.6,
+      "converged": false,
+      "seconds": 196.1
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 3.7203978601638616,
+      "sigma_dbsm": 5.706,
+      "converged": false,
+      "seconds": 218.0
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 70.38519348487067,
+      "sigma_dbsm": 18.475,
+      "converged": false,
+      "seconds": 197.5
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 2.7253110633476663,
+      "sigma_dbsm": 4.354,
+      "converged": false,
+      "seconds": 231.8
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 7.4465488010295315,
+      "sigma_dbsm": 8.72,
+      "converged": false,
+      "seconds": 243.2
+     }
+    ]
+   }
+  ]
+ },
+ "bf109g6": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 1.0379198890546344,
+      "sigma_dbsm": 0.162,
+      "converged": false,
+      "seconds": 279.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 2.0173240674965363,
+      "sigma_dbsm": 3.048,
+      "converged": false,
+      "seconds": 300.3
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 44.842176694903166,
+      "sigma_dbsm": 16.517,
+      "converged": false,
+      "seconds": 537.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 1.9180169646214542,
+      "sigma_dbsm": 2.829,
+      "converged": false,
+      "seconds": 582.1
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 1.9041384160076813,
+      "sigma_dbsm": 2.797,
+      "converged": false,
+      "seconds": 463.7
+     }
+    ]
+   }
+  ]
+ },
+ "fw190a8": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 0.25488334362162157,
+      "sigma_dbsm": -5.937,
+      "converged": false,
+      "seconds": 591.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 2.9447294352420563,
+      "sigma_dbsm": 4.69,
+      "converged": false,
+      "seconds": 714.6
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 57.29036926759213,
+      "sigma_dbsm": 17.581,
+      "converged": false,
+      "seconds": 680.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 9.595173505601645,
+      "sigma_dbsm": 9.821,
+      "converged": false,
+      "seconds": 554.1
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 1.2209481037382073,
+      "sigma_dbsm": 0.867,
+      "converged": false,
+      "seconds": 479.3
+     }
+    ]
+   }
+  ]
+ },
+ "a6m5": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 6.550683191762943,
+      "sigma_dbsm": 8.163,
+      "converged": false,
+      "seconds": 349.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 1.5412506425476247,
+      "sigma_dbsm": 1.879,
+      "converged": false,
+      "seconds": 372.5
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 69.72583338191023,
+      "sigma_dbsm": 18.434,
+      "converged": false,
+      "seconds": 325.1
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 3.366395995601326,
+      "sigma_dbsm": 5.272,
+      "converged": false,
+      "seconds": 274.3
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 2.078673498480903,
+      "sigma_dbsm": 3.178,
+      "converged": false,
+      "seconds": 263.9
+     }
+    ]
+   }
+  ]
+ },
+ "ki43ii": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 1.0543065057678382,
+      "sigma_dbsm": 0.23,
+      "converged": false,
+      "seconds": 300.7
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 1.0119902741926847,
+      "sigma_dbsm": 0.052,
+      "converged": false,
+      "seconds": 350.1
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 66.70426131190011,
+      "sigma_dbsm": 18.242,
+      "converged": false,
+      "seconds": 386.9
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 2.3757219503246905,
+      "sigma_dbsm": 3.758,
+      "converged": false,
+      "seconds": 411.4
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 5.240309722373135,
+      "sigma_dbsm": 7.194,
+      "converged": false,
+      "seconds": 394.6
+     }
+    ]
+   }
+  ]
+ },
+ "p47d": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 0.6219889348757466,
+      "sigma_dbsm": -2.062,
+      "converged": false,
+      "seconds": 1039.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 4.528322830683288,
+      "sigma_dbsm": 6.559,
+      "converged": false,
+      "seconds": 1057.8
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 88.16338536519683,
+      "sigma_dbsm": 19.453,
+      "converged": false,
+      "seconds": 842.1
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 5.19332670271445,
+      "sigma_dbsm": 7.154,
+      "converged": false,
+      "seconds": 830.2
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 5.155364775645567,
+      "sigma_dbsm": 7.123,
+      "converged": false,
+      "seconds": 349.4
+     }
+    ]
+   }
+  ]
+ },
+ "p40n": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 1.8942947285804619,
+      "sigma_dbsm": 2.774,
+      "converged": false,
+      "seconds": 253.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 4.6403983746969075,
+      "sigma_dbsm": 6.666,
+      "converged": false,
+      "seconds": 259.7
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 52.77085287452983,
+      "sigma_dbsm": 17.224,
+      "converged": false,
+      "seconds": 243.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 3.6019795322809522,
+      "sigma_dbsm": 5.565,
+      "converged": false,
+      "seconds": 239.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 0.892889739553528,
+      "sigma_dbsm": -0.492,
+      "converged": false,
+      "seconds": 247.1
+     }
+    ]
+   }
+  ]
+ },
+ "f4u1d": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 0.19751981477679248,
+      "sigma_dbsm": -7.044,
+      "converged": false,
+      "seconds": 212.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 1.8757951273920133,
+      "sigma_dbsm": 2.732,
+      "converged": false,
+      "seconds": 217.5
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 114.79386200997875,
+      "sigma_dbsm": 20.599,
+      "converged": false,
+      "seconds": 179.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 1.2006725216137866,
+      "sigma_dbsm": 0.794,
+      "converged": false,
+      "seconds": 181.9
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 0.8743904576458839,
+      "sigma_dbsm": -0.583,
+      "converged": false,
+      "seconds": 200.8
+     }
+    ]
+   }
+  ]
+ },
+ "f6f5": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 7.669538387817394,
+      "sigma_dbsm": 8.848,
+      "converged": false,
+      "seconds": 260.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 1.6885521896543376,
+      "sigma_dbsm": 2.275,
+      "converged": false,
+      "seconds": 293.0
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 101.66528732149756,
+      "sigma_dbsm": 20.072,
+      "converged": false,
+      "seconds": 275.8
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 5.376949662542261,
+      "sigma_dbsm": 7.305,
+      "converged": false,
+      "seconds": 215.2
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 2.832659153709272,
+      "sigma_dbsm": 4.522,
+      "converged": false,
+      "seconds": 195.0
+     }
+    ]
+   }
+  ]
+ },
+ "me262a1": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 8.498650377677023,
+      "sigma_dbsm": 9.293,
+      "converged": false,
+      "seconds": 1959.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 5.227632247623408,
+      "sigma_dbsm": 7.183,
+      "converged": false,
+      "seconds": 1073.6
+     }
+    ]
+   }
+  ]
+ },
+ "meteorf3": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 0.888578660371584,
+      "sigma_dbsm": -0.513,
+      "converged": false,
+      "seconds": 195.6
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 2.191926093576933,
+      "sigma_dbsm": 3.408,
+      "converged": false,
+      "seconds": 256.9
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 112.76797061213571,
+      "sigma_dbsm": 20.522,
+      "converged": false,
+      "seconds": 318.1
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 1.9810249539591323,
+      "sigma_dbsm": 2.969,
+      "converged": false,
+      "seconds": 256.7
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 3.148148623066813,
+      "sigma_dbsm": 4.981,
+      "converged": false,
+      "seconds": 225.5
+     }
+    ]
+   }
+  ]
+ },
+ "he162a2": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 14.719311694369642,
+      "sigma_dbsm": 11.679,
+      "converged": false,
+      "seconds": 330.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 0.9595627409901784,
+      "sigma_dbsm": -0.179,
+      "converged": false,
+      "seconds": 335.4
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 64.1893136315702,
+      "sigma_dbsm": 18.075,
+      "converged": false,
+      "seconds": 338.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 2.3616930787898887,
+      "sigma_dbsm": 3.732,
+      "converged": false,
+      "seconds": 338.2
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 0.2907253567739947,
+      "sigma_dbsm": -5.365,
+      "converged": false,
+      "seconds": 806.1
+     }
+    ]
+   }
+  ]
+ },
+ "ta152h1": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 27.44953694034116,
+      "sigma_dbsm": 14.385,
+      "converged": false,
+      "seconds": 148.5
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 1.7520026347297015,
+      "sigma_dbsm": 2.435,
+      "converged": false,
+      "seconds": 160.4
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 129.21238599743774,
+      "sigma_dbsm": 21.113,
+      "converged": false,
+      "seconds": 433.5
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 0.9422672152268154,
+      "sigma_dbsm": -0.258,
+      "converged": false,
+      "seconds": 190.3
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 28.470232758489892,
+      "sigma_dbsm": 14.544,
+      "converged": false,
+      "seconds": 267.8
+     }
+    ]
+   }
+  ]
+ },
+ "j2m3": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 3.7988950560292665,
+      "sigma_dbsm": 5.797,
+      "converged": false,
+      "seconds": 396.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 3.871463835003904,
+      "sigma_dbsm": 5.879,
+      "converged": false,
+      "seconds": 454.0
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 40.14491093604277,
+      "sigma_dbsm": 16.036,
+      "converged": false,
+      "seconds": 432.4
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 5.986345192839898,
+      "sigma_dbsm": 7.772,
+      "converged": false,
+      "seconds": 416.5
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 2.9284994449139634,
+      "sigma_dbsm": 4.666,
+      "converged": false,
+      "seconds": 382.6
+     }
+    ]
+   }
+  ]
+ },
+ "n1k2j": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 4.604665971275575,
+      "sigma_dbsm": 6.632,
+      "converged": false,
+      "seconds": 343.5
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 5.791304007639887,
+      "sigma_dbsm": 7.628,
+      "converged": false,
+      "seconds": 270.6
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 68.34274151946659,
+      "sigma_dbsm": 18.347,
+      "converged": false,
+      "seconds": 247.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 2.3867615297258076,
+      "sigma_dbsm": 3.778,
+      "converged": false,
+      "seconds": 265.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 5.493815617741819,
+      "sigma_dbsm": 7.399,
+      "converged": false,
+      "seconds": 272.5
+     }
+    ]
+   }
+  ]
+ },
+ "p39q": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 0.868233978381747,
+      "sigma_dbsm": -0.614,
+      "converged": false,
+      "seconds": 355.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 4.183394877095502,
+      "sigma_dbsm": 6.215,
+      "converged": false,
+      "seconds": 359.3
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 48.133236994632675,
+      "sigma_dbsm": 16.824,
+      "converged": false,
+      "seconds": 368.5
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 3.7544849164293734,
+      "sigma_dbsm": 5.746,
+      "converged": false,
+      "seconds": 380.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 1.019424445599787,
+      "sigma_dbsm": 0.084,
+      "converged": false,
+      "seconds": 471.3
+     }
+    ]
+   }
+  ]
+ },
+ "p63c": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 2.076531542919591,
+      "sigma_dbsm": 3.173,
+      "converged": false,
+      "seconds": 352.9
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 4.610953326602145,
+      "sigma_dbsm": 6.638,
+      "converged": false,
+      "seconds": 258.8
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 59.88425816872188,
+      "sigma_dbsm": 17.773,
+      "converged": false,
+      "seconds": 254.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 12.003902349009183,
+      "sigma_dbsm": 10.793,
+      "converged": false,
+      "seconds": 264.5
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 2.476972958176245,
+      "sigma_dbsm": 3.939,
+      "converged": false,
+      "seconds": 279.6
+     }
+    ]
+   }
+  ]
+ },
+ "mq25": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 15.776489648585217,
+      "sigma_dbsm": 11.98,
+      "converged": false,
+      "seconds": 570.4
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 17.55316279591274,
+      "sigma_dbsm": 12.444,
+      "converged": false,
+      "seconds": 409.2
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 32.853542316110136,
+      "sigma_dbsm": 15.166,
+      "converged": false,
+      "seconds": 410.4
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 6.9787897353745425,
+      "sigma_dbsm": 8.438,
+      "converged": false,
+      "seconds": 459.9
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 4.219047603966962,
+      "sigma_dbsm": 6.252,
+      "converged": false,
+      "seconds": 453.9
+     }
+    ]
+   }
+  ]
+ },
+ "b24j": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 5.155909920345855,
+      "sigma_dbsm": 7.123,
+      "converged": false,
+      "seconds": 547.2
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 8.87972959574414,
+      "sigma_dbsm": 9.484,
+      "converged": false,
+      "seconds": 547.8
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 349.5302962272641,
+      "sigma_dbsm": 25.435,
+      "converged": false,
+      "seconds": 602.0
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 12.25449231409784,
+      "sigma_dbsm": 10.883,
+      "converged": false,
+      "seconds": 602.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 15.555657214165247,
+      "sigma_dbsm": 11.919,
+      "converged": false,
+      "seconds": 800.1
+     }
+    ]
+   }
+  ]
+ },
+ "c47a": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 105.60806927429886,
+      "sigma_dbsm": 20.237,
+      "converged": false,
+      "seconds": 378.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 17.400456662168853,
+      "sigma_dbsm": 12.406,
+      "converged": false,
+      "seconds": 269.4
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 426.86895714228547,
+      "sigma_dbsm": 26.303,
+      "converged": false,
+      "seconds": 539.1
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 8.287010363015566,
+      "sigma_dbsm": 9.184,
+      "converged": false,
+      "seconds": 536.6
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 103.06096818768862,
+      "sigma_dbsm": 20.131,
+      "converged": false,
+      "seconds": 329.0
+     }
+    ]
+   }
+  ]
+ },
+ "li2": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 10.684025318187171,
+      "sigma_dbsm": 10.287,
+      "converged": false,
+      "seconds": 519.8
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 19.646526988306306,
+      "sigma_dbsm": 12.933,
+      "converged": false,
+      "seconds": 566.4
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 327.0313841221026,
+      "sigma_dbsm": 25.146,
+      "converged": false,
+      "seconds": 595.7
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 6.9213898099086935,
+      "sigma_dbsm": 8.402,
+      "converged": false,
+      "seconds": 601.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 22.237334422798995,
+      "sigma_dbsm": 13.471,
+      "converged": false,
+      "seconds": 619.7
+     }
+    ]
+   }
+  ]
+ },
+ "lancaster_b1": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 49.9204789998705,
+      "sigma_dbsm": 16.983,
+      "converged": false,
+      "seconds": 254.7
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 21.893495026022578,
+      "sigma_dbsm": 13.403,
+      "converged": false,
+      "seconds": 284.2
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 329.37451763943557,
+      "sigma_dbsm": 25.177,
+      "converged": false,
+      "seconds": 312.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 15.054912618176422,
+      "sigma_dbsm": 11.777,
+      "converged": false,
+      "seconds": 302.4
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 10.14696076051072,
+      "sigma_dbsm": 10.063,
+      "converged": false,
+      "seconds": 318.9
+     }
+    ]
+   }
+  ]
+ },
+ "halifax_b3": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 27.827187249944398,
+      "sigma_dbsm": 14.445,
+      "converged": false,
+      "seconds": 434.0
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 54.67103057459599,
+      "sigma_dbsm": 17.378,
+      "converged": false,
+      "seconds": 430.0
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 676.8932208908781,
+      "sigma_dbsm": 28.305,
+      "converged": false,
+      "seconds": 417.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 13.95996779439742,
+      "sigma_dbsm": 11.449,
+      "converged": false,
+      "seconds": 482.6
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 20.56291497740647,
+      "sigma_dbsm": 13.131,
+      "converged": false,
+      "seconds": 462.8
+     }
+    ]
+   }
+  ]
+ },
+ "he111h6": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 36.718151231758284,
+      "sigma_dbsm": 15.649,
+      "converged": false,
+      "seconds": 203.5
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 7.98268154391591,
+      "sigma_dbsm": 9.021,
+      "converged": false,
+      "seconds": 198.3
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 111.80687701389921,
+      "sigma_dbsm": 20.485,
+      "converged": false,
+      "seconds": 201.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 6.669257320044879,
+      "sigma_dbsm": 8.241,
+      "converged": false,
+      "seconds": 206.0
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 8.551839872814293,
+      "sigma_dbsm": 9.321,
+      "converged": false,
+      "seconds": 196.8
+     }
+    ]
+   }
+  ]
+ },
+ "ju88a4": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 12.83801439112392,
+      "sigma_dbsm": 11.085,
+      "converged": false,
+      "seconds": 250.7
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 19.926102027050046,
+      "sigma_dbsm": 12.994,
+      "converged": false,
+      "seconds": 254.3
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 227.0102079514169,
+      "sigma_dbsm": 23.56,
+      "converged": false,
+      "seconds": 280.3
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 20.002710673328036,
+      "sigma_dbsm": 13.011,
+      "converged": false,
+      "seconds": 290.4
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 4.438855688058403,
+      "sigma_dbsm": 6.473,
+      "converged": false,
+      "seconds": 276.9
+     }
+    ]
+   }
+  ]
+ },
+ "il4": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 18.90294516531915,
+      "sigma_dbsm": 12.765,
+      "converged": false,
+      "seconds": 254.7
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 40.58187154633439,
+      "sigma_dbsm": 16.083,
+      "converged": false,
+      "seconds": 240.7
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 140.02327784504163,
+      "sigma_dbsm": 21.462,
+      "converged": false,
+      "seconds": 247.2
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 15.673877068179355,
+      "sigma_dbsm": 11.952,
+      "converged": false,
+      "seconds": 244.9
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 11.534396641719141,
+      "sigma_dbsm": 10.62,
+      "converged": false,
+      "seconds": 244.6
+     }
+    ]
+   }
+  ]
+ },
+ "yak9": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 1.0665324918323937,
+      "sigma_dbsm": 0.28,
+      "converged": false,
+      "seconds": 774.3
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 3.249063025068545,
+      "sigma_dbsm": 5.118,
+      "converged": false,
+      "seconds": 773.4
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 66.22505339620729,
+      "sigma_dbsm": 18.21,
+      "converged": false,
+      "seconds": 781.6
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 4.753343750848293,
+      "sigma_dbsm": 6.77,
+      "converged": false,
+      "seconds": 775.8
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 0.412865946750385,
+      "sigma_dbsm": -3.842,
+      "converged": false,
+      "seconds": 780.5
+     }
+    ]
+   }
+  ]
+ },
+ "la7": {
+  "mesh": "model_rcs.stl",
+  "bands": [
+   {
+    "frequency_GHz": 3.0,
+    "kaModel": 10.0,
+    "angles": [
+     {
+      "angle_deg": 0,
+      "sigma_m2": 2.2141497029038804,
+      "sigma_dbsm": 3.452,
+      "converged": false,
+      "seconds": 468.6
+     },
+     {
+      "angle_deg": 45,
+      "sigma_m2": 2.5795686081610896,
+      "sigma_dbsm": 4.115,
+      "converged": false,
+      "seconds": 460.3
+     },
+     {
+      "angle_deg": 90,
+      "sigma_m2": 46.162634129784095,
+      "sigma_dbsm": 16.643,
+      "converged": false,
+      "seconds": 473.8
+     },
+     {
+      "angle_deg": 135,
+      "sigma_m2": 6.013968505388491,
+      "sigma_dbsm": 7.792,
+      "converged": false,
+      "seconds": 484.4
+     },
+     {
+      "angle_deg": 180,
+      "sigma_m2": 0.8687930228968089,
+      "sigma_dbsm": -0.611,
+      "converged": false,
+      "seconds": 517.7
      }
     ]
    }

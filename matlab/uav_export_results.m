@@ -46,6 +46,10 @@ pop.fitness = result.finalFitness;
 writetable(pop, F('final_population.csv'));
 
 % ---- Figures ------------------------------------------------------------
+% Figures are wrapped as a group: a failed render (e.g. transient memory
+% pressure while Hertzon workers run) must not cost the run its report, its
+% exports or its final status. report_html skips whatever did not render.
+try
 h = result.history;
 fig = figure('Visible', 'off', 'Theme', 'light', 'Position', [0 0 900 450]);
 semilogy(h.generation, h.bestFitness, 'LineWidth', 1.8); hold on;
@@ -112,6 +116,10 @@ bar(categorical(cmp.metric, cmp.metric), 100 * cmp.achieved ./ cmp.requested);
 yline(100, 'r--', 'requested'); grid on; ylabel('Achieved / requested (%)');
 title('Achieved vs requested');
 exportgraphics(fig, F('performance.png'), 'Resolution', 130); close(fig);
+catch figME
+    fprintf(2, 'export: figure rendering failed (%s); report continues without the failed figure\n', figME.message);
+    close all;
+end
 
 writeText(F('report.html'), report_html(result, cfg, best, cmp, genes, rcsVal, F));
 end
@@ -170,8 +178,13 @@ end
 end
 
 function html = report_html(result, cfg, best, cmp, genes, rcsVal, F)
-img = @(n) sprintf('<img src="data:image/png;base64,%s" style="max-width:100%%">', ...
-    matlab.net.base64encode(fileread_bytes(F(n))));
+% A figure that failed to render must not fail the report.
+img = @(n) makeImg(n, F);
+    function s = makeImg(n, F)
+        if ~isfile(F(n)), s = sprintf('<p><i>figure %s unavailable (render failed)</i></p>', n); return; end
+        s = sprintf('<img src="data:image/png;base64,%s" style="max-width:100%%">', ...
+            matlab.net.base64encode(fileread_bytes(F(n))));
+    end
 rows = @(T) strjoin(arrayfun(@(i) "<tr><td>" + strjoin(string(table2cell(T(i, :))), "</td><td>") + "</td></tr>", ...
     1:height(T)), newline);
 hdr = @(T) "<tr><th>" + strjoin(string(T.Properties.VariableNames), "</th><th>") + "</th></tr>";

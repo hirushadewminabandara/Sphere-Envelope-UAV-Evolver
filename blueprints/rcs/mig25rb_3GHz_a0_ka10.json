@@ -1,0 +1,37 @@
+{
+ "hertzon": "0.4.12",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "lambda_m": 0.09993081933333334,
+ "r_model_m": 0.15904483864123142,
+ "samples": [
+  {
+   "id": "mig25rb",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\mig25rb\\model_rcs.stl",
+   "bbox_m": [
+    19.491,
+    13.983,
+    3.708
+   ],
+   "r_eq_m": 5.0174497875196264,
+   "scale": 0.0316983418622023,
+   "r_model_m": 0.15904483864123142,
+   "angles_deg": [
+    0.0
+   ],
+   "sigma_model_m2": [
+    0.012419050139186018
+   ],
+   "sigma_m2": [
+    12.359909494832836
+   ],
+   "rcs_dbsm": [
+    10.92
+   ],
+   "converged": false,
+   "seconds": 157.7,
+   "triangles": 8990
+  }
+ ],
+ "errors": []
+}

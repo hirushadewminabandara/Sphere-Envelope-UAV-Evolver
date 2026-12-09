@@ -69,7 +69,7 @@
  },
  "sources": [
   {
-   "title": "Mikoyan-Gurevich MiG-15 \u2014 Specifications (MiG-15bis)",
+   "title": "Mikoyan-Gurevich MiG-15 — Specifications (MiG-15bis)",
    "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-15",
    "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
   },
@@ -111,5 +111,10 @@
   "rcs_triangles": 9000,
   "rcs_watertight": true,
   "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ },
+ "flightHours": {
+  "hours": null,
+  "evidence": "approx. 13,000 built incl. licence; service 1949-2000s; every airframe far exceeds 100 h",
+  "source_url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-15"
  }
 }

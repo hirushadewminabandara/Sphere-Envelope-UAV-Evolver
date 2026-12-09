@@ -1,0 +1,417 @@
+{
+ "source": "audit/backups/fix1/rcs_doe_results.json (DoE temp workspace, captured 2026-12-09)",
+ "angles_deg": [
+  0,
+  30,
+  45,
+  60,
+  90,
+  120,
+  180
+ ],
+ "samples": [
+  {
+   "id": 1,
+   "converged": [
+    false,
+    true,
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   "seconds": 930.19
+  },
+  {
+   "id": 2,
+   "converged": [
+    true,
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   "seconds": 832.17
+  },
+  {
+   "id": 3,
+   "converged": [
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "seconds": 735.28
+  },
+  {
+   "id": 4,
+   "converged": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "seconds": 852.59
+  },
+  {
+   "id": 5,
+   "converged": [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   "seconds": 605.04
+  },
+  {
+   "id": 6,
+   "converged": [
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    true
+   ],
+   "seconds": 797.27
+  },
+  {
+   "id": 7,
+   "converged": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "seconds": 1066.62
+  },
+  {
+   "id": 8,
+   "converged": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    true,
+    false
+   ],
+   "seconds": 1008.69
+  },
+  {
+   "id": 9,
+   "converged": [
+    false,
+    false,
+    false,
+    true,
+    false,
+    false,
+    true
+   ],
+   "seconds": 582.46
+  },
+  {
+   "id": 10,
+   "converged": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "seconds": 543.43
+  },
+  {
+   "id": 11,
+   "converged": [
+    true,
+    false,
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "seconds": 546.88
+  },
+  {
+   "id": 12,
+   "converged": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   "seconds": 557.82
+  },
+  {
+   "id": 13,
+   "converged": [
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "seconds": 459.19
+  },
+  {
+   "id": 14,
+   "converged": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    true,
+    false
+   ],
+   "seconds": 446.04
+  },
+  {
+   "id": 15,
+   "converged": [
+    true,
+    false,
+    false,
+    true,
+    false,
+    false,
+    false
+   ],
+   "seconds": 556.5
+  },
+  {
+   "id": 16,
+   "converged": [
+    true,
+    true,
+    false,
+    false,
+    false,
+    false,
+    true
+   ],
+   "seconds": 515.16
+  },
+  {
+   "id": 17,
+   "converged": [
+    false,
+    true,
+    true,
+    false,
+    false,
+    false,
+    false
+   ],
+   "seconds": 414.74
+  },
+  {
+   "id": 18,
+   "converged": [
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "seconds": 494.06
+  },
+  {
+   "id": 19,
+   "converged": [
+    true,
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "seconds": 597.28
+  },
+  {
+   "id": 20,
+   "converged": [
+    true,
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "seconds": 563.19
+  },
+  {
+   "id": 21,
+   "converged": [
+    false,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "seconds": 433.69
+  },
+  {
+   "id": 22,
+   "converged": [
+    false,
+    true,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "seconds": 520.75
+  },
+  {
+   "id": 23,
+   "converged": [
+    true,
+    false,
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "seconds": 531.77
+  },
+  {
+   "id": 24,
+   "converged": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "seconds": 552.37
+  },
+  {
+   "id": 25,
+   "converged": [
+    true,
+    true,
+    false,
+    true,
+    true,
+    false,
+    false
+   ],
+   "seconds": 525.92
+  },
+  {
+   "id": 26,
+   "converged": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    true,
+    false
+   ],
+   "seconds": 484.41
+  },
+  {
+   "id": 27,
+   "converged": [
+    true,
+    false,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "seconds": 499.68
+  },
+  {
+   "id": 28,
+   "converged": [
+    false,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false
+   ],
+   "seconds": 487.02
+  },
+  {
+   "id": 29,
+   "converged": [
+    false,
+    true,
+    false,
+    false,
+    false,
+    false,
+    false
+   ],
+   "seconds": 490.5
+  },
+  {
+   "id": 30,
+   "converged": [
+    true,
+    false,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   "seconds": 444.71
+  },
+  {
+   "id": 31,
+   "converged": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "seconds": 539.59
+  }
+ ]
+}

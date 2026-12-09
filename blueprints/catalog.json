@@ -50,6 +50,7 @@
   "body": {
    "width_m": 1.0,
    "height_m": 1.2,
+   "z_wing_m": -0.18,
    "tail": "twin boom, twin fin, central nacelle",
    "wing": "mid-wing, 5 deg leading-edge sweep, zero dihedral"
   },
@@ -70,7 +71,7 @@
   },
   "sources": [
    {
-    "title": "Lockheed P-38 Lightning \u2014 Specifications (P-38L)",
+    "title": "Lockheed P-38 Lightning — Specifications (P-38L)",
     "url": "https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning",
     "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
    },
@@ -87,7 +88,7 @@
    {
     "title": "Lockheed P-38 Lightning 3-view (Wikimedia Commons SVG)",
     "url": "https://commons.wikimedia.org/wiki/File:Lockheed_P-38_Lightning_3-view.svg",
-    "license": "Public domain dedication / free licence \u2014 see file page"
+    "license": "Public domain dedication / free licence — see file page"
    },
    {
     "title": "Meshy.ai P-38 community model page (checked, not used)",
@@ -106,11 +107,11 @@
    }
   ],
   "approximations": [
-   "Overall height is taken as 3.00 m (the figure pinned in the brief). Wikipedia's P-38L specification block quotes 12 ft 10 in (3.91 m); that larger figure appears to include the vertical propeller arc. The mesh uses 3.00 m to the fin tops and documents the discrepancy rather than silently mixing the two.",
+   "Published height: the brief pins 3.00 m; Wikipedia's P-38L specification block quotes 12 ft 10 in (3.91 m), which appears to include the propeller arc. Both are parked heights. This clean-configuration mesh is 2.07 m tall (fin top to boom bottom) because the landing gear and propellers are not modelled; the published figure is never used as a mesh target.",
    "No CC0/PD P-38 mesh with a verifiable licence could be downloaded: the Meshy page returned HTTP 403, the CGTrader asset is royalty-free but not CC0, and the Sketchfab downloads require an authenticated account. The mesh is therefore an original parametric reconstruction from the published dimensions and the public-domain Wikimedia 3-view, as the brief permits.",
    "The wing is modelled as a tapered plate with a NACA 23016/4412 thickness ratio (16% root, 12% tip) and no camber; the real aerofoil's camber and twist are not represented in the RCS mesh.",
    "Booms are circular-section capsules; the real booms are flattened and carry turbocharger bulges. Nacelle/boom fillets, exhausts, radiators and the gun cluster are omitted or simplified.",
-   "Landing gear is omitted (clean configuration). The propeller discs are represented as thin solid discs, which over-predict a static head-on return; the analysis notes this.",
+   "Landing gear and propellers are omitted (clean airframe). Small spinners are modelled as cones; the propeller blades and their discs are not, so the head-on result is the bare-airframe return. A rotating propeller would add a blade-flash contribution not captured here; this makes the head-on number an airframe-only baseline, not a whole-aircraft guarantee.",
    "The central nacelle is an ellipsoid of 6.4 m length and 1.0 x 1.2 m section; the true gondola tapers more sharply behind the cockpit."
   ],
   "notes": "RCS baseline is solved on the reconstructed mesh (not the ellipsoid genome) because the head-on comparison is specifically about the twin-boom shape. Electrical scaling follows the same ka = 8 similarity rule used by the EA surrogate.",
@@ -138,6 +139,11 @@
    "rcs_triangles": 8996,
    "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+  },
+  "flightHours": {
+   "hours": null,
+   "evidence": "10,037 built; US service 1942-1948; every airframe far exceeds 100 h",
+   "source_url": "https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning"
   }
  },
  {
@@ -148,7 +154,7 @@
   "year": 1941,
   "origin": "UK",
   "role": "Single-engine interceptor / air-superiority fighter",
-  "archetype_note": "The classic single-engine fighter of the Battle of Britain era: one compact fuselage, one large frontal engine face and an elliptical wing \u2014 the opposite geometric philosophy to the P-38.",
+  "archetype_note": "The classic single-engine fighter of the Battle of Britain era: one compact fuselage, one large frontal engine face and an elliptical wing — the opposite geometric philosophy to the P-38.",
   "published": {
    "length_m": 9.12,
    "span_m": 11.23,
@@ -191,6 +197,7 @@
   "body": {
    "width_m": 0.8,
    "height_m": 1.1,
+   "z_wing_m": -0.32,
    "tail": "conventional single fin",
    "wing": "low wing, elliptical planform, 6 deg dihedral"
   },
@@ -210,7 +217,7 @@
   },
   "sources": [
    {
-    "title": "Supermarine Spitfire \u2014 Specifications (Mk Vb)",
+    "title": "Supermarine Spitfire — Specifications (Mk Vb)",
     "url": "https://en.wikipedia.org/wiki/Supermarine_Spitfire",
     "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
    },
@@ -252,6 +259,11 @@
    "rcs_triangles": 8996,
    "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+  },
+  "flightHours": {
+   "hours": null,
+   "evidence": "20,351 built; RAF service 1938-1961; every airframe far exceeds 100 h",
+   "source_url": "https://en.wikipedia.org/wiki/Supermarine_Spitfire"
   }
  },
  {
@@ -305,6 +317,7 @@
   "body": {
    "width_m": 1.3,
    "height_m": 2.0,
+   "z_wing_m": -0.28,
    "tail": "single fin, large horizontal tail",
    "wing": "low wing, 4.5 deg dihedral, four nacelles"
   },
@@ -324,7 +337,7 @@
   },
   "sources": [
    {
-    "title": "Boeing B-17 Flying Fortress \u2014 Specifications (B-17G)",
+    "title": "Boeing B-17 Flying Fortress — Specifications (B-17G)",
     "url": "https://en.wikipedia.org/wiki/Boeing_B-17_Flying_Fortress",
     "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
    },
@@ -366,6 +379,11 @@
    "rcs_triangles": 8988,
    "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+  },
+  "flightHours": {
+   "hours": null,
+   "evidence": "12,731 built; US service 1938-1968 (some civil); every airframe far exceeds 100 h",
+   "source_url": "https://en.wikipedia.org/wiki/Boeing_B-17_Flying_Fortress"
   }
  },
  {
@@ -419,6 +437,7 @@
   "body": {
    "width_m": 1.0,
    "height_m": 1.3,
+   "z_wing_m": -0.16,
    "tail": "conventional swept fin",
    "wing": "mid wing, 35 deg sweep, slight anhedral"
   },
@@ -438,7 +457,7 @@
   },
   "sources": [
    {
-    "title": "Mikoyan-Gurevich MiG-15 \u2014 Specifications (MiG-15bis)",
+    "title": "Mikoyan-Gurevich MiG-15 — Specifications (MiG-15bis)",
     "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-15",
     "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
    },
@@ -480,6 +499,11 @@
    "rcs_triangles": 9000,
    "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+  },
+  "flightHours": {
+   "hours": null,
+   "evidence": "approx. 13,000 built incl. licence; service 1949-2000s; every airframe far exceeds 100 h",
+   "source_url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-15"
   }
  },
  {
@@ -533,6 +557,7 @@
   "body": {
    "width_m": 0.9,
    "height_m": 1.1,
+   "z_wing_m": -0.02,
    "tail": "T-tail",
    "wing": "low wing, 0 deg sweep, 10 deg anhedral, very thin"
   },
@@ -552,7 +577,7 @@
   },
   "sources": [
    {
-    "title": "Lockheed F-104 Starfighter \u2014 Specifications (F-104G)",
+    "title": "Lockheed F-104 Starfighter — Specifications (F-104G)",
     "url": "https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter",
     "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
    },
@@ -593,6 +618,11 @@
    "rcs_triangles": 8992,
    "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+  },
+  "flightHours": {
+   "hours": null,
+   "evidence": "approx. 2,578 built; first flight 1954; NATO service into the 2000s; every airframe far exceeds 100 h",
+   "source_url": "https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter"
   }
  },
  {
@@ -646,6 +676,7 @@
   "body": {
    "width_m": 1.0,
    "height_m": 1.3,
+   "z_wing_m": -0.1,
    "tail": "single fin, conventional tail",
    "wing": "mid wing, cropped delta, blended wing-body"
   },
@@ -665,7 +696,7 @@
   },
   "sources": [
    {
-    "title": "General Dynamics F-16 Fighting Falcon \u2014 Specifications (Block 50)",
+    "title": "General Dynamics F-16 Fighting Falcon — Specifications (Block 50)",
     "url": "https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon",
     "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
    },
@@ -706,6 +737,11 @@
    "rcs_triangles": 8990,
    "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+  },
+  "flightHours": {
+   "hours": null,
+   "evidence": "over 4,600 built; first flight 1974; continuous production and service since; every airframe far exceeds 100 h",
+   "source_url": "https://en.wikipedia.org/wiki/General_Dynamics_F-16_Fighting_Falcon"
   }
  },
  {
@@ -759,6 +795,7 @@
   "body": {
    "width_m": 3.2,
    "height_m": 0.9,
+   "z_wing_m": 0.0,
    "tail": "none (tailless flying wing)",
    "wing": "blended lambda/delta flying wing, no dihedral"
   },
@@ -778,7 +815,7 @@
   },
   "sources": [
    {
-    "title": "Lockheed Martin RQ-170 Sentinel \u2014 Specifications",
+    "title": "Lockheed Martin RQ-170 Sentinel — Specifications",
     "url": "https://en.wikipedia.org/wiki/Lockheed_Martin_RQ-170_Sentinel",
     "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
    }
@@ -814,6 +851,11 @@
    "rcs_triangles": 8994,
    "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+  },
+  "flightHours": {
+   "hours": null,
+   "evidence": "operational since approx. 2007; programme hours classified; hours not published",
+   "source_url": "https://en.wikipedia.org/wiki/Lockheed_Martin_RQ-170_Sentinel"
   }
  },
  {
@@ -1861,7 +1903,7 @@
    "voxel_m": 0.1756,
    "thin_surface_padding_m": 0.439,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8986,
+   "rcs_triangles": 37792,
    "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
@@ -7444,7 +7486,7 @@
    "voxel_m": 0.0636,
    "thin_surface_padding_m": 0.1591,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8982,
+   "rcs_triangles": 33628,
    "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
@@ -7890,12 +7932,12 @@
   "notes": "Flight-hour evidence: Developmental flight test documented since 2019 (T1 asset); fleet hours not public (https://en.wikipedia.org/wiki/Boeing_MQ-25_Stingray)",
   "mesh_stats": {
    "file": "model.stl",
-   "triangles": 25961,
-   "vertices": 12996,
-   "watertight": false,
+   "triangles": 25990,
+   "vertices": 12997,
+   "watertight": true,
    "winding_consistent": true,
-   "volume_m3": -43.861,
-   "surface_area_m2": 212.51,
+   "volume_m3": 43.861,
+   "surface_area_m2": 213.318,
    "bbox_m": [
     15.272,
     22.967,
@@ -7909,8 +7951,8 @@
    "voxel_m": 0.1166,
    "thin_surface_padding_m": 0.2915,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8993,
-   "rcs_watertight": false,
+   "rcs_triangles": 35414,
+   "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
  },
@@ -8007,12 +8049,12 @@
   "notes": "Flight-hour evidence: ~18,500 built; USAAF/USN service 1942-45 with enormous operational sortie totals (https://en.wikipedia.org/wiki/Consolidated_B-24_Liberator)",
   "mesh_stats": {
    "file": "model.stl",
-   "triangles": 25982,
-   "vertices": 13004,
-   "watertight": false,
+   "triangles": 26006,
+   "vertices": 13005,
+   "watertight": true,
    "winding_consistent": true,
-   "volume_m3": -108.3223,
-   "surface_area_m2": 390.345,
+   "volume_m3": 108.3223,
+   "surface_area_m2": 391.554,
    "bbox_m": [
     20.313,
     33.628,
@@ -8026,8 +8068,8 @@
    "voxel_m": 0.1707,
    "thin_surface_padding_m": 0.4267,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8989,
-   "rcs_watertight": false,
+   "rcs_triangles": 30514,
+   "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
  },
@@ -8240,12 +8282,12 @@
   "notes": "Flight-hour evidence: ~7,400 built; RAF Bomber Command flew the type on tens of thousands of sorties 1942-45 (https://en.wikipedia.org/wiki/Avro_Lancaster)",
   "mesh_stats": {
    "file": "model.stl",
-   "triangles": 25930,
-   "vertices": 12972,
-   "watertight": false,
+   "triangles": 25950,
+   "vertices": 12973,
+   "watertight": true,
    "winding_consistent": true,
-   "volume_m3": -147.8404,
-   "surface_area_m2": 473.943,
+   "volume_m3": 147.8404,
+   "surface_area_m2": 475.058,
    "bbox_m": [
     20.892,
     31.18,
@@ -8259,8 +8301,8 @@
    "voxel_m": 0.1583,
    "thin_surface_padding_m": 0.3957,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8981,
-   "rcs_watertight": false,
+   "rcs_triangles": 32388,
+   "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
  },
@@ -8357,12 +8399,12 @@
   "notes": "Flight-hour evidence: ~6,100 built; RAF Bomber Command operational 1941-45 (https://en.wikipedia.org/wiki/Handley_Page_Halifax)",
   "mesh_stats": {
    "file": "model.stl",
-   "triangles": 25953,
-   "vertices": 12988,
-   "watertight": false,
+   "triangles": 25974,
+   "vertices": 12989,
+   "watertight": true,
    "winding_consistent": true,
-   "volume_m3": -147.5039,
-   "surface_area_m2": 474.781,
+   "volume_m3": 147.5039,
+   "surface_area_m2": 475.447,
    "bbox_m": [
     21.659,
     31.681,
@@ -8376,8 +8418,8 @@
    "voxel_m": 0.1616,
    "thin_surface_padding_m": 0.4041,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8991,
-   "rcs_watertight": false,
+   "rcs_triangles": 32056,
+   "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
  },
@@ -8473,12 +8515,12 @@
   "notes": "Flight-hour evidence: ~7,000 built; Luftwaffe bomber arm 1937-45, massive sortie totals (https://en.wikipedia.org/wiki/Heinkel_He_111)",
   "mesh_stats": {
    "file": "model.stl",
-   "triangles": 25958,
-   "vertices": 12991,
-   "watertight": false,
+   "triangles": 25980,
+   "vertices": 12992,
+   "watertight": true,
    "winding_consistent": true,
-   "volume_m3": -86.5704,
-   "surface_area_m2": 314.575,
+   "volume_m3": 86.5704,
+   "surface_area_m2": 315.284,
    "bbox_m": [
     16.223,
     22.666,
@@ -8492,8 +8534,8 @@
    "voxel_m": 0.1151,
    "thin_surface_padding_m": 0.2876,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 9000,
-   "rcs_watertight": false,
+   "rcs_triangles": 32530,
+   "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
  },
@@ -8589,12 +8631,12 @@
   "notes": "Flight-hour evidence: ~15,000 built; Luftwaffe service on every front 1939-45 (https://en.wikipedia.org/wiki/Junkers_Ju_88)",
   "mesh_stats": {
    "file": "model.stl",
-   "triangles": 25934,
-   "vertices": 12975,
-   "watertight": false,
+   "triangles": 25948,
+   "vertices": 12976,
+   "watertight": true,
    "winding_consistent": true,
-   "volume_m3": -49.7119,
-   "surface_area_m2": 215.453,
+   "volume_m3": 49.7119,
+   "surface_area_m2": 215.824,
    "bbox_m": [
     14.414,
     20.138,
@@ -8608,8 +8650,8 @@
    "voxel_m": 0.1022,
    "thin_surface_padding_m": 0.2556,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8987,
-   "rcs_watertight": false,
+   "rcs_triangles": 35964,
+   "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
  },
@@ -8937,12 +8979,12 @@
   "notes": "Flight-hour evidence: ~5,250 built; VVS long-range aviation 1941-45 (https://en.wikipedia.org/wiki/Ilyushin_Il-4)",
   "mesh_stats": {
    "file": "model.stl",
-   "triangles": 25929,
-   "vertices": 12976,
-   "watertight": false,
+   "triangles": 25950,
+   "vertices": 12977,
+   "watertight": true,
    "winding_consistent": true,
-   "volume_m3": -60.0714,
-   "surface_area_m2": 251.897,
+   "volume_m3": 60.0714,
+   "surface_area_m2": 252.463,
    "bbox_m": [
     14.626,
     21.502,
@@ -8956,8 +8998,8 @@
    "voxel_m": 0.1091,
    "thin_surface_padding_m": 0.2729,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8986,
-   "rcs_watertight": false,
+   "rcs_triangles": 36306,
+   "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
  },
@@ -9053,12 +9095,12 @@
   "notes": "Flight-hour evidence: ~10,000 built; transport fleets logged the type for decades, far beyond 100 type-hours (https://en.wikipedia.org/wiki/Douglas_C-47_Skytrain)",
   "mesh_stats": {
    "file": "model.stl",
-   "triangles": 25955,
-   "vertices": 12989,
-   "watertight": false,
+   "triangles": 25976,
+   "vertices": 12990,
+   "watertight": true,
    "winding_consistent": true,
-   "volume_m3": -106.4725,
-   "surface_area_m2": 367.835,
+   "volume_m3": 106.4725,
+   "surface_area_m2": 368.68,
    "bbox_m": [
     19.414,
     29.195,
@@ -9072,8 +9114,8 @@
    "voxel_m": 0.1482,
    "thin_surface_padding_m": 0.3705,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8991,
-   "rcs_watertight": false,
+   "rcs_triangles": 38664,
+   "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
  },
@@ -9286,12 +9328,12 @@
   "notes": "Flight-hour evidence: ~2,700 built; Aeroflot and VVS transport service 1940s-1950s (https://en.wikipedia.org/wiki/Lisunov_Li-2)",
   "mesh_stats": {
    "file": "model.stl",
-   "triangles": 25964,
-   "vertices": 12995,
-   "watertight": false,
+   "triangles": 25988,
+   "vertices": 12996,
+   "watertight": true,
    "winding_consistent": true,
-   "volume_m3": -105.4099,
-   "surface_area_m2": 363.641,
+   "volume_m3": 105.4099,
+   "surface_area_m2": 364.533,
    "bbox_m": [
     19.507,
     28.894,
@@ -9305,8 +9347,8 @@
    "voxel_m": 0.1467,
    "thin_surface_padding_m": 0.3667,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8994,
-   "rcs_watertight": false,
+   "rcs_triangles": 39030,
+   "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
  },
@@ -10092,12 +10134,12 @@
   "notes": "Flight-hour evidence: ~16,700 built; VVS front-line service 1942-45 (https://en.wikipedia.org/wiki/Yakovlev_Yak-9)",
   "mesh_stats": {
    "file": "model.stl",
-   "triangles": 25907,
-   "vertices": 12964,
-   "watertight": false,
+   "triangles": 25926,
+   "vertices": 12965,
+   "watertight": true,
    "winding_consistent": true,
-   "volume_m3": -7.7734,
-   "surface_area_m2": 64.669,
+   "volume_m3": 7.7734,
+   "surface_area_m2": 64.764,
    "bbox_m": [
     8.826,
     9.768,
@@ -10111,8 +10153,8 @@
    "voxel_m": 0.0496,
    "thin_surface_padding_m": 0.124,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8987,
-   "rcs_watertight": false,
+   "rcs_triangles": 36190,
+   "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
  },
@@ -10207,12 +10249,12 @@
   "notes": "Flight-hour evidence: ~5,700 built; VVS service from 1944 (https://en.wikipedia.org/wiki/Lavochkin_La-7)",
   "mesh_stats": {
    "file": "model.stl",
-   "triangles": 25913,
-   "vertices": 12966,
-   "watertight": false,
+   "triangles": 25930,
+   "vertices": 12967,
+   "watertight": true,
    "winding_consistent": true,
-   "volume_m3": -8.4848,
-   "surface_area_m2": 66.575,
+   "volume_m3": 8.4848,
+   "surface_area_m2": 66.668,
    "bbox_m": [
     9.018,
     9.708,
@@ -10226,8 +10268,8 @@
    "voxel_m": 0.0493,
    "thin_surface_padding_m": 0.1232,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 8987,
-   "rcs_watertight": false,
+   "rcs_triangles": 37918,
+   "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
  },
@@ -10803,7 +10845,7 @@
    "voxel_m": 0.0636,
    "thin_surface_padding_m": 0.1591,
    "rcs_file": "model_rcs.stl",
-   "rcs_triangles": 9000,
+   "rcs_triangles": 39352,
    "rcs_watertight": true,
    "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
   }
