@@ -1,0 +1,116 @@
+{
+ "id": "rq4b",
+ "name": "Northrop Grumman RQ-4B Global Hawk",
+ "short": "RQ-4B",
+ "era": "Modern",
+ "year": 2003,
+ "origin": "USA",
+ "role": "HALE UAV",
+ "archetype_note": "High-altitude long-endurance jet UAV with 40 m wing and V-tail; maritime and ISR variants.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "50+ built; USAF and NATO AGS operations 2001-present, high cumulative fleet hours",
+  "source_url": "https://en.wikipedia.org/wiki/Northrop_Grumman_RQ-4_Global_Hawk"
+ },
+ "published": {
+  "length_m": 14.5,
+  "span_m": 39.9,
+  "height_m": 4.7,
+  "wingArea_m2": 49.9,
+  "aspectRatio": 31.9,
+  "emptyMass_kg": 6781,
+  "grossMass_kg": 13150,
+  "mtow_kg": 14628,
+  "engineCount": 1,
+  "engineThrust_kN": 34.0,
+  "engines": "1 x Rolls-Royce F137-RR-100 turbofan",
+  "maxSpeed_kmh": 629,
+  "cruiseSpeed_kmh": 570,
+  "range_km": 22780,
+  "ferryRange_km": 22780,
+  "ceiling_m": 18300,
+  "climb_ms": 9.0,
+  "wingLoading_kgm2": 293.2,
+  "airfoil": "Northrop high-lift",
+  "cgFromNose_m": 6.2
+ },
+ "mass": {
+  "structure": 3400,
+  "propulsion": 1100,
+  "systems": 800,
+  "armament": 0,
+  "equipment": 481,
+  "fuel": 1000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg; sensor payload counted in gross"
+ },
+ "aero": {
+  "Cd0": 0.02,
+  "oswald": 0.88,
+  "CLmax": 1.5,
+  "L_Dmax": 25.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.5,
+  "height_m": 1.6,
+  "z_wing_m": 0.3,
+  "tail": "V-tail (approximated single fin + tailplane)",
+  "wing": "extreme-aspect shoulder wing",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 5.0,
+  "dihedral_deg": 3.0,
+  "taper": 0.3
+ },
+ "sources": [
+  {
+   "title": "Wikipedia RQ-4 spec block",
+   "url": "https://en.wikipedia.org/wiki/Northrop_Grumman_RQ-4_Global_Hawk",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "V-tail simplified to single fin + tailplane; top-mounted intake simplified",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 50+ built; USAF and NATO AGS operations 2001-present, high cumulative fleet hours (https://en.wikipedia.org/wiki/Northrop_Grumman_RQ-4_Global_Hawk)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 12476,
+  "vertices": 6240,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 49.0473,
+  "surface_area_m2": 222.048,
+  "bbox_m": [
+   14.422,
+   40.016,
+   3.656
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2031,
+  "thin_surface_padding_m": 0.5078,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8996,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "id": "a400m",
+ "name": "Airbus A400M Atlas",
+ "short": "A400M",
+ "era": "Modern",
+ "year": 2013,
+ "origin": "Europe",
+ "role": "Tactical transport",
+ "archetype_note": "European turboprop airlifter with the most powerful turboprops ever fitted to an aircraft.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "150+ delivered; eight European launch nations 2013-present incl Kabul airlift 2021",
+  "source_url": "https://en.wikipedia.org/wiki/Airbus_A400M_Atlas"
+ },
+ "published": {
+  "length_m": 45.1,
+  "span_m": 42.4,
+  "height_m": 14.7,
+  "wingArea_m2": 221.0,
+  "aspectRatio": 8.13,
+  "emptyMass_kg": 66500,
+  "grossMass_kg": 132000,
+  "mtow_kg": 141000,
+  "engineCount": 4,
+  "enginePower_kW": 32812.0,
+  "engines": "4 x Europrop TP400-D6 turboprops",
+  "maxSpeed_kmh": 780,
+  "cruiseSpeed_kmh": 780,
+  "range_km": 3300,
+  "ferryRange_km": 4800,
+  "ceiling_m": 11300,
+  "climb_ms": 8.0,
+  "wingLoading_kgm2": 637.9,
+  "airfoil": "Airbus transonic",
+  "cgFromNose_m": 19.5
+ },
+ "mass": {
+  "structure": 34000,
+  "propulsion": 11000,
+  "systems": 6500,
+  "armament": 0,
+  "equipment": 7000,
+  "fuel": 8000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.03,
+  "oswald": 0.8,
+  "CLmax": 2.0,
+  "L_Dmax": 13.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 4.0,
+  "height_m": 4.1,
+  "z_wing_m": 0.4,
+  "tail": "T-tail",
+  "wing": "swept shoulder wing",
+  "tailType": "t_tail",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 15.0,
+  "dihedral_deg": 4.0,
+  "taper": 0.35,
+  "nacelleSpanFrac": 0.3
+ },
+ "sources": [
+  {
+   "title": "Wikipedia A400M spec block",
+   "url": "https://en.wikipedia.org/wiki/Airbus_A400M_Atlas",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Propellers modelled as spinners",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 150+ delivered; eight European launch nations 2013-present incl Kabul airlift 2021 (https://en.wikipedia.org/wiki/Airbus_A400M_Atlas)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25948,
+  "vertices": 12978,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 555.8333,
+  "surface_area_m2": 1048.026,
+  "bbox_m": [
+   44.51,
+   42.574,
+   8.95
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2419,
+  "thin_surface_padding_m": 0.6047,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8990,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

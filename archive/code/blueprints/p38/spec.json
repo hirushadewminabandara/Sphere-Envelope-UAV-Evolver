@@ -1,0 +1,147 @@
+{
+ "id": "p38",
+ "name": "Lockheed P-38L Lightning",
+ "short": "P-38L Lightning",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "USA",
+ "role": "Twin-boom high-altitude fighter / interceptor",
+ "archetype_note": "Specifically requested. The twin-boom layout puts the engines and tail surfaces on two slender booms either side of a compact central nacelle, which is the geometric feature usually credited with the type's small head-on radar return.",
+ "published": {
+  "length_m": 11.53,
+  "span_m": 15.85,
+  "height_m": 3.0,
+  "wingArea_m2": 30.43,
+  "aspectRatio": 8.26,
+  "emptyMass_kg": 5806,
+  "grossMass_kg": 7938,
+  "mtow_kg": 9798,
+  "engineCount": 2,
+  "enginePower_kW": 1193.0,
+  "engines": "2 x Allison V-1710-111/-113 V-12, 1,600 hp (1,193 kW) each at WEP",
+  "maxSpeed_kmh": 666,
+  "cruiseSpeed_kmh": 443,
+  "range_km": 2092,
+  "ferryRange_km": 5311,
+  "ceiling_m": 13411,
+  "climb_ms": 24.1,
+  "wingLoading_kgm2": 260.8,
+  "airfoil": "NACA 23016 (root) / NACA 4412 (tip)",
+  "cgFromNose_m": 5.5
+ },
+ "mass": {
+  "structure": 3050,
+  "propulsion": 1320,
+  "systems": 610,
+  "armament": 520,
+  "equipment": 306,
+  "fuel": 1130,
+  "payload": 1002,
+  "note": "Empty mass 5,806 kg is published; the component split is an estimate constrained to sum to it. Fuel 1,130 kg corresponds to the P-38L internal tankage (~410 US gal). Payload is the gross-minus-empty-minus-fuel residual (pilot, ammunition, oil, oxygen)."
+ },
+ "aero": {
+  "Cd0": 0.0268,
+  "oswald": 0.75,
+  "CLmax": 1.4,
+  "L_Dmax": 13.5,
+  "note": "Cd0 and L/D from NASA SP-468 Appendix A; Oswald e and CLmax estimated."
+ },
+ "body": {
+  "width_m": 1.0,
+  "height_m": 1.2,
+  "z_wing_m": -0.18,
+  "tail": "twin boom, twin fin, central nacelle",
+  "wing": "mid-wing, 5 deg leading-edge sweep, zero dihedral"
+ },
+ "mesh": "p38",
+ "rcs": {
+  "bands_GHz": [
+   0.2,
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90,
+   135,
+   180
+  ],
+  "note": "The anecdote is from metric/VHF early-warning radar, so 0.2 GHz (lambda = 1.5 m) is solved in addition to the 3 GHz S-band default."
+ },
+ "sources": [
+  {
+   "title": "Lockheed P-38 Lightning — Specifications (P-38L)",
+   "url": "https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning",
+   "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
+  },
+  {
+   "title": "NASA SP-468, Quest for Performance: The Evolution of Modern Aircraft, Appendix A",
+   "url": "https://www.hq.nasa.gov/pao/History/SP-468/app-a2.htm",
+   "license": "Public domain (NASA)"
+  },
+  {
+   "title": "Lockheed P-38L Lightning 3-view line drawing (Wikimedia Commons)",
+   "url": "https://commons.wikimedia.org/wiki/File:Lockheed_P-38L_Lightning_3-view_line_drawing.png",
+   "license": "Public domain (US Government work)"
+  },
+  {
+   "title": "Lockheed P-38 Lightning 3-view (Wikimedia Commons SVG)",
+   "url": "https://commons.wikimedia.org/wiki/File:Lockheed_P-38_Lightning_3-view.svg",
+   "license": "Public domain dedication / free licence — see file page"
+  },
+  {
+   "title": "Meshy.ai P-38 community model page (checked, not used)",
+   "url": "https://www.meshy.ai/posts/0197324e-6618-758a-ac4c-90bb268a8b9a",
+   "license": "Page returned HTTP 403 to automated access; download terms could not be verified, so not used"
+  },
+  {
+   "title": "CGTrader P-38 model listing (checked, not used)",
+   "url": "https://cgtrader.com/3d-models/aircraft/military-aircraft/lockheed-p-38-lightning-9776aa1f-9bee-41e6-8b02-775ca3931687",
+   "license": "Royalty-free commercial licence, not CC0; not used"
+  },
+  {
+   "title": "Sketchfab P-38 models (checked, not used)",
+   "url": "https://sketchfab.com/3d-models/lockheed-p-38-lightning-5d4cc313068e470292de518ea28f2f30",
+   "license": "Per-model licence; downloads require an account and were not verifiable, so not used"
+  }
+ ],
+ "approximations": [
+  "Published height: the brief pins 3.00 m; Wikipedia's P-38L specification block quotes 12 ft 10 in (3.91 m), which appears to include the propeller arc. Both are parked heights. This clean-configuration mesh is 2.07 m tall (fin top to boom bottom) because the landing gear and propellers are not modelled; the published figure is never used as a mesh target.",
+  "No CC0/PD P-38 mesh with a verifiable licence could be downloaded: the Meshy page returned HTTP 403, the CGTrader asset is royalty-free but not CC0, and the Sketchfab downloads require an authenticated account. The mesh is therefore an original parametric reconstruction from the published dimensions and the public-domain Wikimedia 3-view, as the brief permits.",
+  "The wing is modelled as a tapered plate with a NACA 23016/4412 thickness ratio (16% root, 12% tip) and no camber; the real aerofoil's camber and twist are not represented in the RCS mesh.",
+  "Booms are circular-section capsules; the real booms are flattened and carry turbocharger bulges. Nacelle/boom fillets, exhausts, radiators and the gun cluster are omitted or simplified.",
+  "Landing gear and propellers are omitted (clean airframe). Small spinners are modelled as cones; the propeller blades and their discs are not, so the head-on result is the bare-airframe return. A rotating propeller would add a blade-flash contribution not captured here; this makes the head-on number an airframe-only baseline, not a whole-aircraft guarantee.",
+  "The central nacelle is an ellipsoid of 6.4 m length and 1.0 x 1.2 m section; the true gondola tapers more sharply behind the cockpit."
+ ],
+ "notes": "RCS baseline is solved on the reconstructed mesh (not the ellipsoid genome) because the head-on comparison is specifically about the twin-boom shape. Electrical scaling follows the same ka = 8 similarity rule used by the EA surrogate.",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25912,
+  "vertices": 12956,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 21.8273,
+  "surface_area_m2": 143.124,
+  "bbox_m": [
+   11.539,
+   15.903,
+   2.071
+  ],
+  "grid": [
+   240,
+   240,
+   240
+  ],
+  "voxel_m": 0.074,
+  "thin_surface_padding_m": 0.1849,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8996,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ },
+ "flightHours": {
+  "hours": null,
+  "evidence": "10,037 built; US service 1942-1948; every airframe far exceeds 100 h",
+  "source_url": "https://en.wikipedia.org/wiki/Lockheed_P-38_Lightning"
+ }
+}

@@ -1,0 +1,6 @@
+cff-version: 1.2.0
+title: "History as a Seed Bank: Evaluating Evolutionary Aircraft Geometry Design against Its Own Starting Points"
+type: dataset
+authors:
+  - name: "Anonymous (double-blind)"
+message: "Phase 3 campaign artefacts: 130-run RQ1 comparison (seeded GA, unseeded GA, random search, static historical baseline) with pre-registered statistics and plausibility check."

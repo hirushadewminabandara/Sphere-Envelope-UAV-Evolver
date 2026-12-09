@@ -198,14 +198,16 @@ model.featureNames = allNames(idx);
 % separately and must never be presented as evidence that the surrogate
 % generalises.
 model.r2 = r2Ship;
-model.rmseLog10 = rmseShip;              % log10(m^2) units (kept for compatibility)
-model.rmseCvDb = 10 * rmseShip;          % TRUE dB units (bug fix: rmseCvDb previously held log10 mislabeled as dB)
-model.rmseTrainDb = 10 * rmseTrain;      % TRUE dB units (same fix)
+% UNIT TRUTH (2026-12-09, Step 2 revert): the residual y = sigmaDb -
+% baselineDb is in dB (both terms are 10*log10 of m^2), so rmseCv /
+% rmseTrain were ALWAYS true dB.  The 2026-12-09 x10 "fix" was itself the
+% error and is reverted here.
+model.rmseCvDb = rmseShip;
+model.rmseTrainDb = rmseTrain;
 model.r2Train = r2Train;
 model.r2Cv = r2Ship;
-model.rmseCvDb = 10 * rmseShip;   % dB (see fix note above; was log10 mislabeled as dB)
 model.r2Attempted = r2Best;
-model.cvPredictionsDb = 10 * cvPred;   % dB (bug fix: previously stored log10 mislabeled as dB)
+model.cvPredictionsDb = cvPred;   % dB (revert of the x10; y was always dB)
 model.gpPredictionsCv = gpPredCv;
 model.validationMethod = 'leave-one-geometry-out cross-validation; all aspect solves held out together';
 model.methodNote = sprintf(['%d of %d aspects ship the ridge residual, %d the GP; ' ...

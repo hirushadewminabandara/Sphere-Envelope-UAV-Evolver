@@ -1,0 +1,116 @@
+{
+ "id": "mig23ml",
+ "name": "Mikoyan-Gurevich MiG-23ML",
+ "short": "MiG-23ML",
+ "era": "Cold War",
+ "year": 1977,
+ "origin": "USSR",
+ "role": "Fighter",
+ "archetype_note": "Lightened variable-sweep Flogger; improved R-35 engine and avionics over earlier MiG-23s.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~5,000 MiG-23 family built; Warsaw Pact and export fleets 1970s-90s",
+  "source_url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-23"
+ },
+ "published": {
+  "length_m": 16.7,
+  "span_m": 13.97,
+  "height_m": 4.82,
+  "wingArea_m2": 37.35,
+  "aspectRatio": 5.23,
+  "emptyMass_kg": 10300,
+  "grossMass_kg": 16000,
+  "mtow_kg": 18100,
+  "engineCount": 1,
+  "engineThrust_kN": 127.5,
+  "engines": "1 x Tumansky R-35-300",
+  "maxSpeed_kmh": 2445,
+  "cruiseSpeed_kmh": 1000,
+  "range_km": 1000,
+  "ferryRange_km": 2500,
+  "ceiling_m": 18500,
+  "climb_ms": 200.0,
+  "wingLoading_kgm2": 428.4,
+  "airfoil": "TsAGI swept",
+  "cgFromNose_m": 7.4
+ },
+ "mass": {
+  "structure": 5100,
+  "propulsion": 2000,
+  "systems": 900,
+  "armament": 300,
+  "equipment": 800,
+  "fuel": 1200,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.025,
+  "oswald": 0.74,
+  "CLmax": 1.3,
+  "L_Dmax": 11.5,
+  "note": "class-typical estimates; sweep fixed at 30 deg in mesh"
+ },
+ "body": {
+  "width_m": 1.5,
+  "height_m": 1.6,
+  "z_wing_m": -0.2,
+  "tail": "single fin + tailplane",
+  "wing": "variable-sweep wing fixed at 30 deg",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 30.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.2
+ },
+ "sources": [
+  {
+   "title": "Wikipedia MiG-23 spec block",
+   "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-23",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Variable sweep frozen at 30 deg",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~5,000 MiG-23 family built; Warsaw Pact and export fleets 1970s-90s (https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-23)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25936,
+  "vertices": 12970,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 32.8765,
+  "surface_area_m2": 152.921,
+  "bbox_m": [
+   16.481,
+   13.973,
+   3.493
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0896,
+  "thin_surface_padding_m": 0.2239,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8998,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

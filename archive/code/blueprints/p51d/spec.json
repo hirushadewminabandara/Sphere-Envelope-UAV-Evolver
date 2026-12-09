@@ -1,0 +1,116 @@
+{
+ "id": "p51d",
+ "name": "North American P-51D Mustang",
+ "short": "P-51D",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "USA",
+ "role": "Escort fighter",
+ "archetype_note": "Laminar-flow wing, Merlin-powered long-range escort; the definitive US piston escort fighter.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~9,500 P-51D built of 15,000+ total; USAAF ETO/PTO service 1943-45 plus postwar users give type-level flying far above 100 h",
+  "source_url": "https://en.wikipedia.org/wiki/North_American_P-51_Mustang"
+ },
+ "published": {
+  "length_m": 9.83,
+  "span_m": 11.28,
+  "height_m": 4.17,
+  "wingArea_m2": 21.83,
+  "aspectRatio": 5.83,
+  "emptyMass_kg": 3465,
+  "grossMass_kg": 4590,
+  "mtow_kg": 5490,
+  "engineCount": 1,
+  "enginePower_kW": 1110.0,
+  "engines": "1 x Packard V-1650-7 Merlin V-12",
+  "maxSpeed_kmh": 703,
+  "cruiseSpeed_kmh": 580,
+  "range_km": 2755,
+  "ferryRange_km": 3326,
+  "ceiling_m": 12800,
+  "climb_ms": 16.3,
+  "wingLoading_kgm2": 251.5,
+  "airfoil": "NACA/NAA laminar-flow",
+  "cgFromNose_m": 4.2
+ },
+ "mass": {
+  "structure": 1750,
+  "propulsion": 750,
+  "systems": 300,
+  "armament": 300,
+  "equipment": 200,
+  "fuel": 165,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg; drop-tank fuel counted in gross"
+ },
+ "aero": {
+  "Cd0": 0.02,
+  "oswald": 0.8,
+  "CLmax": 1.4,
+  "L_Dmax": 13.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.1,
+  "height_m": 1.1,
+  "z_wing_m": -0.15,
+  "tail": "single fin + tailplane",
+  "wing": "low laminar tapered wing",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.5
+ },
+ "sources": [
+  {
+   "title": "Wikipedia P-51 Mustang spec block",
+   "url": "https://en.wikipedia.org/wiki/North_American_P-51_Mustang",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split is an estimate summing to published empty mass",
+  "Wing area from published 21.83 m2",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~9,500 P-51D built of 15,000+ total; USAAF ETO/PTO service 1943-45 plus postwar users give type-level flying far above 100 h (https://en.wikipedia.org/wiki/North_American_P-51_Mustang)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25918,
+  "vertices": 12961,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 10.9032,
+  "surface_area_m2": 82.675,
+  "bbox_m": [
+   10.107,
+   11.313,
+   2.527
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0574,
+  "thin_surface_padding_m": 0.1436,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8996,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "id": "b21",
+ "name": "Northrop Grumman B-21 Raider",
+ "short": "B-21",
+ "era": "Modern",
+ "year": 2023,
+ "origin": "USA",
+ "role": "Stealth bomber",
+ "archetype_note": "Next-generation flying-wing stealth bomber in developmental flight test; most dimensions are public estimates.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "Developmental flight test since first flight Nov 2023; second test aircraft joined Edwards AFB testing Sep 2025 (hours classified)",
+  "source_url": "https://www.stratcom.mil/Media/News/News-Article-View/Article/4302157/us-air-force-announces-arrival-of-second-b-21-test-aircraft-at-edwards-afb/"
+ },
+ "published": {
+  "length_m": 15.8,
+  "span_m": 41.0,
+  "height_m": 4.5,
+  "wingArea_m2": 320.0,
+  "aspectRatio": 5.25,
+  "emptyMass_kg": 55000,
+  "grossMass_kg": 110000,
+  "mtow_kg": 135000,
+  "engineCount": 2,
+  "engineThrust_kN": 130.0,
+  "engines": "2 x PW9000-class (est)",
+  "maxSpeed_kmh": 1000,
+  "cruiseSpeed_kmh": 900,
+  "range_km": 8500,
+  "ferryRange_km": 9600,
+  "ceiling_m": 15000,
+  "climb_ms": 10.0,
+  "wingLoading_kgm2": 421.9,
+  "airfoil": "Northrop low-observable series (est)",
+  "cgFromNose_m": 7.0
+ },
+ "mass": {
+  "structure": 28000,
+  "propulsion": 4500,
+  "systems": 7000,
+  "armament": 100,
+  "equipment": 7400,
+  "fuel": 8000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.016,
+  "oswald": 0.8,
+  "CLmax": 1.3,
+  "L_Dmax": 18.0,
+  "note": "estimates: limited public data"
+ },
+ "body": {
+  "width_m": 2.6,
+  "height_m": 1.9,
+  "z_wing_m": 0.0,
+  "tail": "none (flying wing)",
+  "wing": "tailless flying wing",
+  "tailType": "none",
+  "engineLayout": "flying_wing_buried",
+  "sweep_deg": 33.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "US Strategic Command: second B-21 at Edwards AFB (fetched this session)",
+   "url": "https://www.stratcom.mil/Media/News/News-Article-View/Article/4302157/us-air-force-announces-arrival-of-second-b-21-test-aircraft-at-edwards-afb/",
+   "license": "US Government public affairs, facts reused"
+  },
+  {
+   "title": "Wikipedia B-21 Raider spec block",
+   "url": "https://en.wikipedia.org/wiki/Northrop_Grumman_B-21_Raider",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "ALL published values are public estimates (marked est); hours not public",
+  "Mass split estimated",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: Developmental flight test since first flight Nov 2023; second test aircraft joined Edwards AFB testing Sep 2025 (hours classified) (https://www.stratcom.mil/Media/News/News-Article-View/Article/4302157/us-air-force-announces-arrival-of-second-b-21-test-aircraft-at-edwards-afb/)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25982,
+  "vertices": 12993,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 280.7054,
+  "surface_area_m2": 704.125,
+  "bbox_m": [
+   14.82,
+   41.119,
+   1.461
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2087,
+  "thin_surface_padding_m": 0.5218,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

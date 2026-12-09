@@ -1,0 +1,117 @@
+{
+ "id": "sr71a",
+ "name": "Lockheed SR-71A Blackbird",
+ "short": "SR-71A",
+ "era": "Cold War",
+ "year": 1966,
+ "origin": "USA",
+ "role": "Strategic reconnaissance",
+ "archetype_note": "Mach 3+ titanium reconnaissance aircraft with chined fuselage and movable inlet cones.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "32 built; USAF 9th SRW operations 1966-1998, ~17,300 total sorties",
+  "source_url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird"
+ },
+ "published": {
+  "length_m": 32.74,
+  "span_m": 16.94,
+  "height_m": 5.64,
+  "wingArea_m2": 170.1,
+  "aspectRatio": 1.69,
+  "emptyMass_kg": 30600,
+  "grossMass_kg": 63500,
+  "mtow_kg": 78000,
+  "engineCount": 2,
+  "engineThrust_kN": 290.0,
+  "engines": "2 x P&W J58 with bypass turboramjet cycle",
+  "maxSpeed_kmh": 3540,
+  "cruiseSpeed_kmh": 3200,
+  "range_km": 5400,
+  "ferryRange_km": 5926,
+  "ceiling_m": 25900,
+  "climb_ms": 60.0,
+  "wingLoading_kgm2": 373.3,
+  "airfoil": "Lockheed delta",
+  "cgFromNose_m": 14.0
+ },
+ "mass": {
+  "structure": 16000,
+  "propulsion": 7000,
+  "systems": 2800,
+  "armament": 0,
+  "equipment": 1800,
+  "fuel": 3000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.7,
+  "CLmax": 1.0,
+  "L_Dmax": 9.5,
+  "note": "class-typical estimates; chines approximated by fuselage loft"
+ },
+ "body": {
+  "width_m": 1.7,
+  "height_m": 1.6,
+  "z_wing_m": -0.35,
+  "tail": "twin canted fins inward (single fin approximated)",
+  "wing": "delta wing with chines",
+  "tailType": "conventional",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 60.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06,
+  "nacelleSpanFrac": 0.35
+ },
+ "sources": [
+  {
+   "title": "Wikipedia SR-71 spec block",
+   "url": "https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Chines approximated by fuselage shape; twin canted fins simplified",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 32 built; USAF 9th SRW operations 1966-1998, ~17,300 total sorties (https://en.wikipedia.org/wiki/Lockheed_SR-71_Blackbird)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25944,
+  "vertices": 12974,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 241.8935,
+  "surface_area_m2": 505.246,
+  "bbox_m": [
+   32.311,
+   16.858,
+   4.215
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1756,
+  "thin_surface_padding_m": 0.439,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 37792,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

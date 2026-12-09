@@ -1,0 +1,116 @@
+{
+ "id": "mirage4a",
+ "name": "Dassault Mirage IVA",
+ "short": "Mirage IVA",
+ "era": "Early Cold War",
+ "year": 1964,
+ "origin": "France",
+ "role": "Nuclear strike",
+ "archetype_note": "French supersonic strategic bomber, tailless delta; Force de frappe backbone for 30 years.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "62 built; French Armee de l'Air strategic squadrons 1964-1996 with continuous alert duty",
+  "source_url": "https://en.wikipedia.org/wiki/Dassault_Mirage_IV"
+ },
+ "published": {
+  "length_m": 23.5,
+  "span_m": 11.85,
+  "height_m": 5.65,
+  "wingArea_m2": 78.0,
+  "aspectRatio": 1.8,
+  "emptyMass_kg": 14505,
+  "grossMass_kg": 31600,
+  "mtow_kg": 33475,
+  "engineCount": 2,
+  "engineThrust_kN": 141.2,
+  "engines": "2 x SNECMA Atar 9K-50",
+  "maxSpeed_kmh": 2340,
+  "cruiseSpeed_kmh": 1320,
+  "range_km": 3100,
+  "ferryRange_km": 4000,
+  "ceiling_m": 20000,
+  "climb_ms": 183.0,
+  "wingLoading_kgm2": 404.5,
+  "airfoil": "Dassault thin delta",
+  "cgFromNose_m": 10.2
+ },
+ "mass": {
+  "structure": 7500,
+  "propulsion": 3000,
+  "systems": 1300,
+  "armament": 200,
+  "equipment": 1005,
+  "fuel": 1500,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.023,
+  "oswald": 0.7,
+  "CLmax": 1.1,
+  "L_Dmax": 10.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.5,
+  "height_m": 1.5,
+  "z_wing_m": -0.3,
+  "tail": "single fin + tailplane",
+  "wing": "70-deg LE swept delta (approximated 60 deg in mesh)",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 60.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Mirage IV spec block",
+   "url": "https://en.wikipedia.org/wiki/Dassault_Mirage_IV",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Production Mirage IVA used (prototype flew 1959)",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 62 built; French Armee de l'Air strategic squadrons 1964-1996 with continuous alert duty (https://en.wikipedia.org/wiki/Dassault_Mirage_IV)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25944,
+  "vertices": 12970,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 84.2182,
+  "surface_area_m2": 258.694,
+  "bbox_m": [
+   23.192,
+   11.974,
+   3.529
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.126,
+  "thin_surface_padding_m": 0.3151,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8986,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

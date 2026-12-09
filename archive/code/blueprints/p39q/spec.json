@@ -1,0 +1,116 @@
+{
+ "id": "p39q",
+ "name": "Bell P-39Q Airacobra",
+ "short": "P-39Q",
+ "era": "WWII",
+ "year": 1943,
+ "origin": "USA",
+ "role": "Fighter",
+ "archetype_note": "Mid-engine tricycle-gear fighter with nose cannon through the propeller hub; significant Lend-Lease user.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~9,500 built; USAAF and Soviet VVS front-line service 1941-45",
+  "source_url": "https://en.wikipedia.org/wiki/Bell_P-39_Airacobra"
+ },
+ "published": {
+  "length_m": 9.19,
+  "span_m": 10.36,
+  "height_m": 3.64,
+  "wingArea_m2": 19.79,
+  "aspectRatio": 5.42,
+  "emptyMass_kg": 2560,
+  "grossMass_kg": 3810,
+  "mtow_kg": 4250,
+  "engineCount": 1,
+  "enginePower_kW": 895.0,
+  "engines": "1 x Allison V-1710-85 (mid-fuselage)",
+  "maxSpeed_kmh": 626,
+  "cruiseSpeed_kmh": 510,
+  "range_km": 1046,
+  "ferryRange_km": 1610,
+  "ceiling_m": 10700,
+  "climb_ms": 13.8,
+  "wingLoading_kgm2": 192.5,
+  "airfoil": "NACA 23015-like (est)",
+  "cgFromNose_m": 4.0
+ },
+ "mass": {
+  "structure": 1300,
+  "propulsion": 480,
+  "systems": 200,
+  "armament": 240,
+  "equipment": 120,
+  "fuel": 220,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.029,
+  "oswald": 0.78,
+  "CLmax": 1.5,
+  "L_Dmax": 11.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.05,
+  "height_m": 1.1,
+  "z_wing_m": 0.0,
+  "tail": "single fin + tailplane",
+  "wing": "low tapered wing",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia P-39 Airacobra spec block",
+   "url": "https://en.wikipedia.org/wiki/Bell_P-39_Airacobra",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mid-fuselage engine installation represented as nose piston in generic mesh",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~9,500 built; USAAF and Soviet VVS front-line service 1941-45 (https://en.wikipedia.org/wiki/Bell_P-39_Airacobra)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25914,
+  "vertices": 12959,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 9.7477,
+  "surface_area_m2": 74.231,
+  "bbox_m": [
+   9.546,
+   10.39,
+   2.373
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0527,
+  "thin_surface_padding_m": 0.1319,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

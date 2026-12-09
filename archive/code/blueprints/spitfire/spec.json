@@ -1,0 +1,120 @@
+{
+ "id": "spitfire",
+ "name": "Supermarine Spitfire Mk Vb",
+ "short": "Spitfire Mk Vb",
+ "era": "WWII",
+ "year": 1941,
+ "origin": "UK",
+ "role": "Single-engine interceptor / air-superiority fighter",
+ "archetype_note": "The classic single-engine fighter of the Battle of Britain era: one compact fuselage, one large frontal engine face and an elliptical wing — the opposite geometric philosophy to the P-38.",
+ "published": {
+  "length_m": 9.12,
+  "span_m": 11.23,
+  "height_m": 3.48,
+  "wingArea_m2": 22.48,
+  "aspectRatio": 5.61,
+  "emptyMass_kg": 2297,
+  "grossMass_kg": 3004,
+  "mtow_kg": 3039,
+  "engineCount": 1,
+  "enginePower_kW": 1096.0,
+  "engines": "1 x Rolls-Royce Merlin 45 V-12, 1,470 hp (1,096 kW)",
+  "maxSpeed_kmh": 595,
+  "cruiseSpeed_kmh": 0,
+  "range_km": 771,
+  "ferryRange_km": 1770,
+  "ceiling_m": 11125,
+  "climb_ms": 13.2,
+  "wingLoading_kgm2": 133.6,
+  "airfoil": "NACA 2213 (root) / NACA 2209.4 (tip)",
+  "cgFromNose_m": 2.7
+ },
+ "mass": {
+  "structure": 1180,
+  "propulsion": 745,
+  "systems": 210,
+  "armament": 162,
+  "equipment": 0,
+  "fuel": 278,
+  "payload": 429,
+  "note": "Empty and gross masses are published. Fuel follows the 85 imp gal internal capacity; the payload residual covers pilot, ammunition, oil and oxygen."
+ },
+ "aero": {
+  "Cd0": 0.021,
+  "oswald": 0.85,
+  "CLmax": 1.6,
+  "L_Dmax": 14.0,
+  "note": "All coefficients estimated from class-typical values; no public drag build-up was used."
+ },
+ "body": {
+  "width_m": 0.8,
+  "height_m": 1.1,
+  "z_wing_m": -0.32,
+  "tail": "conventional single fin",
+  "wing": "low wing, elliptical planform, 6 deg dihedral"
+ },
+ "mesh": "spitfire",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90,
+   135,
+   180
+  ],
+  "note": "S-band comparison."
+ },
+ "sources": [
+  {
+   "title": "Supermarine Spitfire — Specifications (Mk Vb)",
+   "url": "https://en.wikipedia.org/wiki/Supermarine_Spitfire",
+   "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
+  },
+  {
+   "title": "NASA SP-468, Quest for Performance: The Evolution of Modern Aircraft, Appendix A",
+   "url": "https://www.hq.nasa.gov/pao/History/SP-468/app-a2.htm",
+   "license": "Public domain (NASA)"
+  }
+ ],
+ "approximations": [
+  "The elliptical wing is approximated by a multi-segment tapered plate; the true ellipse is not reproduced exactly.",
+  "Radiator/oil-cooler ducts, exhaust stacks and the cannon barrels are omitted; these are significant edge scatterers in reality.",
+  "The propeller is a thin solid disc rather than three blades.",
+  "Fuselage section is elliptical (0.80 x 1.10 m) rather than the Spitfire's oval monocoque with a raised canopy.",
+  "Aspect ratio quoted above is geometric (b^2/S); the specification block does not publish one."
+ ],
+ "notes": "RCS baseline solved on the reconstructed mesh at 3 GHz.",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25934,
+  "vertices": 12969,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 9.1403,
+  "surface_area_m2": 76.08,
+  "bbox_m": [
+   9.066,
+   11.267,
+   2.358
+  ],
+  "grid": [
+   240,
+   240,
+   240
+  ],
+  "voxel_m": 0.0524,
+  "thin_surface_padding_m": 0.131,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8996,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ },
+ "flightHours": {
+  "hours": null,
+  "evidence": "20,351 built; RAF service 1938-1961; every airframe far exceeds 100 h",
+  "source_url": "https://en.wikipedia.org/wiki/Supermarine_Spitfire"
+ }
+}

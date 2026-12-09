@@ -1,0 +1,116 @@
+{
+ "id": "rafale_c",
+ "name": "Dassault Rafale C",
+ "short": "Rafale C",
+ "era": "Modern",
+ "year": 2001,
+ "origin": "France",
+ "role": "Multirole fighter",
+ "archetype_note": "French canard-delta omnirole fighter; S-shaped ducts, single fin.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "280+ delivered; French forces and exports in continuous operations since 2001 incl Libya, Mali",
+  "source_url": "https://en.wikipedia.org/wiki/Dassault_Rafale"
+ },
+ "published": {
+  "length_m": 15.27,
+  "span_m": 10.91,
+  "height_m": 5.34,
+  "wingArea_m2": 45.7,
+  "aspectRatio": 2.6,
+  "emptyMass_kg": 10300,
+  "grossMass_kg": 15000,
+  "mtow_kg": 24500,
+  "engineCount": 2,
+  "engineThrust_kN": 150.0,
+  "engines": "2 x SNECMA M88-2",
+  "maxSpeed_kmh": 1912,
+  "cruiseSpeed_kmh": 1300,
+  "range_km": 1850,
+  "ferryRange_km": 3700,
+  "ceiling_m": 15235,
+  "climb_ms": 250.0,
+  "wingLoading_kgm2": 328.2,
+  "airfoil": "Dassault thin delta",
+  "cgFromNose_m": 6.7
+ },
+ "mass": {
+  "structure": 5200,
+  "propulsion": 2000,
+  "systems": 1000,
+  "armament": 200,
+  "equipment": 900,
+  "fuel": 1000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.021,
+  "oswald": 0.74,
+  "CLmax": 1.4,
+  "L_Dmax": 11.5,
+  "note": "class-typical estimates; canards not modelled"
+ },
+ "body": {
+  "width_m": 1.7,
+  "height_m": 1.6,
+  "z_wing_m": -0.25,
+  "tail": "single fin + tailplane",
+  "wing": "48-deg swept delta (taper 0.06 approx)",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 45.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Rafale spec block",
+   "url": "https://en.wikipedia.org/wiki/Dassault_Rafale",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Canard surfaces not modelled",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 280+ delivered; French forces and exports in continuous operations since 2001 incl Libya, Mali (https://en.wikipedia.org/wiki/Dassault_Rafale)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25904,
+  "vertices": 12954,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 40.1789,
+  "surface_area_m2": 157.67,
+  "bbox_m": [
+   15.07,
+   10.893,
+   3.03
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0819,
+  "thin_surface_padding_m": 0.2048,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

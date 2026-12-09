@@ -1,0 +1,22 @@
+{
+ "matlab/uav_rcs_predict.m": {
+  "backup": "audit\\backups\\pivot_integrity\\uav_rcs_predict.m",
+  "sha256_before": "88aa7ff0bc295cf9068988c83d5e68db370f1acda7713bacbb1e94672cb254f7",
+  "sha256_after": "5f878c1f24fe73d33183f353871f0e686d12584d407664a03f7eaa89418fedab"
+ },
+ "matlab/uav_rcs_fit.m": {
+  "backup": "audit\\backups\\pivot_integrity\\uav_rcs_fit.m",
+  "sha256_before": "5717268bf077f1291a90fe7eae4780ec88cb168f8509669f9849151c6359e72e",
+  "sha256_after": "267ab1fab4da5f228f7b035f909ed5f001f1696fc0e6b21d1e2c7a29396b8476"
+ },
+ "audit/surrogate_deception_index.csv": {
+  "backup": "audit\\backups\\pivot_integrity\\surrogate_deception_index.csv",
+  "sha256_before": "3c84c2e3e4dcf7ddeeab75d51ec715e4b8e94eeba1eac6f8a5b5986bd52129f1",
+  "sha256_after": "1380b492ff340a45870807faad72e35a6bec2c720cd0960cf1fda792ca47f6ee"
+ },
+ "models/rcs_surrogate.mat": {
+  "backup": "audit\\backups\\pivot_integrity\\rcs_surrogate.mat",
+  "sha256_before": "6be6070bae5e61d37bf27df07948eb4997f181d68fcfb3ec8575bf0f00edadc7",
+  "sha256_after": "e8d9165900588adab401f810935932a8c209c1466e8ed4a4cf56d986133b7c99"
+ }
+}

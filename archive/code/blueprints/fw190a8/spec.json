@@ -1,0 +1,115 @@
+{
+ "id": "fw190a8",
+ "name": "Focke-Wulf Fw 190A-8",
+ "short": "Fw 190A-8",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "Germany",
+ "role": "Fighter",
+ "archetype_note": "Radial-engine fighter with electric actuation and wide-track gear; the Luftwaffe's workhorse 1943-45.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~13,300 built; Luftwaffe operational from 1941, type flew far more than 100 h in service",
+  "source_url": "https://en.wikipedia.org/wiki/Focke-Wulf_Fw_190"
+ },
+ "published": {
+  "length_m": 9.0,
+  "span_m": 10.5,
+  "height_m": 3.95,
+  "wingArea_m2": 18.3,
+  "aspectRatio": 6.02,
+  "emptyMass_kg": 3200,
+  "grossMass_kg": 4300,
+  "mtow_kg": 4900,
+  "engineCount": 1,
+  "enginePower_kW": 1257.0,
+  "engines": "1 x BMW 801D radial",
+  "maxSpeed_kmh": 657,
+  "cruiseSpeed_kmh": 540,
+  "range_km": 800,
+  "ferryRange_km": 1100,
+  "ceiling_m": 11400,
+  "climb_ms": 15.0,
+  "wingLoading_kgm2": 235.0,
+  "airfoil": "NACA 23015.3 (root)",
+  "cgFromNose_m": 4.1
+ },
+ "mass": {
+  "structure": 1600,
+  "propulsion": 620,
+  "systems": 270,
+  "armament": 280,
+  "equipment": 130,
+  "fuel": 300,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.027,
+  "oswald": 0.79,
+  "CLmax": 1.45,
+  "L_Dmax": 11.8,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.0,
+  "height_m": 1.05,
+  "z_wing_m": -0.1,
+  "tail": "single fin + tailplane",
+  "wing": "low tapered wing",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Focke-Wulf Fw 190 spec block",
+   "url": "https://en.wikipedia.org/wiki/Focke-Wulf_Fw_190",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~13,300 built; Luftwaffe operational from 1941, type flew far more than 100 h in service (https://en.wikipedia.org/wiki/Focke-Wulf_Fw_190)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25908,
+  "vertices": 12956,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 8.6922,
+  "surface_area_m2": 69.682,
+  "bbox_m": [
+   9.408,
+   10.531,
+   2.352
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0535,
+  "thin_surface_padding_m": 0.1336,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8986,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

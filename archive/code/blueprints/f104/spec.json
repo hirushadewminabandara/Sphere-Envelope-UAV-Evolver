@@ -1,0 +1,119 @@
+{
+ "id": "f104",
+ "name": "Lockheed F-104G Starfighter",
+ "short": "F-104G Starfighter",
+ "era": "Early Cold War",
+ "year": 1961,
+ "origin": "USA",
+ "role": "Supersonic interceptor / fighter-bomber",
+ "archetype_note": "The supersonic interceptor archetype: an extremely slender fuselage, a tiny thin wing and a T-tail. It anchors the high-speed, low-aspect-ratio end of the historical spectrum.",
+ "published": {
+  "length_m": 16.69,
+  "span_m": 6.68,
+  "height_m": 4.11,
+  "wingArea_m2": 18.22,
+  "aspectRatio": 2.45,
+  "emptyMass_kg": 6350,
+  "grossMass_kg": 9365,
+  "mtow_kg": 13166,
+  "engineCount": 1,
+  "engineThrust_kN": 69.4,
+  "engines": "1 x General Electric J79-GE-11A afterburning turbojet, 10,000 lbf dry / 15,600 lbf with afterburner (69.4 kN)",
+  "maxSpeed_kmh": 2125,
+  "cruiseSpeed_kmh": 850,
+  "range_km": 676,
+  "ferryRange_km": 2623,
+  "ceiling_m": 22250,
+  "climb_ms": 244,
+  "wingLoading_kgm2": 514.0,
+  "airfoil": "biconvex, 3.36% thickness/chord",
+  "cgFromNose_m": 8.6
+ },
+ "mass": {
+  "structure": 2900,
+  "propulsion": 1750,
+  "systems": 1100,
+  "armament": 600,
+  "equipment": 0,
+  "fuel": 2720,
+  "payload": 270,
+  "note": "Empty mass is published; the split is an estimate. Fuel is the internal capacity (~897 US gal). Combat radius 676 km is quoted as range in the spec block."
+ },
+ "aero": {
+  "Cd0": 0.017,
+  "oswald": 0.7,
+  "CLmax": 1.1,
+  "L_Dmax": 9.2,
+  "note": "L/D from NASA SP-468; Cd0, e and CLmax estimated."
+ },
+ "body": {
+  "width_m": 0.9,
+  "height_m": 1.1,
+  "z_wing_m": -0.02,
+  "tail": "T-tail",
+  "wing": "low wing, 0 deg sweep, 10 deg anhedral, very thin"
+ },
+ "mesh": "f104",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90,
+   135,
+   180
+  ],
+  "note": "S-band comparison."
+ },
+ "sources": [
+  {
+   "title": "Lockheed F-104 Starfighter — Specifications (F-104G)",
+   "url": "https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter",
+   "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
+  },
+  {
+   "title": "NASA SP-468, Quest for Performance: The Evolution of Modern Aircraft, Appendix A",
+   "url": "https://www.hq.nasa.gov/pao/History/SP-468/app-a2.htm",
+   "license": "Public domain (NASA)"
+  }
+ ],
+ "approximations": [
+  "The fuselage is a slender ellipsoid; the real 'missile with a man in it' has a pointed intake shock cone, a wasp-waist and a long exhaust nozzle.",
+  "The wing is a thin trapezoid at 10 deg anhedral; the real wing is so thin (3.36%) that the STL at this resolution is only a few voxels thick.",
+  "The T-tail is modelled as flat plates; the real tail has a fixed fin and a one-piece stabilator.",
+  "Landing gear, wingtip tanks, Sidewinders and the Vulcan cannon are omitted."
+ ],
+ "notes": "RCS baseline solved on the reconstructed mesh at 3 GHz.",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25956,
+  "vertices": 12980,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 10.8507,
+  "surface_area_m2": 84.561,
+  "bbox_m": [
+   16.679,
+   6.708,
+   2.585
+  ],
+  "grid": [
+   320,
+   320,
+   320
+  ],
+  "voxel_m": 0.0615,
+  "thin_surface_padding_m": 0.1539,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8992,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ },
+ "flightHours": {
+  "hours": null,
+  "evidence": "approx. 2,578 built; first flight 1954; NATO service into the 2000s; every airframe far exceeds 100 h",
+  "source_url": "https://en.wikipedia.org/wiki/Lockheed_F-104_Starfighter"
+ }
+}

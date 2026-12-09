@@ -1,0 +1,24 @@
+{
+  "name": "Demo persistent airship blueprint",
+  "format": "hertzon-uav-genome/1",
+  "notes": "Parameter blueprint supplied with the project. Exact genome mapping: no bounding-box approximation. Replace with the customer CAD/STL/STEP or parameter file.",
+  "genes": {
+    "radius": 2.60,
+    "thickness": 0.35,
+    "rx": 2.40,
+    "ry": 1.15,
+    "rz": 1.00,
+    "nNodes": 8,
+    "nodeLat": 5.0,
+    "nodePhase": 0.10,
+    "nodePower": 1200,
+    "battFrac": 0.30,
+    "cgX": 0.0,
+    "cgY": 0.0,
+    "cgZ": -0.18
+  },
+  "envelope": {
+    "semi_axes": [6.24, 2.99, 2.60],
+    "shell_thickness_mm": 0.35
+  }
+}

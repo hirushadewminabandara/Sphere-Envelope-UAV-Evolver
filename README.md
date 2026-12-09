@@ -19,21 +19,24 @@ All evolutionary computation, aerodynamic analysis, physics simulations, and gra
 
 ---
 
-## Current verification status (7 December 2026)
+## Current verification status (9 December 2026 — gate v1 submitted)
 
 | Area | Last verified result |
 |:---|:---|
-| MATLAB EA and exports | `test_uav`: PASS after the seed/RCS export changes |
-| Surrogate regression | `test_rcs_fit`: PASS; the refitted model is applied by `uav_rcs_predict` |
-| Node bridge | `test-bridge`: PASS before the later on-demand PDF route was added |
-| Browser integration | `test-ui`: PASS before the later seed comparison and PDF-link edits |
-| Stealth and blueprint UI | `test-ui-stealth` and `test-ui-blueprints`: PASS before the subsequent seed table edits |
+| Phase 2 gate v1 | **SUBMITTED** — `audit/report_fix.md` / `report_fix.json`; RQ2 verdict: methodological finding, not a stealthy-geometry claim |
+| Surrogate acceptance gate | Applied: 5 of 7 aspects ship a declared analytic fallback; 60°/90° ship the ridge (LOOCV R² 0.944 / 0.967, RMSE 6.5 / 9.8 dB) |
+| Surrogate regression | `test_rcs_fit`: PASS (gate contract incl. NaN shipped scores + disclosure fields for fallback aspects) |
+| Deception index | `audit/surrogate_deception_index.csv`: ungated winner +50.7 dB phantom (the gate's proof of value); gated winners −2.6/−6.8/+14.9 dB; P-38/Spitfire/B-17 references ~−110 dB (surrogate inapplicable outside the DoE regime) |
+| Trio re-run (corrected knobs) | 15/15 solved, 0 failed, ~50 min; **0/15 converged** — hardware wall: pass 2 needs ~11.1 GB vs ~7.7 GB available on 16 GB machines |
+| EA runs | Gated v2 winner direct-Hertzon [5.68, 4.64, 14.91] dBsm at 0/45/90°; first converged EA validations in project history (0°, 90°) |
+| Baseline comparison | 9 material changes (>1 dB, all trio aircraft), 26 noise; scope PARTIAL for rows without a committed old-mesh counterpart (`blueprints/baseline_changes_report.json`) |
+| MATLAB EA and exports | `test_uav`: PASS |
+| Node bridge | `test-bridge`: PASS |
 | Hertzon sphere tutorial | PASS: converged in 3 adaptive passes; final monostatic RCS 0.0443408 m² at 1 GHz |
-| Per-run PDF | Standalone generation verified: valid 7-page PDF, 380,060 bytes |
-| Final integrated rerun | Pending after the latest PDF route and seed comparison edits |
-| New default airship demo | Pending: the older 1000-generation demo predates historical-seed and RCS export |
+| A2 supersession | All Evidence Package §4 P-38/Spitfire/B-17 values were pass-1 estimates (MaxRefinement tet-cap bug); superseded by the corrected-knob trio — dated note in `audit/changes.md` C-17 |
+| Phase 3 | Not started — hard stop until the reviewer approves `audit/report_fix.*`; proposal: `research/surrogate_hardening_plan.md` |
 
-The fixed-wing maritime showcase below is a completed surrogate-model demonstration, not an experimental flight qualification. The historical blueprint RCS values are non-converged full-wave estimates, and the current RCS surrogate has poor cross-validated generalisation at 0° and 45°. Read the caveats in the RCS and historical-blueprint sections before using those numbers.
+The fixed-wing maritime showcase below is a completed surrogate-model demonstration, not an experimental flight qualification. The historical blueprint RCS values are non-converged full-wave estimates, and the shipped RCS surrogate carries a declared analytic fallback at 5 of 7 aspects with variance-relative accuracy even where it ships. Read the caveats in the RCS and historical-blueprint sections, the deception index, and the gate report before using any RCS number.
 
 ---
 
@@ -276,17 +279,21 @@ This preserves the shape-dependent scattering pattern while keeping the mesh tra
 ### 3. Surrogate and validation metrics
 `uav_rcs_fit` fits a compact **linear ridge residual model** on eight selected features. The residual is measured against the analytic physical-optics baseline (`uav_rcs_analytic.m`, projected ellipsoid area plus thruster-node scattering). Predicted residuals are clipped to the range observed in the DoE to limit extrapolation. This is not the old 31-coefficient quadratic interpolant.
 
-The model stores one genome per row, feature normalisation, coefficients, per-aspect training metrics, and **leave-one-geometry-out cross-validation (LOOCV)** metrics. Every held-out geometry has all of its aspect solves excluded together, and feature scaling is refitted inside each fold. The current shipped DoE produces:
+The model stores one genome per row, feature normalisation, coefficients, per-aspect training metrics, and **leave-one-geometry-out cross-validation (LOOCV)** metrics. Every held-out geometry has all of its aspect solves excluded together, and feature scaling is refitted inside each fold. Since the gate-v1 refit, aspects are fitted **only on converged DoE solves** (an aspect with too few converged solves is gate-failed as INSUFFICIENT DATA); the shipped 31-sample DoE produces:
 
-| Aspect | Training R² | LOOCV R² | LOOCV RMSE |
-|:---|---:|---:|---:|
-| 0° | 0.7806 | -0.6122 | 4.9761 dB |
-| 45° | 0.6550 | -1.7986 | 3.2026 dB |
-| 90° | 0.9879 | 0.8737 | 2.0480 dB |
+| Aspect | Converged solves | Shipped method | LOOCV R² (shipped) | LOOCV RMSE | Gate reason |
+|:---|---:|:---|---:|---:|:---|
+| 0° | 18 | analytic fallback | (0.495 attempted) | — | R² gate |
+| 30° | 15 | analytic fallback | (0.173 attempted) | — | R² gate |
+| 45° | 7 | analytic fallback | — | — | insufficient data |
+| 60° | 14 | **ridge ships** | 0.944 | 6.49 dB | — |
+| 90° | 17 | **ridge ships** | 0.967 | 9.82 dB | — |
+| 120° | 9 | analytic fallback | — | — | insufficient data |
+| 180° | 10 | analytic fallback | (0.562 attempted) | — | R² gate |
 
-Negative LOOCV R² means the model is worse than the mean training residual at that aspect. **The shipped RCS surrogate does not meet the acceptance criterion at 0°, 30°, 45°, 120° or 180°** (0°/30°/180° fail the LOOCV R² > 0.7 gate even on converged DoE solves; 45°/120° have too few converged solves to fit) and ships a declared analytic fallback at those aspects instead. At 60° and 90° it passes the R² gate (0.944 / 0.967) but its LOOCV RMSE is 6.5 dB / 9.8 dB, and the gated winner's direct-Hertzon errors are 2.6 / 6.8 / 14.9 dB at 0°/45°/90° — the 90° error exceeds the shipped RMSE class because the EA selects exactly the atypical geometry (see `audit/surrogate_deception_index.csv`: the same surrogate errs by ~110 dB on the P-38/Spitfire/B-17 references). **R² is variance-relative; it does not bound absolute error.** See the gate report for the full per-aspect R²/RMSE/max-error table. Its UI and report metrics must be read together with the final full-wave comparison, not replaced by a training score. The stale 12-sample DoE table above predates the 31-sample rebuild; the authoritative per-aspect table is in `audit/report_fix.md`.
+Negative LOOCV R² would mean the model is worse than the mean training residual at that aspect. **The shipped RCS surrogate does not meet the acceptance criterion at 0°, 30°, 45°, 120° or 180°** (0°/30°/180° fail the LOOCV R² > 0.7 gate even on converged DoE solves; 45°/120° have too few converged solves to fit) and ships a declared analytic fallback at those aspects instead. At 60° and 90° it passes the R² gate (0.944 / 0.967) but its LOOCV RMSE is 6.5 dB / 9.8 dB, and the gated winner's direct-Hertzon errors are 2.6 / 6.8 / 14.9 dB at 0°/45°/90° — the 90° error exceeds the shipped RMSE class because the EA selects exactly the atypical geometry (see `audit/surrogate_deception_index.csv`: the same surrogate errs by ~110 dB on the P-38/Spitfire/B-17 references). **R² is variance-relative; it does not bound absolute error.** The authoritative per-aspect table, the deception index, and the Phase-3 hardening proposal (`research/surrogate_hardening_plan.md`: DoE resampling with plausibility bounds, direct-dBsm target, R² + RMSE + p95 triple gate, adaptive infill, GP-variance penalty) are in `audit/report_fix.md`.
 
-A Gaussian-process/Kriging model was not selected: a high-dimensional genome cannot support a stable GP with only 12 samples. The compact ridge model is deterministic and inexpensive, but that does not make its predictions accurate.
+A Gaussian-process/Kriging model was compared per aspect and not selected: it lost to the ridge on LOOCV R² at every aspect on the current DoE. The compact ridge model is deterministic and inexpensive, but that does not make its predictions accurate.
 
 ### 4. EA-time evaluation
 `uav_rcs_predict` loads `models/rcs_surrogate.mat` once and evaluates all aspects in microseconds. The current refitted file is confirmed to apply a Hertzon residual and report a Hertzon-calibrated source. Missing or unreadable models fall back to the analytic baseline and report that source. **The EA never spawns Python or Hertzon.**

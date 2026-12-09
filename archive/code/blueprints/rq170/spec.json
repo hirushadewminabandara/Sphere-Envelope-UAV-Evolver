@@ -1,0 +1,114 @@
+{
+ "id": "rq170",
+ "name": "Lockheed Martin RQ-170 Sentinel",
+ "short": "RQ-170 Sentinel",
+ "era": "Modern",
+ "year": 2007,
+ "origin": "USA",
+ "role": "Low-observable reconnaissance UAV (flying wing)",
+ "archetype_note": "The modern low-observable end of the spectrum: a tailless flying-wing UAV with a blended, faceted centre body. Almost all performance data is classified; the values used are public estimates and are labelled as such.",
+ "published": {
+  "length_m": 4.5,
+  "span_m": 11.58,
+  "height_m": 1.83,
+  "wingArea_m2": 30.0,
+  "aspectRatio": 4.47,
+  "emptyMass_kg": 1700,
+  "grossMass_kg": 3850,
+  "mtow_kg": 3850,
+  "engineCount": 1,
+  "engineThrust_kN": 15.6,
+  "engines": "1 x Garrett TFE731 turbofan (reported; unconfirmed), ~15.6 kN",
+  "maxSpeed_kmh": 500,
+  "cruiseSpeed_kmh": 450,
+  "range_km": 2500,
+  "ferryRange_km": 2500,
+  "ceiling_m": 15000,
+  "climb_ms": 10.0,
+  "wingLoading_kgm2": 128.0,
+  "airfoil": "not published (laminal flying-wing section assumed)",
+  "cgFromNose_m": 2.2
+ },
+ "mass": {
+  "structure": 900,
+  "propulsion": 450,
+  "systems": 350,
+  "armament": 0,
+  "equipment": 0,
+  "fuel": 1000,
+  "payload": 1150,
+  "note": "No mass figures are published. MTOW ~3,850 kg, empty ~1,700 kg, fuel ~1,000 kg and a ~1,150 kg sensor/equipment payload are public-domain estimates consistent with the 5-6 h endurance quoted by The Aviationist. The split is illustrative."
+ },
+ "aero": {
+  "Cd0": 0.015,
+  "oswald": 0.85,
+  "CLmax": 1.2,
+  "L_Dmax": 18.0,
+  "note": "All coefficients are estimates; no public aerodynamic data exist."
+ },
+ "body": {
+  "width_m": 3.2,
+  "height_m": 0.9,
+  "z_wing_m": 0.0,
+  "tail": "none (tailless flying wing)",
+  "wing": "blended lambda/delta flying wing, no dihedral"
+ },
+ "mesh": "rq170",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90,
+   135,
+   180
+  ],
+  "note": "S-band comparison."
+ },
+ "sources": [
+  {
+   "title": "Lockheed Martin RQ-170 Sentinel — Specifications",
+   "url": "https://en.wikipedia.org/wiki/Lockheed_Martin_RQ-170_Sentinel",
+   "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
+  }
+ ],
+ "approximations": [
+  "The RQ-170's planform is not officially published. The mesh uses a blended lambda wing of 11.58 m span and 4.50 m length (The Drive satellite-size estimate) with a 30 m2 reference area, which is an estimate.",
+  "The faceted low-observable centre body and the serpentine intake are simplified to smooth blended surfaces; the model therefore over-predicts RCS relative to the real vehicle.",
+  "Engine type and thrust are unconfirmed; a TFE731-class turbofan is assumed.",
+  "Mass, speed, range and ceiling are estimates; none are published."
+ ],
+ "notes": "RCS baseline is an estimate for the reconstructed shape, not a claim about the real aircraft's classified signature.",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25912,
+  "vertices": 12958,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 9.7265,
+  "surface_area_m2": 65.195,
+  "bbox_m": [
+   4.39,
+   11.623,
+   0.948
+  ],
+  "grid": [
+   260,
+   260,
+   260
+  ],
+  "voxel_m": 0.0499,
+  "thin_surface_padding_m": 0.1247,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ },
+ "flightHours": {
+  "hours": null,
+  "evidence": "operational since approx. 2007; programme hours classified; hours not published",
+  "source_url": "https://en.wikipedia.org/wiki/Lockheed_Martin_RQ-170_Sentinel"
+ }
+}

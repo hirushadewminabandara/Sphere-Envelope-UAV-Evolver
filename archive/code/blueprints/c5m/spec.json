@@ -1,0 +1,116 @@
+{
+ "id": "c5m",
+ "name": "Lockheed C-5M Super Galaxy",
+ "short": "C-5M",
+ "era": "Modern",
+ "year": 2018,
+ "origin": "USA",
+ "role": "Strategic transport",
+ "archetype_note": "Largest Western airlifter; outsize cargo specialist with high shoulder wing and T-tail.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "52 C-5M upgrades of 131 C-5s; USAF service 1969-present incl every major US deployment",
+  "source_url": "https://en.wikipedia.org/wiki/Lockheed_C-5_Galaxy"
+ },
+ "published": {
+  "length_m": 75.31,
+  "span_m": 67.89,
+  "height_m": 19.84,
+  "wingArea_m2": 576.0,
+  "aspectRatio": 8.0,
+  "emptyMass_kg": 169744,
+  "grossMass_kg": 348000,
+  "mtow_kg": 381000,
+  "engineCount": 4,
+  "engineThrust_kN": 918.8,
+  "engines": "4 x GE F138-GE-100 (CF6-80C2)",
+  "maxSpeed_kmh": 919,
+  "cruiseSpeed_kmh": 833,
+  "range_km": 4440,
+  "ferryRange_km": 10411,
+  "ceiling_m": 13700,
+  "climb_ms": 8.0,
+  "wingLoading_kgm2": 661.5,
+  "airfoil": "Lockheed supercritical",
+  "cgFromNose_m": 33.0
+ },
+ "mass": {
+  "structure": 85000,
+  "propulsion": 20000,
+  "systems": 16000,
+  "armament": 0,
+  "equipment": 20744,
+  "fuel": 28000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.031,
+  "oswald": 0.8,
+  "CLmax": 1.9,
+  "L_Dmax": 13.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 5.8,
+  "height_m": 5.0,
+  "z_wing_m": 0.5,
+  "tail": "T-tail",
+  "wing": "25-deg swept shoulder wing",
+  "tailType": "t_tail",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 25.0,
+  "dihedral_deg": 5.5,
+  "taper": 0.3,
+  "nacelleSpanFrac": 0.22
+ },
+ "sources": [
+  {
+   "title": "Wikipedia C-5 spec block",
+   "url": "https://en.wikipedia.org/wiki/Lockheed_C-5_Galaxy",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 52 C-5M upgrades of 131 C-5s; USAF service 1969-present incl every major US deployment (https://en.wikipedia.org/wiki/Lockheed_C-5_Galaxy)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25952,
+  "vertices": 12980,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 1866.1261,
+  "surface_area_m2": 2527.801,
+  "bbox_m": [
+   74.324,
+   67.861,
+   12.118
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.4039,
+  "thin_surface_padding_m": 1.0098,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8996,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

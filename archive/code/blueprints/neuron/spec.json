@@ -1,0 +1,121 @@
+{
+ "id": "neuron",
+ "name": "Dassault nEUROn",
+ "short": "nEUROn",
+ "era": "Modern",
+ "year": 2012,
+ "origin": "France/Europe",
+ "role": "UCAV demonstrator",
+ "archetype_note": "European stealth UCAV technology demonstrator; flying wing, six-nation program.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "123 flights Dec 2012-Sep 2015 across French, Swedish and Italian campaigns",
+  "source_url": "https://www.deagel.com/aerospace+forces/neuron/a000363"
+ },
+ "published": {
+  "length_m": 10.0,
+  "span_m": 12.5,
+  "height_m": 2.5,
+  "wingArea_m2": 47.0,
+  "aspectRatio": 3.32,
+  "emptyMass_kg": 4900,
+  "grossMass_kg": 7000,
+  "mtow_kg": 7000,
+  "engineCount": 1,
+  "engineThrust_kN": 29.0,
+  "engines": "1 x Rolls-Royce Turbomeca Adour Mk 951",
+  "maxSpeed_kmh": 980,
+  "cruiseSpeed_kmh": 800,
+  "range_km": 800,
+  "ferryRange_km": 1000,
+  "ceiling_m": 14000,
+  "climb_ms": 15.0,
+  "wingLoading_kgm2": 148.9,
+  "airfoil": "Dassault low-observable",
+  "cgFromNose_m": 4.3
+ },
+ "mass": {
+  "structure": 1800,
+  "propulsion": 900,
+  "systems": 400,
+  "armament": 0,
+  "equipment": 800,
+  "fuel": 1000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.017,
+  "oswald": 0.8,
+  "CLmax": 1.3,
+  "L_Dmax": 16.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.4,
+  "height_m": 0.9,
+  "z_wing_m": 0.0,
+  "tail": "none (flying wing)",
+  "wing": "tailless flying wing",
+  "tailType": "none",
+  "engineLayout": "flying_wing_buried",
+  "sweep_deg": 50.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Deagel nEUROn program data (123 flights, fetched this session)",
+   "url": "https://www.deagel.com/aerospace+forces/neuron/a000363",
+   "license": "Public reference site"
+  },
+  {
+   "title": "Dassault nEUROn milestones (fetched this session)",
+   "url": "https://www.dassault-aviation.com/en/defense/neuron/programme-milestones/",
+   "license": "Dassault Aviation, facts reused"
+  }
+ ],
+ "approximations": [
+  "Several values estimated (limited public data)",
+  "Mass split estimated",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 123 flights Dec 2012-Sep 2015 across French, Swedish and Italian campaigns (https://www.deagel.com/aerospace+forces/neuron/a000363)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25920,
+  "vertices": 12962,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 18.9994,
+  "surface_area_m2": 104.195,
+  "bbox_m": [
+   7.891,
+   12.536,
+   0.955
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0636,
+  "thin_surface_padding_m": 0.1591,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 33628,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

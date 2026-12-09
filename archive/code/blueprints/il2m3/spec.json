@@ -1,0 +1,116 @@
+{
+ "id": "il2m3",
+ "name": "Ilyushin Il-2M3 Shturmovik",
+ "short": "Il-2M3",
+ "era": "WWII",
+ "year": 1943,
+ "origin": "USSR",
+ "role": "Ground attack",
+ "archetype_note": "Armoured flying tank; most-produced military aircraft in history.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~36,000 built; VVS ground-attack regiments flew it on the largest scale of any type 1941-45",
+  "source_url": "https://en.wikipedia.org/wiki/Ilyushin_Il-2"
+ },
+ "published": {
+  "length_m": 11.6,
+  "span_m": 14.6,
+  "height_m": 4.2,
+  "wingArea_m2": 38.5,
+  "aspectRatio": 5.54,
+  "emptyMass_kg": 4360,
+  "grossMass_kg": 6150,
+  "mtow_kg": 6360,
+  "engineCount": 1,
+  "enginePower_kW": 1305.0,
+  "engines": "1 x Mikulin AM-38F",
+  "maxSpeed_kmh": 414,
+  "cruiseSpeed_kmh": 350,
+  "range_km": 720,
+  "ferryRange_km": 950,
+  "ceiling_m": 5500,
+  "climb_ms": 10.0,
+  "wingLoading_kgm2": 159.7,
+  "airfoil": "Ilyushin type (est)",
+  "cgFromNose_m": 4.9
+ },
+ "mass": {
+  "structure": 2200,
+  "propulsion": 850,
+  "systems": 350,
+  "armament": 400,
+  "equipment": 260,
+  "fuel": 300,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.036,
+  "oswald": 0.77,
+  "CLmax": 1.7,
+  "L_Dmax": 10.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.2,
+  "height_m": 1.3,
+  "z_wing_m": 0.0,
+  "tail": "single fin + tailplane",
+  "wing": "mid gull wing (straight approximated)",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 2.0,
+  "taper": 0.4
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Il-2 spec block",
+   "url": "https://en.wikipedia.org/wiki/Ilyushin_Il-2",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Gull wing approximated straight",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~36,000 built; VVS ground-attack regiments flew it on the largest scale of any type 1941-45 (https://en.wikipedia.org/wiki/Ilyushin_Il-2)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25942,
+  "vertices": 12973,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 20.9691,
+  "surface_area_m2": 133.505,
+  "bbox_m": [
+   11.967,
+   14.642,
+   2.824
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0743,
+  "thin_surface_padding_m": 0.1858,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 9000,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

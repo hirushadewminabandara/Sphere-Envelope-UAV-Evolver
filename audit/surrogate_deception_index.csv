@@ -1,13 +1,13 @@
-geometry,aspect_deg,surrogate_dBsm,hertzon_direct_dBsm,signed_deception_dB (hertzon - surrogate),hertzon_source,surrogate_fit
-ungated winner (old surrogate),0,-40.9,9.8,50.7,default-knob pass-1 validation,unconverged-DoE residual fit
-ungated winner (old surrogate),45,-18.0,11.42,29.42,default-knob pass-1 validation,unconverged-DoE residual fit
-ungated winner (old surrogate),90,-0.21,17.85,18.06,default-knob pass-1 validation,unconverged-DoE residual fit
-gated v1 winner,0,9.87,7.3,-2.58,default-knob pass-1 validation,unconverged-DoE residual fit
-gated v1 winner,45,9.8,8.19,-1.61,default-knob pass-1 validation,unconverged-DoE residual fit
-gated v1 winner,90,-0.61,10.68,11.29,default-knob pass-1 validation,unconverged-DoE residual fit
-gated v2 winner,0,8.32,5.68,-2.64,default-knob validation (0deg/90deg CONVERGED),converged-only residual fit (shipped)
-gated v2 winner,45,11.47,4.64,-6.84,default-knob validation (0deg/90deg CONVERGED),converged-only residual fit (shipped)
-gated v2 winner,90,-0.01,14.91,14.92,default-knob validation (0deg/90deg CONVERGED),converged-only residual fit (shipped)
-P-38 (reference),90,135.71,18.68,-117.03,"corrected-knob trio (lambda 0.33, pass-1)",converged-only residual fit (shipped)
-Spitfire (reference),90,134.01,22.21,-111.8,"corrected-knob trio (lambda 0.33, pass-1)",converged-only residual fit (shipped)
-B-17 (reference),90,138.14,29.42,-108.72,"corrected-knob trio (lambda 0.33, pass-1)",converged-only residual fit (shipped)
+geometry,aspect_deg,surrogate_dBsm_FIXED_APPLICATION,hertzon_direct_dBsm,signed_deception_dB (hertzon - surrogate),hertzon_source,note
+P-38 (reference),90,28.01,18.68,-9.33,"corrected-knob trio (lambda 0.33, pass-1)",fixed application; hertzon direct unaffected
+Spitfire (reference),90,26.3,22.21,-4.09,"corrected-knob trio (lambda 0.33, pass-1)",fixed application
+B-17 (reference),90,30.43,29.42,-1.01,"corrected-knob trio (lambda 0.33, pass-1)",fixed application
+ungated winner,0,12.99,-6.36,-19.35,validation record (direct solve),fixed predict on winner genome; unconverged-DoE surrogate (historical)
+ungated winner,45,15.92,10.12,-5.8,validation record (direct solve),fixed predict
+ungated winner,90,16.84,18.39,1.55,validation record (direct solve),fixed predict
+gated v1 winner,0,9.87,7.3,-2.58,validation record (direct solve),fixed predict; 0deg is analytic fallback (no residual)
+gated v1 winner,45,9.8,8.19,-1.61,validation record (direct solve),fixed predict; 45deg is analytic fallback
+gated v1 winner,90,11.12,10.68,-0.44,validation record (direct solve),fixed predict; ridge ships at 90deg
+gated v2 winner,0,8.32,5.68,-2.64,validation record (0deg CONVERGED),fixed predict; 0deg is analytic fallback
+gated v2 winner,45,11.47,4.64,-6.84,validation record,fixed predict; 45deg is analytic fallback
+gated v2 winner,90,13.06,14.91,1.84,validation record (90deg CONVERGED),fixed predict; ridge ships at 90deg

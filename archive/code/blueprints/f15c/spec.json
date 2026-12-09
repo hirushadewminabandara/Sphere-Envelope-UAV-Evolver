@@ -1,0 +1,116 @@
+{
+ "id": "f15c",
+ "name": "McDonnell Douglas F-15C Eagle",
+ "short": "F-15C",
+ "era": "Cold War",
+ "year": 1979,
+ "origin": "USA",
+ "role": "Air superiority",
+ "archetype_note": "Unbeaten-in-combat air-superiority fighter; large clipped delta-like swept wing, twin vertical tails.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~1,200 built; USAF and export fleets 1976 onward, continuous front-line service",
+  "source_url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_F-15_Eagle"
+ },
+ "published": {
+  "length_m": 19.43,
+  "span_m": 13.05,
+  "height_m": 5.63,
+  "wingArea_m2": 56.5,
+  "aspectRatio": 3.01,
+  "emptyMass_kg": 12973,
+  "grossMass_kg": 20245,
+  "mtow_kg": 30845,
+  "engineCount": 2,
+  "engineThrust_kN": 211.4,
+  "engines": "2 x P&W F100-PW-220",
+  "maxSpeed_kmh": 2665,
+  "cruiseSpeed_kmh": 917,
+  "range_km": 1967,
+  "ferryRange_km": 4631,
+  "ceiling_m": 20000,
+  "climb_ms": 255.0,
+  "wingLoading_kgm2": 358.3,
+  "airfoil": "NACA 64A006.6",
+  "cgFromNose_m": 8.6
+ },
+ "mass": {
+  "structure": 6500,
+  "propulsion": 2800,
+  "systems": 1300,
+  "armament": 300,
+  "equipment": 773,
+  "fuel": 1300,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.021,
+  "oswald": 0.74,
+  "CLmax": 1.3,
+  "L_Dmax": 12.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.9,
+  "height_m": 1.8,
+  "z_wing_m": -0.3,
+  "tail": "canted twin fins (single fin approximated)",
+  "wing": "swept low wing",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 45.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia F-15 spec block",
+   "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_F-15_Eagle",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Twin fins simplified to single fin",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~1,200 built; USAF and export fleets 1976 onward, continuous front-line service (https://en.wikipedia.org/wiki/McDonnell_Douglas_F-15_Eagle)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25948,
+  "vertices": 12976,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 60.2541,
+  "surface_area_m2": 210.504,
+  "bbox_m": [
+   19.176,
+   13.131,
+   3.543
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1042,
+  "thin_surface_padding_m": 0.2605,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8998,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}
