@@ -1,0 +1,116 @@
+{
+ "id": "f35a",
+ "name": "Lockheed Martin F-35A Lightning II",
+ "short": "F-35A",
+ "era": "Modern",
+ "year": 2016,
+ "origin": "USA",
+ "role": "Multirole fighter",
+ "archetype_note": "Single-engine fifth-generation multirole fighter family; large single F135, internal weapons bays.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "1,000+ delivered across partners; global fleet passed 1,000,000 flight hours in 2023",
+  "source_url": "https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II"
+ },
+ "published": {
+  "length_m": 15.67,
+  "span_m": 10.7,
+  "height_m": 4.33,
+  "wingArea_m2": 42.7,
+  "aspectRatio": 2.68,
+  "emptyMass_kg": 13300,
+  "grossMass_kg": 22470,
+  "mtow_kg": 31800,
+  "engineCount": 1,
+  "engineThrust_kN": 191.0,
+  "engines": "1 x P&W F135-PW-100",
+  "maxSpeed_kmh": 1931,
+  "cruiseSpeed_kmh": 1000,
+  "range_km": 2220,
+  "ferryRange_km": 2780,
+  "ceiling_m": 15000,
+  "climb_ms": 100.0,
+  "wingLoading_kgm2": 526.2,
+  "airfoil": "Lockheed low-observable series",
+  "cgFromNose_m": 6.9
+ },
+ "mass": {
+  "structure": 6600,
+  "propulsion": 2800,
+  "systems": 1400,
+  "armament": 200,
+  "equipment": 1300,
+  "fuel": 1000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.022,
+  "oswald": 0.74,
+  "CLmax": 1.3,
+  "L_Dmax": 11.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.9,
+  "height_m": 1.7,
+  "z_wing_m": -0.25,
+  "tail": "canted twin fins (single fin approximated)",
+  "wing": "35-deg swept low wing",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 35.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.1
+ },
+ "sources": [
+  {
+   "title": "Wikipedia F-35 spec block",
+   "url": "https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Twin canted fins simplified to single fin",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 1,000+ delivered across partners; global fleet passed 1,000,000 flight hours in 2023 (https://en.wikipedia.org/wiki/Lockheed_Martin_F-35_Lightning_II)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25930,
+  "vertices": 12967,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 43.0633,
+  "surface_area_m2": 158.208,
+  "bbox_m": [
+   15.465,
+   10.758,
+   3.026
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.084,
+  "thin_surface_padding_m": 0.2101,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

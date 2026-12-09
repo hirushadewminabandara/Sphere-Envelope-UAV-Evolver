@@ -1,0 +1,116 @@
+{
+ "id": "il4",
+ "name": "Ilyushin Il-4",
+ "short": "Il-4",
+ "era": "WWII",
+ "year": 1940,
+ "origin": "USSR",
+ "role": "Medium bomber",
+ "archetype_note": "DB-3 development with simplified production; long-range Soviet bomber and torpedo carrier.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~5,250 built; VVS long-range aviation 1941-45",
+  "source_url": "https://en.wikipedia.org/wiki/Ilyushin_Il-4"
+ },
+ "published": {
+  "length_m": 14.76,
+  "span_m": 21.44,
+  "height_m": 4.1,
+  "wingArea_m2": 66.7,
+  "aspectRatio": 6.89,
+  "emptyMass_kg": 5800,
+  "grossMass_kg": 10360,
+  "mtow_kg": 10360,
+  "engineCount": 2,
+  "enginePower_kW": 1640.0,
+  "engines": "2 x Tumansky M-88B radial",
+  "maxSpeed_kmh": 410,
+  "cruiseSpeed_kmh": 320,
+  "range_km": 2600,
+  "ferryRange_km": 3800,
+  "ceiling_m": 9700,
+  "climb_ms": 4.0,
+  "wingLoading_kgm2": 155.3,
+  "airfoil": "Ilyushin type (est)",
+  "cgFromNose_m": 6.4
+ },
+ "mass": {
+  "structure": 2900,
+  "propulsion": 1300,
+  "systems": 450,
+  "armament": 250,
+  "equipment": 300,
+  "fuel": 600,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.034,
+  "oswald": 0.78,
+  "CLmax": 1.7,
+  "L_Dmax": 11.8,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.0,
+  "height_m": 2.2,
+  "z_wing_m": 0.0,
+  "tail": "single fin + tailplane",
+  "wing": "mid wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 4.0,
+  "taper": 0.4,
+  "nacelleSpanFrac": 0.35
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Il-4 spec block",
+   "url": "https://en.wikipedia.org/wiki/Ilyushin_Il-4",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~5,250 built; VVS long-range aviation 1941-45 (https://en.wikipedia.org/wiki/Ilyushin_Il-4)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25950,
+  "vertices": 12977,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 60.0714,
+  "surface_area_m2": 252.463,
+  "bbox_m": [
+   14.626,
+   21.502,
+   3.875
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1091,
+  "thin_surface_padding_m": 0.2729,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 36306,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

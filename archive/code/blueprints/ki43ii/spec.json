@@ -1,0 +1,115 @@
+{
+ "id": "ki43ii",
+ "name": "Nakajima Ki-43-II Hayabusa",
+ "short": "Ki-43-II",
+ "era": "WWII",
+ "year": 1942,
+ "origin": "Japan",
+ "role": "Fighter",
+ "archetype_note": "Army fighter optimised for manoeuvrability; combat flaps, low wing loading.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~5,900 built; JAAF service from 1941 across the Pacific theatre",
+  "source_url": "https://en.wikipedia.org/wiki/Nakajima_Ki-43"
+ },
+ "published": {
+  "length_m": 8.92,
+  "span_m": 10.84,
+  "height_m": 3.27,
+  "wingArea_m2": 21.72,
+  "aspectRatio": 5.41,
+  "emptyMass_kg": 1910,
+  "grossMass_kg": 2590,
+  "mtow_kg": 2925,
+  "engineCount": 1,
+  "enginePower_kW": 820.0,
+  "engines": "1 x Nakajima Ha-115 radial",
+  "maxSpeed_kmh": 530,
+  "cruiseSpeed_kmh": 350,
+  "range_km": 1760,
+  "ferryRange_km": 3200,
+  "ceiling_m": 11200,
+  "climb_ms": 15.0,
+  "wingLoading_kgm2": 119.2,
+  "airfoil": "Nakajima type (est)",
+  "cgFromNose_m": 3.8
+ },
+ "mass": {
+  "structure": 980,
+  "propulsion": 370,
+  "systems": 150,
+  "armament": 110,
+  "equipment": 80,
+  "fuel": 220,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.027,
+  "oswald": 0.79,
+  "CLmax": 1.6,
+  "L_Dmax": 11.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 0.95,
+  "height_m": 1.05,
+  "z_wing_m": 0.0,
+  "tail": "single fin + tailplane",
+  "wing": "mid tapered wing",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Nakajima Ki-43 spec block",
+   "url": "https://en.wikipedia.org/wiki/Nakajima_Ki-43",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~5,900 built; JAAF service from 1941 across the Pacific theatre (https://en.wikipedia.org/wiki/Nakajima_Ki-43)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25920,
+  "vertices": 12962,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 9.5215,
+  "surface_area_m2": 77.647,
+  "bbox_m": [
+   9.271,
+   10.872,
+   2.263
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0552,
+  "thin_surface_padding_m": 0.138,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8992,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

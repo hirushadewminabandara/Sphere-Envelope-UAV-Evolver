@@ -1,0 +1,117 @@
+{
+ "id": "mq9a",
+ "name": "General Atomics MQ-9A Reaper",
+ "short": "MQ-9A",
+ "era": "Modern",
+ "year": 2007,
+ "origin": "USA",
+ "role": "UAV",
+ "archetype_note": "Larger turboprop MALE UAV with 20 m wing; standard US remotely-piloted attack asset.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "300+ built; USAF and allies 2007-present, extremely high cumulative fleet hours",
+  "source_url": "https://en.wikipedia.org/wiki/General_Atomics_MQ-9_Reaper"
+ },
+ "published": {
+  "length_m": 11.0,
+  "span_m": 20.12,
+  "height_m": 3.81,
+  "wingArea_m2": 18.6,
+  "aspectRatio": 21.7,
+  "emptyMass_kg": 2223,
+  "grossMass_kg": 3538,
+  "mtow_kg": 4763,
+  "engineCount": 1,
+  "enginePower_kW": 671.0,
+  "engines": "1 x Honeywell TPE331-10 turboprop (pusher)",
+  "maxSpeed_kmh": 482,
+  "cruiseSpeed_kmh": 313,
+  "range_km": 1900,
+  "ferryRange_km": 1900,
+  "ceiling_m": 15240,
+  "climb_ms": 7.0,
+  "wingLoading_kgm2": 190.3,
+  "airfoil": "GA high-lift (est)",
+  "cgFromNose_m": 4.9
+ },
+ "mass": {
+  "structure": 800,
+  "propulsion": 250,
+  "systems": 400,
+  "armament": 100,
+  "equipment": 323,
+  "fuel": 350,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.026,
+  "oswald": 0.85,
+  "CLmax": 1.6,
+  "L_Dmax": 17.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 0.9,
+  "height_m": 0.95,
+  "z_wing_m": 0.1,
+  "tail": "Y-tail on twin booms (approximated)",
+  "wing": "very high-aspect high wing",
+  "tailType": "twin_boom",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 2.0,
+  "taper": 0.4,
+  "nacelleSpanFrac": 0.0
+ },
+ "sources": [
+  {
+   "title": "Wikipedia MQ-9 spec block",
+   "url": "https://en.wikipedia.org/wiki/General_Atomics_MQ-9_Reaper",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Pusher prop modelled as wing nacelle prop; Y-tail simplified",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 300+ built; USAF and allies 2007-present, extremely high cumulative fleet hours (https://en.wikipedia.org/wiki/General_Atomics_MQ-9_Reaper)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 19956,
+  "vertices": 9980,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 11.6894,
+  "surface_area_m2": 89.844,
+  "bbox_m": [
+   10.857,
+   20.179,
+   2.049
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1024,
+  "thin_surface_padding_m": 0.2561,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8972,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

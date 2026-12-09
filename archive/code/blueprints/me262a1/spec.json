@@ -1,0 +1,116 @@
+{
+ "id": "me262a1",
+ "name": "Messerschmitt Me 262A-1a",
+ "short": "Me 262A-1a",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "Germany",
+ "role": "Jet fighter",
+ "archetype_note": "First operational jet fighter; swept outer wing panels, axial-flow Jumo 004s in wing nacelles.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~1,400 built; Luftwaffe operational units flew the type 1944-45 (JV 44, KG(J) units)",
+  "source_url": "https://en.wikipedia.org/wiki/Messerschmitt_Me_262"
+ },
+ "published": {
+  "length_m": 10.6,
+  "span_m": 12.5,
+  "height_m": 3.5,
+  "wingArea_m2": 21.7,
+  "aspectRatio": 7.19,
+  "emptyMass_kg": 3800,
+  "grossMass_kg": 6400,
+  "mtow_kg": 7130,
+  "engineCount": 2,
+  "engineThrust_kN": 17.6,
+  "engines": "2 x Junkers Jumo 004B turbojets",
+  "maxSpeed_kmh": 855,
+  "cruiseSpeed_kmh": 800,
+  "range_km": 656,
+  "ferryRange_km": 1050,
+  "ceiling_m": 11450,
+  "climb_ms": 10.0,
+  "wingLoading_kgm2": 294.9,
+  "airfoil": "NACA 0009-like (est)",
+  "cgFromNose_m": 4.7
+ },
+ "mass": {
+  "structure": 1900,
+  "propulsion": 800,
+  "systems": 330,
+  "armament": 300,
+  "equipment": 180,
+  "fuel": 290,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.021,
+  "oswald": 0.8,
+  "CLmax": 1.3,
+  "L_Dmax": 13.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.3,
+  "height_m": 1.3,
+  "z_wing_m": -0.1,
+  "tail": "single fin + tailplane",
+  "wing": "swept low wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 15.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.18
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Me 262 spec block",
+   "url": "https://en.wikipedia.org/wiki/Messerschmitt_Me_262",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Sweep uniform 15 deg (real inner panel is straight)",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~1,400 built; Luftwaffe operational units flew the type 1944-45 (JV 44, KG(J) units) (https://en.wikipedia.org/wiki/Messerschmitt_Me_262)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25894,
+  "vertices": 12949,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 15.2402,
+  "surface_area_m2": 90.774,
+  "bbox_m": [
+   10.564,
+   12.536,
+   2.8
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0636,
+  "thin_surface_padding_m": 0.1591,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 39352,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

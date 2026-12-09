@@ -1,0 +1,115 @@
+{
+ "id": "a6e",
+ "name": "Grumman A-6E Intruder",
+ "short": "A-6E",
+ "era": "Cold War",
+ "year": 1972,
+ "origin": "USA",
+ "role": "All-weather attack",
+ "archetype_note": "Two-seat all-weather carrier attack jet with DIANE avionics; thick wing, side-by-side cockpit.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~700 built; USN/USMC carrier and land service 1963-1997 incl Desert Storm",
+  "source_url": "https://en.wikipedia.org/wiki/Grumman_A-6_Intruder"
+ },
+ "published": {
+  "length_m": 16.69,
+  "span_m": 16.15,
+  "height_m": 4.93,
+  "wingArea_m2": 45.06,
+  "aspectRatio": 5.79,
+  "emptyMass_kg": 11520,
+  "grossMass_kg": 21600,
+  "mtow_kg": 27397,
+  "engineCount": 2,
+  "engineThrust_kN": 82.8,
+  "engines": "2 x P&W J52-P-8B",
+  "maxSpeed_kmh": 1048,
+  "cruiseSpeed_kmh": 770,
+  "range_km": 1627,
+  "ferryRange_km": 3340,
+  "ceiling_m": 12900,
+  "climb_ms": 30.0,
+  "wingLoading_kgm2": 479.4,
+  "airfoil": "NACA 63A212 (root)",
+  "cgFromNose_m": 7.4
+ },
+ "mass": {
+  "structure": 5600,
+  "propulsion": 1800,
+  "systems": 1300,
+  "armament": 300,
+  "equipment": 1020,
+  "fuel": 1500,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.026,
+  "oswald": 0.78,
+  "CLmax": 1.5,
+  "L_Dmax": 12.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.0,
+  "height_m": 1.8,
+  "z_wing_m": -0.3,
+  "tail": "single fin + tailplane",
+  "wing": "low tapered wing",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 25.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.3
+ },
+ "sources": [
+  {
+   "title": "Wikipedia A-6 Intruder spec block",
+   "url": "https://en.wikipedia.org/wiki/Grumman_A-6_Intruder",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~700 built; USN/USMC carrier and land service 1963-1997 incl Desert Storm (https://en.wikipedia.org/wiki/Grumman_A-6_Intruder)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25940,
+  "vertices": 12972,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 46.9381,
+  "surface_area_m2": 187.017,
+  "bbox_m": [
+   16.561,
+   16.113,
+   3.849
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0895,
+  "thin_surface_padding_m": 0.2238,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8998,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

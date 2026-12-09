@@ -1,0 +1,120 @@
+{
+ "id": "mig15",
+ "name": "Mikoyan-Gurevich MiG-15bis",
+ "short": "MiG-15bis",
+ "era": "Early Cold War",
+ "year": 1950,
+ "origin": "USSR",
+ "role": "Swept-wing jet fighter / interceptor",
+ "archetype_note": "The first-generation jet fighter archetype: a single centrifugal-flow turbojet with a large circular nose intake, a swept wing and a conventional tail.",
+ "published": {
+  "length_m": 10.1,
+  "span_m": 10.09,
+  "height_m": 3.7,
+  "wingArea_m2": 20.6,
+  "aspectRatio": 4.94,
+  "emptyMass_kg": 3681,
+  "grossMass_kg": 5044,
+  "mtow_kg": 6106,
+  "engineCount": 1,
+  "engineThrust_kN": 26.5,
+  "engines": "1 x Klimov VK-1 centrifugal turbojet, 5,950 lbf (26.5 kN)",
+  "maxSpeed_kmh": 1076,
+  "cruiseSpeed_kmh": 850,
+  "range_km": 1330,
+  "ferryRange_km": 2520,
+  "ceiling_m": 15500,
+  "climb_ms": 51.2,
+  "wingLoading_kgm2": 296.4,
+  "airfoil": "TsAGI S-10 (root) / TsAGI SR-3 (tip)",
+  "cgFromNose_m": 3.0
+ },
+ "mass": {
+  "structure": 1750,
+  "propulsion": 1100,
+  "systems": 500,
+  "armament": 331,
+  "equipment": 0,
+  "fuel": 1120,
+  "payload": 240,
+  "note": "Empty and gross masses are published; the split is an estimate. Fuel is the 1,420 L internal capacity at 0.79 kg/L. Range quoted is the internal-fuel radius; ferry range uses drop tanks."
+ },
+ "aero": {
+  "Cd0": 0.02,
+  "oswald": 0.75,
+  "CLmax": 1.2,
+  "L_Dmax": 11.0,
+  "note": "Estimated from class-typical values."
+ },
+ "body": {
+  "width_m": 1.0,
+  "height_m": 1.3,
+  "z_wing_m": -0.16,
+  "tail": "conventional swept fin",
+  "wing": "mid wing, 35 deg sweep, slight anhedral"
+ },
+ "mesh": "mig15",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90,
+   135,
+   180
+  ],
+  "note": "S-band comparison."
+ },
+ "sources": [
+  {
+   "title": "Mikoyan-Gurevich MiG-15 — Specifications (MiG-15bis)",
+   "url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-15",
+   "license": "CC BY-SA 4.0 (text); facts re-used, no text copied"
+  },
+  {
+   "title": "NASA SP-468, Quest for Performance: The Evolution of Modern Aircraft, Appendix A",
+   "url": "https://www.hq.nasa.gov/pao/History/SP-468/app-a2.htm",
+   "license": "Public domain (NASA)"
+  }
+ ],
+ "approximations": [
+  "The nose intake is modelled as a recessed cone inside an open circular lip; the internal intake duct and engine face are simplified.",
+  "Wing sweep is 35 deg at quarter chord; the real wing has a compound sweep and fence.",
+  "The vertical tail is a single swept plate; the real fin has a distinct rudder gap.",
+  "Drop tanks, pylons, guns and the airbrake are omitted.",
+  "Height 3.70 m is the published figure; the mesh reaches it with the fin, not the landing gear."
+ ],
+ "notes": "RCS baseline solved on the reconstructed mesh at 3 GHz.",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25930,
+  "vertices": 12967,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 10.8501,
+  "surface_area_m2": 79.866,
+  "bbox_m": [
+   10.202,
+   10.059,
+   2.622
+  ],
+  "grid": [
+   250,
+   250,
+   250
+  ],
+  "voxel_m": 0.0477,
+  "thin_surface_padding_m": 0.1192,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 9000,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ },
+ "flightHours": {
+  "hours": null,
+  "evidence": "approx. 13,000 built incl. licence; service 1949-2000s; every airframe far exceeds 100 h",
+  "source_url": "https://en.wikipedia.org/wiki/Mikoyan-Gurevich_MiG-15"
+ }
+}

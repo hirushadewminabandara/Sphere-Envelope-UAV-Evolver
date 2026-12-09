@@ -1,0 +1,116 @@
+{
+ "id": "x47b",
+ "name": "Northrop Grumman X-47B",
+ "short": "X-47B",
+ "era": "Modern",
+ "year": 2011,
+ "origin": "USA",
+ "role": "UCAV demonstrator",
+ "archetype_note": "Carrier-capable flying-wing UCAV demonstrator; first unmanned carrier launches and traps.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "2 airframes; passed 100 flights by Sep 2013; carrier trials aboard CVN-75 and CVN-70 in 2013-15",
+  "source_url": "https://en.wikipedia.org/wiki/Northrop_Grumman_X-47B"
+ },
+ "published": {
+  "length_m": 11.63,
+  "span_m": 18.92,
+  "height_m": 3.1,
+  "wingArea_m2": 87.0,
+  "aspectRatio": 4.11,
+  "emptyMass_kg": 6350,
+  "grossMass_kg": 20215,
+  "mtow_kg": 20215,
+  "engineCount": 1,
+  "engineThrust_kN": 79.1,
+  "engines": "1 x P&W F100-220U",
+  "maxSpeed_kmh": 1115,
+  "cruiseSpeed_kmh": 1000,
+  "range_km": 3889,
+  "ferryRange_km": 3889,
+  "ceiling_m": 12190,
+  "climb_ms": 20.0,
+  "wingLoading_kgm2": 232.4,
+  "airfoil": "Northrop low-observable",
+  "cgFromNose_m": 5.0
+ },
+ "mass": {
+  "structure": 2500,
+  "propulsion": 1500,
+  "systems": 600,
+  "armament": 0,
+  "equipment": 750,
+  "fuel": 1000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.017,
+  "oswald": 0.8,
+  "CLmax": 1.3,
+  "L_Dmax": 16.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.6,
+  "height_m": 1.1,
+  "z_wing_m": 0.0,
+  "tail": "none (flying wing)",
+  "wing": "tailless cranked flying wing",
+  "tailType": "none",
+  "engineLayout": "flying_wing_buried",
+  "sweep_deg": 50.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia X-47B spec block",
+   "url": "https://en.wikipedia.org/wiki/Northrop_Grumman_X-47B",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Cranked trailing edge simplified",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 2 airframes; passed 100 flights by Sep 2013; carrier trials aboard CVN-75 and CVN-70 in 2013-15 (https://en.wikipedia.org/wiki/Northrop_Grumman_X-47B)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25950,
+  "vertices": 12977,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 43.2471,
+  "surface_area_m2": 193.312,
+  "bbox_m": [
+   11.847,
+   18.975,
+   0.963
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0963,
+  "thin_surface_padding_m": 0.2408,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8978,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

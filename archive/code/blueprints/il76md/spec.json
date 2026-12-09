@@ -1,0 +1,116 @@
+{
+ "id": "il76md",
+ "name": "Ilyushin Il-76MD Candid-B",
+ "short": "Il-76MD",
+ "era": "Cold War",
+ "year": 1982,
+ "origin": "USSR",
+ "role": "Strategic transport",
+ "archetype_note": "Heavy jet airlifter with high shoulder wing, T-tail and four D-30KP underwing engines.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~860 built; Soviet/Russian, Warsaw Pact and export fleets 1974-present, continuous service",
+  "source_url": "https://en.wikipedia.org/wiki/Ilyushin_Il-76"
+ },
+ "published": {
+  "length_m": 46.59,
+  "span_m": 50.5,
+  "height_m": 14.76,
+  "wingArea_m2": 300.0,
+  "aspectRatio": 8.5,
+  "emptyMass_kg": 70000,
+  "grossMass_kg": 190000,
+  "mtow_kg": 190000,
+  "engineCount": 4,
+  "engineThrust_kN": 470.8,
+  "engines": "4 x Soloviev D-30KP",
+  "maxSpeed_kmh": 850,
+  "cruiseSpeed_kmh": 770,
+  "range_km": 4000,
+  "ferryRange_km": 9700,
+  "ceiling_m": 12200,
+  "climb_ms": 8.0,
+  "wingLoading_kgm2": 633.3,
+  "airfoil": "TsAGI supercritical-ish",
+  "cgFromNose_m": 20.0
+ },
+ "mass": {
+  "structure": 36000,
+  "propulsion": 12000,
+  "systems": 7000,
+  "armament": 500,
+  "equipment": 6500,
+  "fuel": 8000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.03,
+  "oswald": 0.8,
+  "CLmax": 1.8,
+  "L_Dmax": 13.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 3.4,
+  "height_m": 3.6,
+  "z_wing_m": 0.4,
+  "tail": "T-tail",
+  "wing": "25-deg swept shoulder wing",
+  "tailType": "t_tail",
+  "engineLayout": "wing_jet",
+  "sweep_deg": 25.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.3,
+  "nacelleSpanFrac": 0.25
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Il-76 spec block",
+   "url": "https://en.wikipedia.org/wiki/Ilyushin_Il-76",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~860 built; Soviet/Russian, Warsaw Pact and export fleets 1974-present, continuous service (https://en.wikipedia.org/wiki/Ilyushin_Il-76)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25936,
+  "vertices": 12972,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 555.708,
+  "surface_area_m2": 1214.638,
+  "bbox_m": [
+   46.276,
+   50.647,
+   8.484
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.2571,
+  "thin_surface_padding_m": 0.6427,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8992,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

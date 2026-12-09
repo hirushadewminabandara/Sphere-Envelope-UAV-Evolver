@@ -1,0 +1,116 @@
+{
+ "id": "f4u1d",
+ "name": "Vought F4U-1D Corsair",
+ "short": "F4U-1D",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "USA",
+ "role": "Carrier fighter",
+ "archetype_note": "Inverted-gull wing clearing the huge propeller; fastest US piston fighter of the war.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~12,500 built; USN/USMC service 1942-45, continued to Korea",
+  "source_url": "https://en.wikipedia.org/wiki/Vought_F4U_Corsair"
+ },
+ "published": {
+  "length_m": 10.16,
+  "span_m": 12.49,
+  "height_m": 4.9,
+  "wingArea_m2": 29.17,
+  "aspectRatio": 5.35,
+  "emptyMass_kg": 4074,
+  "grossMass_kg": 5671,
+  "mtow_kg": 6353,
+  "engineCount": 1,
+  "enginePower_kW": 1680.0,
+  "engines": "1 x P&W R-2800-8W Double Wasp",
+  "maxSpeed_kmh": 671,
+  "cruiseSpeed_kmh": 450,
+  "range_km": 1617,
+  "ferryRange_km": 2510,
+  "ceiling_m": 11220,
+  "climb_ms": 16.4,
+  "wingLoading_kgm2": 194.4,
+  "airfoil": "NACA 23018 (root)",
+  "cgFromNose_m": 4.5
+ },
+ "mass": {
+  "structure": 2050,
+  "propulsion": 850,
+  "systems": 330,
+  "armament": 280,
+  "equipment": 174,
+  "fuel": 390,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.78,
+  "CLmax": 1.5,
+  "L_Dmax": 11.2,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.1,
+  "height_m": 1.15,
+  "z_wing_m": -0.1,
+  "tail": "single fin + tailplane",
+  "wing": "inverted-gull low wing (approximated as straight in generic mesh)",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia F4U Corsair spec block",
+   "url": "https://en.wikipedia.org/wiki/Vought_F4U_Corsair",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Gull wing flattened to straight wing in generic mesh",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~12,500 built; USN/USMC service 1942-45, continued to Korea (https://en.wikipedia.org/wiki/Vought_F4U_Corsair)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25936,
+  "vertices": 12970,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 14.4816,
+  "surface_area_m2": 101.852,
+  "bbox_m": [
+   10.492,
+   12.526,
+   2.48
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0636,
+  "thin_surface_padding_m": 0.159,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8998,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

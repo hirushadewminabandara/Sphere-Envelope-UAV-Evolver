@@ -1,0 +1,116 @@
+{
+ "id": "f111a",
+ "name": "General Dynamics F-111A Aardvark",
+ "short": "F-111A",
+ "era": "Cold War",
+ "year": 1967,
+ "origin": "USA",
+ "role": "Strike",
+ "archetype_note": "First production variable-sweep combat aircraft; terrain-following radar, side-by-side cockpit.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~560 built (all F-111 variants); USAF service 1967-1996 incl Vietnam and Desert Storm",
+  "source_url": "https://en.wikipedia.org/wiki/General_Dynamics_F-111_Aardvark"
+ },
+ "published": {
+  "length_m": 22.4,
+  "span_m": 19.2,
+  "height_m": 5.22,
+  "wingArea_m2": 48.98,
+  "aspectRatio": 7.52,
+  "emptyMass_kg": 21537,
+  "grossMass_kg": 36000,
+  "mtow_kg": 41957,
+  "engineCount": 2,
+  "engineThrust_kN": 159.2,
+  "engines": "2 x TF30-P-3 afterburning turbofans",
+  "maxSpeed_kmh": 2340,
+  "cruiseSpeed_kmh": 1400,
+  "range_km": 3920,
+  "ferryRange_km": 5190,
+  "ceiling_m": 17900,
+  "climb_ms": 40.0,
+  "wingLoading_kgm2": 734.8,
+  "airfoil": "NACA 63-110 (root)",
+  "cgFromNose_m": 9.8
+ },
+ "mass": {
+  "structure": 10500,
+  "propulsion": 3600,
+  "systems": 2200,
+  "armament": 400,
+  "equipment": 1837,
+  "fuel": 3000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.024,
+  "oswald": 0.78,
+  "CLmax": 1.4,
+  "L_Dmax": 12.5,
+  "note": "class-typical estimates; sweep fixed at 30 deg in mesh"
+ },
+ "body": {
+  "width_m": 2.2,
+  "height_m": 2.0,
+  "z_wing_m": -0.3,
+  "tail": "single fin + tailplane",
+  "wing": "variable-sweep wing fixed at 30 deg in mesh",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 30.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.25
+ },
+ "sources": [
+  {
+   "title": "Wikipedia F-111 spec block",
+   "url": "https://en.wikipedia.org/wiki/General_Dynamics_F-111_Aardvark",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Variable sweep frozen at 30 deg in generic mesh",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~560 built (all F-111 variants); USAF service 1967-1996 incl Vietnam and Desert Storm (https://en.wikipedia.org/wiki/General_Dynamics_F-111_Aardvark)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25936,
+  "vertices": 12970,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 72.5088,
+  "surface_area_m2": 240.618,
+  "bbox_m": [
+   22.107,
+   19.223,
+   4.325
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1201,
+  "thin_surface_padding_m": 0.3004,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8984,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

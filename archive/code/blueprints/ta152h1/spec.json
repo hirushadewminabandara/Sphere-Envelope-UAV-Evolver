@@ -1,0 +1,115 @@
+{
+ "id": "ta152h1",
+ "name": "Focke-Wulf Ta 152H-1",
+ "short": "Ta 152H-1",
+ "era": "WWII",
+ "year": 1945,
+ "origin": "Germany",
+ "role": "High-altitude fighter",
+ "archetype_note": "High-altitude development of the Fw 190 with long-span laminar wing and Jumo 213E.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~43 built; flew with Stab JG 301 in 1945, documented combat sorties",
+  "source_url": "https://en.wikipedia.org/wiki/Focke-Wulf_Ta_152"
+ },
+ "published": {
+  "length_m": 10.82,
+  "span_m": 14.44,
+  "height_m": 3.36,
+  "wingArea_m2": 23.3,
+  "aspectRatio": 8.95,
+  "emptyMass_kg": 3160,
+  "grossMass_kg": 4750,
+  "mtow_kg": 5217,
+  "engineCount": 1,
+  "enginePower_kW": 1287.0,
+  "engines": "1 x Junkers Jumo 213E",
+  "maxSpeed_kmh": 759,
+  "cruiseSpeed_kmh": 600,
+  "range_km": 1200,
+  "ferryRange_km": 2000,
+  "ceiling_m": 14800,
+  "climb_ms": 15.0,
+  "wingLoading_kgm2": 203.9,
+  "airfoil": "Fw 190-derived laminar (est)",
+  "cgFromNose_m": 4.6
+ },
+ "mass": {
+  "structure": 1580,
+  "propulsion": 620,
+  "systems": 270,
+  "armament": 200,
+  "equipment": 150,
+  "fuel": 340,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.025,
+  "oswald": 0.8,
+  "CLmax": 1.45,
+  "L_Dmax": 12.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.0,
+  "height_m": 1.05,
+  "z_wing_m": -0.1,
+  "tail": "single fin + tailplane",
+  "wing": "high-aspect low wing",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Ta 152 spec block",
+   "url": "https://en.wikipedia.org/wiki/Focke-Wulf_Ta_152",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~43 built; flew with Stab JG 301 in 1945, documented combat sorties (https://en.wikipedia.org/wiki/Focke-Wulf_Ta_152)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25962,
+  "vertices": 12983,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 11.2431,
+  "surface_area_m2": 88.92,
+  "bbox_m": [
+   11.247,
+   14.482,
+   2.573
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0735,
+  "thin_surface_padding_m": 0.1838,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8988,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

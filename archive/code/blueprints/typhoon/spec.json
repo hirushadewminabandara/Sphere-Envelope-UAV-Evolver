@@ -1,0 +1,116 @@
+{
+ "id": "typhoon",
+ "name": "Eurofighter Typhoon FGR4",
+ "short": "Typhoon",
+ "era": "Modern",
+ "year": 2003,
+ "origin": "UK/Germany/Italy/Spain",
+ "role": "Multirole fighter",
+ "archetype_note": "Canard-delta multirole fighter with high thrust-to-weight; four-nation consortium.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~600 built; four nations plus exports, fleet service 2003-present",
+  "source_url": "https://en.wikipedia.org/wiki/Eurofighter_Typhoon"
+ },
+ "published": {
+  "length_m": 15.96,
+  "span_m": 10.95,
+  "height_m": 5.28,
+  "wingArea_m2": 50.0,
+  "aspectRatio": 2.4,
+  "emptyMass_kg": 11150,
+  "grossMass_kg": 16000,
+  "mtow_kg": 23500,
+  "engineCount": 2,
+  "engineThrust_kN": 180.0,
+  "engines": "2 x Eurojet EJ200",
+  "maxSpeed_kmh": 2124,
+  "cruiseSpeed_kmh": 1300,
+  "range_km": 1390,
+  "ferryRange_km": 2900,
+  "ceiling_m": 19800,
+  "climb_ms": 255.0,
+  "wingLoading_kgm2": 320.0,
+  "airfoil": "BAe thin delta",
+  "cgFromNose_m": 7.0
+ },
+ "mass": {
+  "structure": 5600,
+  "propulsion": 2200,
+  "systems": 1100,
+  "armament": 200,
+  "equipment": 1050,
+  "fuel": 1000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.021,
+  "oswald": 0.74,
+  "CLmax": 1.4,
+  "L_Dmax": 11.5,
+  "note": "class-typical estimates; canards not modelled"
+ },
+ "body": {
+  "width_m": 1.8,
+  "height_m": 1.7,
+  "z_wing_m": -0.25,
+  "tail": "single fin + tailplane",
+  "wing": "48-deg swept delta (taper 0.06 approx)",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 45.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Typhoon spec block",
+   "url": "https://en.wikipedia.org/wiki/Eurofighter_Typhoon",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Canard surfaces not modelled in generic mesh",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~600 built; four nations plus exports, fleet service 2003-present (https://en.wikipedia.org/wiki/Eurofighter_Typhoon)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25930,
+  "vertices": 12967,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 47.8522,
+  "surface_area_m2": 172.484,
+  "bbox_m": [
+   15.751,
+   10.872,
+   2.996
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0856,
+  "thin_surface_padding_m": 0.214,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

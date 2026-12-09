@@ -1,0 +1,115 @@
+{
+ "id": "bf109g6",
+ "name": "Messerschmitt Bf 109G-6",
+ "short": "Bf 109G-6",
+ "era": "WWII",
+ "year": 1943,
+ "origin": "Germany",
+ "role": "Fighter",
+ "archetype_note": "Most-produced fighter in history; narrow-track undercarriage, slatted tapered wing.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~33,900 built; front-line Luftwaffe service 1937-45, type flew tens of thousands of combat sorties",
+  "source_url": "https://en.wikipedia.org/wiki/Messerschmitt_Bf_109"
+ },
+ "published": {
+  "length_m": 8.95,
+  "span_m": 9.92,
+  "height_m": 2.6,
+  "wingArea_m2": 16.17,
+  "aspectRatio": 6.09,
+  "emptyMass_kg": 2247,
+  "grossMass_kg": 3149,
+  "mtow_kg": 3400,
+  "engineCount": 1,
+  "enginePower_kW": 1085.0,
+  "engines": "1 x Daimler-Benz DB 605A",
+  "maxSpeed_kmh": 640,
+  "cruiseSpeed_kmh": 530,
+  "range_km": 560,
+  "ferryRange_km": 1000,
+  "ceiling_m": 12000,
+  "climb_ms": 17.0,
+  "wingLoading_kgm2": 194.8,
+  "airfoil": "NACA 2R1 14.2 (root)",
+  "cgFromNose_m": 3.9
+ },
+ "mass": {
+  "structure": 1150,
+  "propulsion": 480,
+  "systems": 190,
+  "armament": 180,
+  "equipment": 100,
+  "fuel": 147,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.026,
+  "oswald": 0.79,
+  "CLmax": 1.5,
+  "L_Dmax": 12.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 0.95,
+  "height_m": 1.05,
+  "z_wing_m": -0.1,
+  "tail": "single fin + tailplane",
+  "wing": "low tapered wing with leading-edge slots",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.5,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Messerschmitt Bf 109 spec block",
+   "url": "https://en.wikipedia.org/wiki/Messerschmitt_Bf_109",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~33,900 built; front-line Luftwaffe service 1937-45, type flew tens of thousands of combat sorties (https://en.wikipedia.org/wiki/Messerschmitt_Bf_109)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25924,
+  "vertices": 12964,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 7.8048,
+  "surface_area_m2": 63.815,
+  "bbox_m": [
+   9.343,
+   9.949,
+   2.374
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0505,
+  "thin_surface_padding_m": 0.1263,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

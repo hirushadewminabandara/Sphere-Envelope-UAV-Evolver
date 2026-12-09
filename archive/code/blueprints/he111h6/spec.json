@@ -1,0 +1,116 @@
+{
+ "id": "he111h6",
+ "name": "Heinkel He 111H-6",
+ "short": "He 111H-6",
+ "era": "WWII",
+ "year": 1942,
+ "origin": "Germany",
+ "role": "Medium bomber",
+ "archetype_note": "Stepped all-glass nose, elliptical-planform wing of early variants straightened in production.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~7,000 built; Luftwaffe bomber arm 1937-45, massive sortie totals",
+  "source_url": "https://en.wikipedia.org/wiki/Heinkel_He_111"
+ },
+ "published": {
+  "length_m": 16.4,
+  "span_m": 22.6,
+  "height_m": 4.0,
+  "wingArea_m2": 86.5,
+  "aspectRatio": 5.9,
+  "emptyMass_kg": 7680,
+  "grossMass_kg": 12000,
+  "mtow_kg": 14000,
+  "engineCount": 2,
+  "enginePower_kW": 2014.0,
+  "engines": "2 x Junkers Jumo 211F-2",
+  "maxSpeed_kmh": 440,
+  "cruiseSpeed_kmh": 350,
+  "range_km": 2060,
+  "ferryRange_km": 2780,
+  "ceiling_m": 6500,
+  "climb_ms": 3.5,
+  "wingLoading_kgm2": 161.8,
+  "airfoil": "Heinkel type (est)",
+  "cgFromNose_m": 7.0
+ },
+ "mass": {
+  "structure": 3900,
+  "propulsion": 1700,
+  "systems": 600,
+  "armament": 300,
+  "equipment": 430,
+  "fuel": 750,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.034,
+  "oswald": 0.78,
+  "CLmax": 1.7,
+  "L_Dmax": 12.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.3,
+  "height_m": 2.5,
+  "z_wing_m": -0.2,
+  "tail": "single fin + tailplane",
+  "wing": "low wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 3.0,
+  "taper": 0.4,
+  "nacelleSpanFrac": 0.35
+ },
+ "sources": [
+  {
+   "title": "Wikipedia He 111 spec block",
+   "url": "https://en.wikipedia.org/wiki/Heinkel_He_111",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~7,000 built; Luftwaffe bomber arm 1937-45, massive sortie totals (https://en.wikipedia.org/wiki/Heinkel_He_111)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25980,
+  "vertices": 12992,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 86.5704,
+  "surface_area_m2": 315.284,
+  "bbox_m": [
+   16.223,
+   22.666,
+   3.969
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1151,
+  "thin_surface_padding_m": 0.2876,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 32530,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

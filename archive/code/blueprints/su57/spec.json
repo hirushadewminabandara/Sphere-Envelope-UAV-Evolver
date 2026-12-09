@@ -1,0 +1,116 @@
+{
+ "id": "su57",
+ "name": "Sukhoi Su-57 Felon",
+ "short": "Su-57",
+ "era": "Modern",
+ "year": 2020,
+ "origin": "Russia",
+ "role": "Stealth fighter",
+ "archetype_note": "Russian fifth-generation fighter; blended LERX fuselage, moving edge devices (fixed in mesh).",
+ "flightHours": {
+  "hours": null,
+  "evidence": "Serial production from 2020; Russian forces operate the type, flight-test program since 2010",
+  "source_url": "https://en.wikipedia.org/wiki/Sukhoi_Su-57"
+ },
+ "published": {
+  "length_m": 20.1,
+  "span_m": 14.1,
+  "height_m": 4.74,
+  "wingArea_m2": 78.8,
+  "aspectRatio": 2.52,
+  "emptyMass_kg": 18000,
+  "grossMass_kg": 27000,
+  "mtow_kg": 35000,
+  "engineCount": 2,
+  "engineThrust_kN": 294.0,
+  "engines": "2 x NPO Saturn AL-41F1 (interim)",
+  "maxSpeed_kmh": 2120,
+  "cruiseSpeed_kmh": 1350,
+  "range_km": 3500,
+  "ferryRange_km": 5500,
+  "ceiling_m": 20000,
+  "climb_ms": 300.0,
+  "wingLoading_kgm2": 342.6,
+  "airfoil": "Sukhoi low-observable",
+  "cgFromNose_m": 8.6
+ },
+ "mass": {
+  "structure": 9000,
+  "propulsion": 3600,
+  "systems": 1800,
+  "armament": 200,
+  "equipment": 1400,
+  "fuel": 2000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.021,
+  "oswald": 0.74,
+  "CLmax": 1.35,
+  "L_Dmax": 11.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.7,
+  "height_m": 1.9,
+  "z_wing_m": -0.3,
+  "tail": "twin canted fins (single fin approximated)",
+  "wing": "swept mid wing with LERX",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 45.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Su-57 spec block",
+   "url": "https://en.wikipedia.org/wiki/Sukhoi_Su-57",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Moving LERX fixed in mesh; twin fins simplified",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: Serial production from 2020; Russian forces operate the type, flight-test program since 2010 (https://en.wikipedia.org/wiki/Sukhoi_Su-57)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25928,
+  "vertices": 12966,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 93.5565,
+  "surface_area_m2": 269.444,
+  "bbox_m": [
+   19.837,
+   14.015,
+   3.881
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1078,
+  "thin_surface_padding_m": 0.2695,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8996,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

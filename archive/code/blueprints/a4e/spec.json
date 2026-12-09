@@ -1,0 +1,115 @@
+{
+ "id": "a4e",
+ "name": "Douglas A-4E Skyhawk",
+ "short": "A-4E",
+ "era": "Cold War",
+ "year": 1966,
+ "origin": "USA",
+ "role": "Attack",
+ "archetype_note": "Tiny delta-wing light attack bomber; 'Heinemann's hot rod', carried its own weight in stores.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~2,900 A-4 built; USN/USMC Vietnam service plus export fleets for decades",
+  "source_url": "https://en.wikipedia.org/wiki/Douglas_A-4_Skyhawk"
+ },
+ "published": {
+  "length_m": 12.22,
+  "span_m": 8.38,
+  "height_m": 4.57,
+  "wingArea_m2": 24.15,
+  "aspectRatio": 2.91,
+  "emptyMass_kg": 4750,
+  "grossMass_kg": 8318,
+  "mtow_kg": 11113,
+  "engineCount": 1,
+  "engineThrust_kN": 37.8,
+  "engines": "1 x P&W J52-P-6A",
+  "maxSpeed_kmh": 1083,
+  "cruiseSpeed_kmh": 800,
+  "range_km": 1720,
+  "ferryRange_km": 3220,
+  "ceiling_m": 12880,
+  "climb_ms": 85.0,
+  "wingLoading_kgm2": 344.4,
+  "airfoil": "NACA 0008-1.1-25 delta",
+  "cgFromNose_m": 5.3
+ },
+ "mass": {
+  "structure": 2400,
+  "propulsion": 950,
+  "systems": 450,
+  "armament": 250,
+  "equipment": 300,
+  "fuel": 400,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.022,
+  "oswald": 0.72,
+  "CLmax": 1.25,
+  "L_Dmax": 11.8,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.25,
+  "height_m": 1.35,
+  "z_wing_m": -0.2,
+  "tail": "single fin + tailplane",
+  "wing": "delta wing (taper 0.06 approx)",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 45.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia A-4 Skyhawk spec block",
+   "url": "https://en.wikipedia.org/wiki/Douglas_A-4_Skyhawk",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~2,900 A-4 built; USN/USMC Vietnam service plus export fleets for decades (https://en.wikipedia.org/wiki/Douglas_A-4_Skyhawk)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25942,
+  "vertices": 12973,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 17.826,
+  "surface_area_m2": 90.38,
+  "bbox_m": [
+   12.06,
+   8.324,
+   2.36
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0655,
+  "thin_surface_padding_m": 0.1639,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8998,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

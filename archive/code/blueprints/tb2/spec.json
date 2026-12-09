@@ -1,0 +1,116 @@
+{
+ "id": "tb2",
+ "name": "Bayraktar TB2",
+ "short": "TB2",
+ "era": "Modern",
+ "year": 2014,
+ "origin": "Turkey",
+ "role": "MALE UAV",
+ "archetype_note": "Export-success Turkish MALE UAV; twin-boom pusher layout, proven in multiple conflicts.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "500+ built; operational in 30+ countries since 2016, huge cumulative fleet hours incl combat operations",
+  "source_url": "https://en.wikipedia.org/wiki/Bayraktar_TB2"
+ },
+ "published": {
+  "length_m": 6.5,
+  "span_m": 12.0,
+  "height_m": 2.2,
+  "wingArea_m2": 8.5,
+  "aspectRatio": 16.9,
+  "emptyMass_kg": 420,
+  "grossMass_kg": 650,
+  "mtow_kg": 700,
+  "engineCount": 1,
+  "enginePower_kW": 74.0,
+  "engines": "1 x Rotax 912 (pusher)",
+  "maxSpeed_kmh": 222,
+  "cruiseSpeed_kmh": 130,
+  "range_km": 4000,
+  "ferryRange_km": 5000,
+  "ceiling_m": 8230,
+  "climb_ms": 4.0,
+  "wingLoading_kgm2": 82.4,
+  "airfoil": "Baykar high-lift (est)",
+  "cgFromNose_m": 2.9
+ },
+ "mass": {
+  "structure": 140,
+  "propulsion": 40,
+  "systems": 80,
+  "armament": 0,
+  "equipment": 80,
+  "fuel": 80,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.03,
+  "oswald": 0.85,
+  "CLmax": 1.6,
+  "L_Dmax": 15.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 0.55,
+  "height_m": 0.6,
+  "z_wing_m": 0.15,
+  "tail": "V-tail on twin booms (approximated)",
+  "wing": "very high-aspect high wing",
+  "tailType": "twin_boom",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 2.0,
+  "taper": 0.35
+ },
+ "sources": [
+  {
+   "title": "Wikipedia TB2 spec block",
+   "url": "https://en.wikipedia.org/wiki/Bayraktar_TB2",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Pusher prop modelled at nose; V-tail simplified",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 500+ built; operational in 30+ countries since 2016, huge cumulative fleet hours incl combat operations (https://en.wikipedia.org/wiki/Bayraktar_TB2)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 20292,
+  "vertices": 10148,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 2.6606,
+  "surface_area_m2": 33.464,
+  "bbox_m": [
+   6.659,
+   12.035,
+   1.344
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0611,
+  "thin_surface_padding_m": 0.1527,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8984,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

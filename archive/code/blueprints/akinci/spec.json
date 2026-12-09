@@ -1,0 +1,117 @@
+{
+ "id": "akinci",
+ "name": "Baykar Akinci",
+ "short": "Akinci",
+ "era": "Modern",
+ "year": 2021,
+ "origin": "Turkey",
+ "role": "Heavy UAV",
+ "archetype_note": "Twin-turboprop heavy combat UAV with satellite control; highest-end Baykar platform.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "In Turkish service since 2021 with export orders; documented operations, total hours not published",
+  "source_url": "https://en.wikipedia.org/wiki/Baykar_Akinci"
+ },
+ "published": {
+  "length_m": 12.2,
+  "span_m": 20.0,
+  "height_m": 3.4,
+  "wingArea_m2": 26.0,
+  "aspectRatio": 15.4,
+  "emptyMass_kg": 3500,
+  "grossMass_kg": 4500,
+  "mtow_kg": 5500,
+  "engineCount": 2,
+  "enginePower_kW": 672.0,
+  "engines": "2 x 450 shp-class turboprops (AI-450T)",
+  "maxSpeed_kmh": 361,
+  "cruiseSpeed_kmh": 240,
+  "range_km": 7500,
+  "ferryRange_km": 8000,
+  "ceiling_m": 12192,
+  "climb_ms": 6.0,
+  "wingLoading_kgm2": 211.5,
+  "airfoil": "Baykar high-lift (est)",
+  "cgFromNose_m": 5.2
+ },
+ "mass": {
+  "structure": 1200,
+  "propulsion": 400,
+  "systems": 500,
+  "armament": 0,
+  "equipment": 900,
+  "fuel": 500,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.85,
+  "CLmax": 1.6,
+  "L_Dmax": 15.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 0.9,
+  "height_m": 1.0,
+  "z_wing_m": 0.2,
+  "tail": "V-tail on twin booms (approximated)",
+  "wing": "very high-aspect high wing",
+  "tailType": "twin_boom",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 2.0,
+  "taper": 0.35,
+  "nacelleSpanFrac": 0.25
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Akinci spec block",
+   "url": "https://en.wikipedia.org/wiki/Baykar_Akinci",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Pusher props modelled as wing nacelle props",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: In Turkish service since 2021 with export orders; documented operations, total hours not published (https://en.wikipedia.org/wiki/Baykar_Akinci)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 23712,
+  "vertices": 11858,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 14.3724,
+  "surface_area_m2": 107.751,
+  "bbox_m": [
+   12.116,
+   20.058,
+   2.138
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1018,
+  "thin_surface_padding_m": 0.2545,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8976,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

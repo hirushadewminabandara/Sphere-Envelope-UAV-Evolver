@@ -1,0 +1,116 @@
+{
+ "id": "fa18e",
+ "name": "Boeing F/A-18E Super Hornet",
+ "short": "F/A-18E",
+ "era": "Modern",
+ "year": 2001,
+ "origin": "USA",
+ "role": "Carrier multirole",
+ "archetype_note": "Enlarged, modernised Hornet with more internal fuel and stealthier shaping.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~600+ built; USN carrier fleets 2001-present incl Iraq/Afghanistan/Yemen operations",
+  "source_url": "https://en.wikipedia.org/wiki/Boeing_F/A-18E/F_Super_Hornet"
+ },
+ "published": {
+  "length_m": 18.31,
+  "span_m": 13.62,
+  "height_m": 4.88,
+  "wingArea_m2": 46.45,
+  "aspectRatio": 3.99,
+  "emptyMass_kg": 14552,
+  "grossMass_kg": 21320,
+  "mtow_kg": 29937,
+  "engineCount": 2,
+  "engineThrust_kN": 195.8,
+  "engines": "2 x GE F414-GE-400",
+  "maxSpeed_kmh": 1915,
+  "cruiseSpeed_kmh": 1060,
+  "range_km": 1800,
+  "ferryRange_km": 3330,
+  "ceiling_m": 15000,
+  "climb_ms": 228.0,
+  "wingLoading_kgm2": 458.8,
+  "airfoil": "NACA 65A005 mod",
+  "cgFromNose_m": 7.8
+ },
+ "mass": {
+  "structure": 7200,
+  "propulsion": 2400,
+  "systems": 1400,
+  "armament": 250,
+  "equipment": 1552,
+  "fuel": 1750,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.023,
+  "oswald": 0.76,
+  "CLmax": 1.4,
+  "L_Dmax": 12.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.1,
+  "height_m": 1.9,
+  "z_wing_m": -0.25,
+  "tail": "canted twin fins (single fin approximated)",
+  "wing": "swept low wing with LERX",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 26.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.25
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Super Hornet spec block",
+   "url": "https://en.wikipedia.org/wiki/Boeing_F/A-18E/F_Super_Hornet",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Twin fins simplified",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~600+ built; USN carrier fleets 2001-present incl Iraq/Afghanistan/Yemen operations (https://en.wikipedia.org/wiki/Boeing_F/A-18E/F_Super_Hornet)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25934,
+  "vertices": 12969,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 55.1806,
+  "surface_area_m2": 195.093,
+  "bbox_m": [
+   18.07,
+   13.651,
+   3.634
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0982,
+  "thin_surface_padding_m": 0.2455,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8996,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

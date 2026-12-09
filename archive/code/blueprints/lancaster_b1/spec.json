@@ -1,0 +1,117 @@
+{
+ "id": "lancaster_b1",
+ "name": "Avro Lancaster B.I",
+ "short": "Lancaster B.I",
+ "era": "WWII",
+ "year": 1942,
+ "origin": "UK",
+ "role": "Heavy bomber",
+ "archetype_note": "RAF mainstay heavy bomber; deep bomb bay, mid-upper and tail turret defences.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~7,400 built; RAF Bomber Command flew the type on tens of thousands of sorties 1942-45",
+  "source_url": "https://en.wikipedia.org/wiki/Avro_Lancaster"
+ },
+ "published": {
+  "length_m": 21.18,
+  "span_m": 31.09,
+  "height_m": 5.97,
+  "wingArea_m2": 120.8,
+  "aspectRatio": 8.0,
+  "emptyMass_kg": 16738,
+  "grossMass_kg": 29010,
+  "mtow_kg": 32700,
+  "engineCount": 4,
+  "enginePower_kW": 3820.0,
+  "engines": "4 x Rolls-Royce Merlin XX/22/24",
+  "maxSpeed_kmh": 455,
+  "cruiseSpeed_kmh": 322,
+  "range_km": 4070,
+  "ferryRange_km": 5300,
+  "ceiling_m": 6500,
+  "climb_ms": 4.1,
+  "wingLoading_kgm2": 240.1,
+  "airfoil": "RAE 104 (est)",
+  "cgFromNose_m": 9.5
+ },
+ "mass": {
+  "structure": 8800,
+  "propulsion": 3600,
+  "systems": 1300,
+  "armament": 500,
+  "equipment": 838,
+  "fuel": 1700,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg; bomb load counted in gross"
+ },
+ "aero": {
+  "Cd0": 0.032,
+  "oswald": 0.8,
+  "CLmax": 1.7,
+  "L_Dmax": 13.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 2.6,
+  "height_m": 2.8,
+  "z_wing_m": 0.0,
+  "tail": "twin fins + tailplane (approximated single fin)",
+  "wing": "mid wing",
+  "tailType": "conventional",
+  "engineLayout": "wing_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 6.0,
+  "taper": 0.4,
+  "nacelleSpanFrac": 0.33
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Avro Lancaster spec block",
+   "url": "https://en.wikipedia.org/wiki/Avro_Lancaster",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Twin fins simplified to single fin",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~7,400 built; RAF Bomber Command flew the type on tens of thousands of sorties 1942-45 (https://en.wikipedia.org/wiki/Avro_Lancaster)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25950,
+  "vertices": 12973,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 147.8404,
+  "surface_area_m2": 475.058,
+  "bbox_m": [
+   20.892,
+   31.18,
+   5.935
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.1583,
+  "thin_surface_padding_m": 0.3957,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 32388,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

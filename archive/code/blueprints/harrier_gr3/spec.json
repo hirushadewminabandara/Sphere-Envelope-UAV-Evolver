@@ -1,0 +1,116 @@
+{
+ "id": "harrier_gr3",
+ "name": "Hawker Siddeley Harrier GR.3",
+ "short": "Harrier GR.3",
+ "era": "Cold War",
+ "year": 1973,
+ "origin": "UK",
+ "role": "VTOL attack",
+ "archetype_note": "First operational VTOL attack jet; vectored-thrust Pegasus engine, shoulder wing.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~270 Harrier family built for RAF/USMC 1969-1980s; RAF service incl Falklands 1982",
+  "source_url": "https://en.wikipedia.org/wiki/Hawker_Siddeley_Harrier"
+ },
+ "published": {
+  "length_m": 14.27,
+  "span_m": 7.7,
+  "height_m": 3.63,
+  "wingArea_m2": 18.68,
+  "aspectRatio": 3.17,
+  "emptyMass_kg": 5530,
+  "grossMass_kg": 11439,
+  "mtow_kg": 11439,
+  "engineCount": 1,
+  "engineThrust_kN": 95.6,
+  "engines": "1 x Rolls-Royce Pegasus Mk 103",
+  "maxSpeed_kmh": 1185,
+  "cruiseSpeed_kmh": 760,
+  "range_km": 658,
+  "ferryRange_km": 3425,
+  "ceiling_m": 15240,
+  "climb_ms": 87.0,
+  "wingLoading_kgm2": 612.3,
+  "airfoil": "RAE 104 (est)",
+  "cgFromNose_m": 6.2
+ },
+ "mass": {
+  "structure": 2700,
+  "propulsion": 1300,
+  "systems": 500,
+  "armament": 180,
+  "equipment": 350,
+  "fuel": 500,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.74,
+  "CLmax": 1.35,
+  "L_Dmax": 10.5,
+  "note": "class-typical estimates; VTOL thrust vectoring approximated as conventional jet"
+ },
+ "body": {
+  "width_m": 1.3,
+  "height_m": 1.4,
+  "z_wing_m": 0.1,
+  "tail": "single fin + tailplane",
+  "wing": "shoulder wing",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 30.0,
+  "dihedral_deg": -2.0,
+  "taper": 0.2
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Harrier spec block",
+   "url": "https://en.wikipedia.org/wiki/Hawker_Siddeley_Harrier",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Vectored thrust approximated as conventional fuselage jet",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~270 Harrier family built for RAF/USMC 1969-1980s; RAF service incl Falklands 1982 (https://en.wikipedia.org/wiki/Hawker_Siddeley_Harrier)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25972,
+  "vertices": 12988,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 18.7806,
+  "surface_area_m2": 88.908,
+  "bbox_m": [
+   14.083,
+   7.654,
+   2.22
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0765,
+  "thin_surface_padding_m": 0.1913,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8984,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

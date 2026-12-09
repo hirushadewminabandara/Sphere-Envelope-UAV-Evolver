@@ -1,0 +1,121 @@
+{
+ "id": "xb70a",
+ "name": "North American XB-70A Valkyrie",
+ "short": "XB-70A",
+ "era": "Early Cold War",
+ "year": 1964,
+ "origin": "USA",
+ "role": "Mach 3 research bomber",
+ "archetype_note": "Mach 3 delta research bomber with drooping wingtips; two airframes flew a joint USAF-NASA program.",
+ "flightHours": {
+  "hours": 160.2,
+  "evidence": "83 flights, 160 h 16 min (A/V-1) + 46 more flights (A/V-2); NASA-USAF program 1964-69",
+  "source_url": "https://www.thisdayinaviation.com/21-september-1964/"
+ },
+ "published": {
+  "length_m": 56.6,
+  "span_m": 32.0,
+  "height_m": 9.14,
+  "wingArea_m2": 585.6,
+  "aspectRatio": 1.75,
+  "emptyMass_kg": 115030,
+  "grossMass_kg": 236000,
+  "mtow_kg": 249476,
+  "engineCount": 6,
+  "engineThrust_kN": 768.0,
+  "engines": "6 x GE YJ93-GE-3",
+  "maxSpeed_kmh": 3304,
+  "cruiseSpeed_kmh": 3230,
+  "range_km": 6900,
+  "ferryRange_km": 7874,
+  "ceiling_m": 23600,
+  "climb_ms": 30.0,
+  "wingLoading_kgm2": 403.0,
+  "airfoil": "NACA 0003.5-63 delta",
+  "cgFromNose_m": 25.0
+ },
+ "mass": {
+  "structure": 60000,
+  "propulsion": 20000,
+  "systems": 12000,
+  "armament": 0,
+  "equipment": 13030,
+  "fuel": 10000,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.024,
+  "oswald": 0.7,
+  "CLmax": 1.0,
+  "L_Dmax": 9.0,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 3.0,
+  "height_m": 2.8,
+  "z_wing_m": -0.35,
+  "tail": "twin fins (single fin approximated)",
+  "wing": "delta wing with folding tips (fixed in mesh)",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 65.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "This Day in Aviation: XB-70A 62-0001, 83 flights/160 h (fetched this session)",
+   "url": "https://www.thisdayinaviation.com/21-september-1964/",
+   "license": "Public blog citing USAF records"
+  },
+  {
+   "title": "NASA XB-70 article (fetched this session)",
+   "url": "https://www.nasa.gov/image-article/north-american-aviation-xb-70-valkyrie/",
+   "license": "NASA, public domain"
+  }
+ ],
+ "approximations": [
+  "Drooping wingtips fixed at 0 deg; six engines as fuselage jets",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: 83 flights, 160 h 16 min (A/V-1) + 46 more flights (A/V-2); NASA-USAF program 1964-69 (https://www.thisdayinaviation.com/21-september-1964/)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25952,
+  "vertices": 12978,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 1426.1458,
+  "surface_area_m2": 1621.395,
+  "bbox_m": [
+   55.555,
+   32.18,
+   6.982
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.3036,
+  "thin_surface_padding_m": 0.759,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8996,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

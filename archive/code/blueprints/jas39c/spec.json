@@ -1,0 +1,116 @@
+{
+ "id": "jas39c",
+ "name": "Saab JAS 39C Gripen",
+ "short": "JAS 39C",
+ "era": "Modern",
+ "year": 1997,
+ "origin": "Sweden",
+ "role": "Multirole fighter",
+ "archetype_note": "Light canard-delta multirole fighter designed for dispersed basing.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~270 built; Swedish and export service 1996-present, daily training operations",
+  "source_url": "https://en.wikipedia.org/wiki/Saab_JAS_39_Gripen"
+ },
+ "published": {
+  "length_m": 14.8,
+  "span_m": 8.4,
+  "height_m": 4.5,
+  "wingArea_m2": 25.54,
+  "aspectRatio": 2.76,
+  "emptyMass_kg": 6800,
+  "grossMass_kg": 8500,
+  "mtow_kg": 14000,
+  "engineCount": 1,
+  "engineThrust_kN": 80.5,
+  "engines": "1 x Volvo RM12 (F404 derivative)",
+  "maxSpeed_kmh": 2130,
+  "cruiseSpeed_kmh": 950,
+  "range_km": 800,
+  "ferryRange_km": 3200,
+  "ceiling_m": 16000,
+  "climb_ms": 100.0,
+  "wingLoading_kgm2": 332.8,
+  "airfoil": "Saab thin delta",
+  "cgFromNose_m": 6.0
+ },
+ "mass": {
+  "structure": 3400,
+  "propulsion": 1100,
+  "systems": 700,
+  "armament": 150,
+  "equipment": 650,
+  "fuel": 800,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.021,
+  "oswald": 0.74,
+  "CLmax": 1.4,
+  "L_Dmax": 11.5,
+  "note": "class-typical estimates; canards not modelled"
+ },
+ "body": {
+  "width_m": 1.3,
+  "height_m": 1.3,
+  "z_wing_m": -0.2,
+  "tail": "single fin + tailplane",
+  "wing": "45-deg swept delta (taper 0.06 approx)",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 45.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.06
+ },
+ "sources": [
+  {
+   "title": "Wikipedia Gripen spec block",
+   "url": "https://en.wikipedia.org/wiki/Saab_JAS_39_Gripen",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Canard surfaces not modelled",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~270 built; Swedish and export service 1996-present, daily training operations (https://en.wikipedia.org/wiki/Saab_JAS_39_Gripen)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25950,
+  "vertices": 12977,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 21.5438,
+  "surface_area_m2": 101.202,
+  "bbox_m": [
+   14.606,
+   8.414,
+   2.302
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0794,
+  "thin_surface_padding_m": 0.1985,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8986,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

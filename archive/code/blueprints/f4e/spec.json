@@ -1,0 +1,116 @@
+{
+ "id": "f4e",
+ "name": "McDonnell Douglas F-4E Phantom II",
+ "short": "F-4E",
+ "era": "Cold War",
+ "year": 1968,
+ "origin": "USA",
+ "role": "Multirole fighter",
+ "archetype_note": "Twin-J79 two-seat multirole fighter; dihedral tail, dogtooth wing, internal cannon added in the E.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~5,200 built; USAF/USN/USMC and 10+ export fleets, Vietnam-era sortie totals enormous",
+  "source_url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_F-4_Phantom_II"
+ },
+ "published": {
+  "length_m": 19.2,
+  "span_m": 11.71,
+  "height_m": 5.02,
+  "wingArea_m2": 52.0,
+  "aspectRatio": 2.64,
+  "emptyMass_kg": 13757,
+  "grossMass_kg": 20800,
+  "mtow_kg": 28030,
+  "engineCount": 2,
+  "engineThrust_kN": 158.8,
+  "engines": "2 x GE J79-GE-17",
+  "maxSpeed_kmh": 2390,
+  "cruiseSpeed_kmh": 1000,
+  "range_km": 2699,
+  "ferryRange_km": 3185,
+  "ceiling_m": 18300,
+  "climb_ms": 190.0,
+  "wingLoading_kgm2": 400.0,
+  "airfoil": "NACA 0006.4-64 mod",
+  "cgFromNose_m": 8.8
+ },
+ "mass": {
+  "structure": 6800,
+  "propulsion": 2800,
+  "systems": 1400,
+  "armament": 600,
+  "equipment": 777,
+  "fuel": 1380,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.024,
+  "oswald": 0.72,
+  "CLmax": 1.3,
+  "L_Dmax": 11.5,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.9,
+  "height_m": 1.8,
+  "z_wing_m": -0.25,
+  "tail": "single fin with 23-deg dihedral + tailplane (dihedral approximated 0 in mesh)",
+  "wing": "swept low wing with dogtooth",
+  "tailType": "conventional",
+  "engineLayout": "fuselage_jet",
+  "sweep_deg": 35.0,
+  "dihedral_deg": 0.0,
+  "taper": 0.1
+ },
+ "sources": [
+  {
+   "title": "Wikipedia F-4 Phantom II spec block",
+   "url": "https://en.wikipedia.org/wiki/McDonnell_Douglas_F-4_Phantom_II",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Anhedral tailplanes flattened in mesh",
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~5,200 built; USAF/USN/USMC and 10+ export fleets, Vietnam-era sortie totals enormous (https://en.wikipedia.org/wiki/McDonnell_Douglas_F-4_Phantom_II)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25948,
+  "vertices": 12976,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 56.1632,
+  "surface_area_m2": 195.225,
+  "bbox_m": [
+   18.949,
+   11.637,
+   3.192
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.103,
+  "thin_surface_padding_m": 0.2575,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 9000,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}

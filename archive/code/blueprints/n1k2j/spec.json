@@ -1,0 +1,115 @@
+{
+ "id": "n1k2j",
+ "name": "Kawanishi N1K2-J Shiden-Kai",
+ "short": "N1K2-J",
+ "era": "WWII",
+ "year": 1944,
+ "origin": "Japan",
+ "role": "Fighter",
+ "archetype_note": "Low-wing land-based development of the N1K floatplane fighter; combat flaps, strong armament.",
+ "flightHours": {
+  "hours": null,
+  "evidence": "~430 built; IJN service 1944-45",
+  "source_url": "https://en.wikipedia.org/wiki/Kawanishi_N1K"
+ },
+ "published": {
+  "length_m": 9.35,
+  "span_m": 12.0,
+  "height_m": 3.94,
+  "wingArea_m2": 23.5,
+  "aspectRatio": 6.13,
+  "emptyMass_kg": 2657,
+  "grossMass_kg": 4000,
+  "mtow_kg": 4860,
+  "engineCount": 1,
+  "enginePower_kW": 1400.0,
+  "engines": "1 x Nakajima Homare 21 radial",
+  "maxSpeed_kmh": 594,
+  "cruiseSpeed_kmh": 450,
+  "range_km": 1600,
+  "ferryRange_km": 2360,
+  "ceiling_m": 10760,
+  "climb_ms": 16.9,
+  "wingLoading_kgm2": 170.2,
+  "airfoil": "Kawanishi laminar (est)",
+  "cgFromNose_m": 4.0
+ },
+ "mass": {
+  "structure": 1350,
+  "propulsion": 520,
+  "systems": 220,
+  "armament": 210,
+  "equipment": 117,
+  "fuel": 240,
+  "payload": 0,
+  "note": "components sum to emptyMass_kg"
+ },
+ "aero": {
+  "Cd0": 0.028,
+  "oswald": 0.79,
+  "CLmax": 1.55,
+  "L_Dmax": 11.3,
+  "note": "class-typical estimates"
+ },
+ "body": {
+  "width_m": 1.05,
+  "height_m": 1.1,
+  "z_wing_m": -0.1,
+  "tail": "single fin + tailplane",
+  "wing": "low tapered wing",
+  "tailType": "conventional",
+  "engineLayout": "nose_piston",
+  "sweep_deg": 0.0,
+  "dihedral_deg": 5.0,
+  "taper": 0.45
+ },
+ "sources": [
+  {
+   "title": "Wikipedia N1K Shiden spec block",
+   "url": "https://en.wikipedia.org/wiki/Kawanishi_N1K",
+   "license": "CC BY-SA 4.0, facts reused"
+  }
+ ],
+ "approximations": [
+  "Mass split estimated to published empty mass",
+  "Mesh is an automated parametric reconstruction (generic builder) driven only by the published dimensions and layout fields above; it is not a hand-tuned model of the type."
+ ],
+ "mesh": "generic",
+ "rcs": {
+  "bands_GHz": [
+   3.0
+  ],
+  "aspects_deg": [
+   0,
+   45,
+   90
+  ],
+  "note": "S-band baseline aspects; solved once offline and cached."
+ },
+ "notes": "Flight-hour evidence: ~430 built; IJN service 1944-45 (https://en.wikipedia.org/wiki/Kawanishi_N1K)",
+ "mesh_stats": {
+  "file": "model.stl",
+  "triangles": 25920,
+  "vertices": 12962,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_m3": 10.9212,
+  "surface_area_m2": 85.83,
+  "bbox_m": [
+   9.775,
+   12.035,
+   2.566
+  ],
+  "grid": [
+   220,
+   220,
+   220
+  ],
+  "voxel_m": 0.0611,
+  "thin_surface_padding_m": 0.1527,
+  "rcs_file": "model_rcs.stl",
+  "rcs_triangles": 8994,
+  "rcs_watertight": true,
+  "note": "Clean configuration. Landing gear, propellers/rotors, pylons, stores, antennas and most excrescences are omitted; surfaces thinner than about 2.5 voxels are locally thickened so the STL stays resolvable."
+ }
+}
