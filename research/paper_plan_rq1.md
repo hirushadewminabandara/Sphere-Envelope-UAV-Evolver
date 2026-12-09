@@ -61,7 +61,7 @@ separate number, so all arms are budget-fair. Otherwise confirmed as suggested.
 | (a) Random search | 100,000 uniform random genomes over the same gene bounds, scored by the same mission fitness; best-of-N reported | 100,000 evals | 30 seeds |
 | (b) Unseeded GA | Identical operators (70/10/20), population 100, 1,000 generations, random initial population | 100,000 evals | 30 seeds |
 | (c) Static historical | All 100 historical seeds evaluated directly; best one wins; no evolution | 100 evals | deterministic |
-| Seeded GA (treatment) | Population seeded with the 100 historical blueprints + random fill to 100, identical everything else | 100,000 evals | 30 seeds |
+| Seeded GA (treatment) | Initial population = exactly the 100 historical blueprints, zero random individuals (locked by project spec §2). Identical operators, rates, population size, and generations to the unseeded GA | 100,000 evals | 30 seeds |
 
 - Recommendation: **(c) is the sharpest comparator and the headline** ("does EA beat
   history?"). (a) is table-stakes; (b) is the ablation-lite that isolates the seeding effect.
@@ -89,12 +89,19 @@ seeds.** The panel-size robustness is the first thing to drop and the easiest to
   Friedman test across the four main arms; 95% confidence bands on convergence curves
   (best-so-far vs evaluations); exact p-values; effect sizes (Cliff's delta for pairs);
   n reported per arm.
-- **Pre-registered decision rule (stated before running):**
-  - "EA is best practice" = YES if the seeded GA beats (c) (Wilcoxon p < 0.05) AND matches or
-    beats (a) and (b).
-  - "EA is best practice" = NO if the seeded GA fails to beat (c) at p < 0.05, or loses to (b).
-  - The negative result is publishable in this framing (a measured gap between evolutionary
-    search and engineering inheritance), so the rule is honest in both directions.
+- **Pre-registered decision rule (stated before running, three branches):**
+  - **YES ("EA is best practice")**: the seeded GA beats (a) random search at p < 0.05 AND
+    beats (c) static historical at p < 0.05 AND matches or beats (b) unseeded GA.
+    Matching random search does not count as YES — random search is the weakest comparator.
+  - **PARTIAL ("seeding helps, history still dominates")**: the seeded GA beats (b) unseeded
+    at p < 0.05 but does not beat (c) static. Reported as a partial-advance finding — the
+    seeding effect is real but engineering inheritance is not overturned. This is considered
+    the most likely outcome and has an explicit home in the framing.
+  - **NO ("EA does not beat history")**: the seeded GA fails to beat (c) at p < 0.05, or
+    loses to (b) unseeded.
+  - The negative and partial results are publishable in this framing (a measured gap between
+    evolutionary search and engineering inheritance), so the rule is honest in all three
+    directions.
 
 ## 7. Six-page artefact map (KDU IRC: A4, 20 mm margins, two-column, 9 pt captions, 6 pages
 excl. abstract ≤ 250 words, 3-5 keywords, Harvard references, double-blind)
@@ -107,11 +114,21 @@ excl. abstract ≤ 250 words, 3-5 keywords, Harvard references, double-blind)
 | Fig 4 | **"Does EA beat history?"**: best-of-arm vs static baseline (c) | 1 col | all arms + (c) | RQ1(c) — the money plot | ~0.40 |
 | Table 1 | Statistical matrix: pairwise p-values, Cliff's delta, n | 1 col | §6 stats | RQ1 | ~0.40 |
 | Table 2 | Ablation results (seeding; operator rates) | 1 col | 10-seed runs | §5 | ~0.30 |
-| Table 3 | Post-hoc RCS validation of winner vs best historical seed | 1 col | 1 Hertzon run per arm | integrity | ~0.30 |
+| Table 3 | ~~Post-hoc RCS validation~~ — folded into results prose (Flag 2) | — | 1 Hertzon run per arm | integrity | 0 (freed) |
 
-Estimated total for figures/tables ≈ 2.5 pages; text ≈ 3.0 (intro ~0.7, related ~0.5, method
-~0.9, results ~0.6, discussion/limitations ~0.3); references ≈ 0.4 → **≈ 5.9 pages: fits, with
-Table 3 first to move to supplementary if the text runs long.**
+Estimated total for figures/tables ≈ 2.2 pages; text ≈ 3.0 (intro ~0.7, related ~0.5,
+method ~0.9, results ~0.6, discussion/limitations ~0.3); references ≈ 0.4 → **≈ 5.6 pages:
+fits.**
+
+- **Table 3 folded into prose (Flag 2):** a 4-winner × 3-aspect table conveys little that
+  two sentences cannot ("post-hoc Hertzon validation of the four arm winners read X/Y/Z dBsm
+  at 0/45/90° for the seeded GA, ... for the unseeded GA"), so the content moves to the
+  results text and frees ~0.3 page.
+- **Related-work provisionality (Flag 1):** the 0.5-page related-work allocation is
+  provisional pending the §12 literature pass. If the Scholar pass surfaces 10+ relevant
+  anchors, related work expands to 0.75-1.0 pages, taking priority over Fig 1 and Table 2
+  (→ supplementary) in that order; the novelty claim ("history as a baseline is unnamed")
+  needs the fuller treatment more than it needs the render.
 
 ## 8. Compute budget and schedule
 
@@ -122,18 +139,26 @@ machine (`runs/r20261209-121635` 32.7 s; `r20261209-043527` 48.3 s, with validat
 |---|---|---|
 | Seeded GA, 30 seeds | 30 × ~45 s | ~23 min |
 | Unseeded GA, 30 seeds | 30 × ~45 s | ~23 min |
-| Random search, 30 × 100k evals | 30 × ~2-5 min | 1-2.5 h (vectorise to cut) |
+| (a) Random search, 30 × 100k evals | 30 × ~45-90 s | ~23-45 min |
 | Static baseline (c) | 100 evals | seconds |
 | Ablations: operator rates, 10 seeds × 2 variants | 20 × ~45 s | ~15 min |
 | Ablation: panel-size (optional) | 30 × ~45 s | ~23 min |
 | Post-hoc Hertzon validation | 1 winner per arm (4 winners) × 3 aspects × ~200-300 s | ~40-60 min |
-| **Total** | | **≈ 3-5 h — one weekend evening, not a weekend** |
+| **Total** | | **≈ 2.5-4 h — one weekend evening, not a weekend** |
 
 - **Post-hoc validation recommendation: 1 evolved winner per arm** (4 winners total), not per
   seed. 30 winners × 3 aspects × 200-300 s ≈ 5-7.5 h and adds seed-level noise to an
   integrity check; one winner per arm is sufficient for the single validation table.
 - **Bottleneck: the Hertzon post-hoc validation** — not EA wall clock but the 7.0 GB RAM
   pre-flight floor (jobs queue when the desktop loads the machine). Schedule it last, overnight.
+- **Random-search estimate reconciliation (C-c / Fix 3):** the earlier 2-5 min per seed was an
+  unmeasured conservative guess and was inconsistent with the GA arms. The per-evaluation work
+  (genome decode + analytical performance model) is identical in both arms, and both can batch
+  100 genomes per vectorised call (1,000 calls per seed), so random search should cost the same
+  as a GA arm: **~45-90 s per seed, unmeasured** — the Phase 3 smoke test measures it before the
+  campaign. If the serial-RNG/decode path proves slower, the vectorised batching is the
+  optimisation; if the budget still differs, it will be reported as measured, and the
+  evaluation-count fairness (100,000 per seed) is unaffected by wall-clock differences.
 
 ## 9. Carries forward vs dropped
 
@@ -149,7 +174,7 @@ machine (`runs/r20261209-121635` 32.7 s; `r20261209-043527` 48.3 s, with validat
 
 | # | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
-| 1 | **"Does EA beat history?" = NO.** The seeded GA fails to beat the best historical aircraft | Medium-high: the seeds are mature, real designs; 100k evaluations of an abstract model may not beat 60 years of engineering | Framing change, not rejection | Pre-registered negative-result framing (§6): the paper reports the measured gap; the title/claim flexes to "when does evolution beat inheritance?" — the baseline design survives either outcome |
+| 1 | **"Does EA beat history?" = NO or PARTIAL.** The seeded GA fails to beat the best historical aircraft | Medium-high: the seeds are mature, real designs; 100k evaluations of an abstract model may not beat 60 years of engineering | Framing change, not rejection | Pre-registered PARTIAL/NO branches (§6). Honest mitigation: if the seeds win, the paper becomes a negative-result paper — "EA does not beat 60 years of engineering under this model" — WITHOUT the additional "when" experiments (varying mission targets, seed-panel sizes, or model fidelity are not in this plan). Still publishable at KDU 2027, but a substantially different paper from the "history as a seed bank" framing; the claim will be scoped to exactly what this design measures |
 | 2 | **6-page limit squeezes the ablation story** | Medium | Weakens §5 | Priority order fixed in advance (§5): Table 2 → supplementary first; Fig 4 and Table 1 are non-negotiable |
 | 3 | **Compute overruns the weekend** | Low: total ≈ 3-5 h measured | Delays | Cut order: panel-size ablation → operator-rate ablation → extra random-search seeds; the mains (a)(b)(c) + seeded GA are the floor and fit in one evening |
 | 4 | Reviewer: "why 100 historical seeds?" | Medium | Questioned framing | The roster is a deliverable in itself (blueprint set with published data); the panel-size robustness ablation (§5) is the empirical answer, kept in reserve |
@@ -159,8 +184,12 @@ machine (`runs/r20261209-121635` 32.7 s; `r20261209-043527` 48.3 s, with validat
 
 Phase 3 compute begins only when ALL are true:
 1. This scoping document is approved (as written or with revisions).
-2. The KDU IRC 2027 call is confirmed open, with the deadline and format matching §7's
-   constraints (6 pages, two-column, double-blind).
+2. The KDU IRC 2027 call is being targeted. Phase 3 compute proceeds in parallel because the
+   EA and validation workloads are compute-bound but format-independent. If the call, when
+   published, imposes constraints that differ from §7's assumptions (page limit, columns,
+   double-blind wording), the paper artefacts will be re-sized at submission time. If the 2027
+   call does not open by the date published on irc.kdu.ac.lk (to be checked at Phase 3
+   start), the results remain archived for a 2028 submission or a re-targeted venue.
 3. A smoke test passes: 1 seeded GA run + 1 unseeded run + 1 random-search run complete
    cleanly with result.json, exports, and no RAM throttling.
 4. The post-hoc validation smoke passes: 1 Hertzon run on a single winner completes with
