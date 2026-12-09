@@ -109,6 +109,25 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Finding: the v4 trio ran only ONE adaptive pass per job (p38 a0: 46,535 tets, 14.6 s pass, converged=false). Two causes: (a) lambdaTarget 0.5 is coarser than the solver's own accuracy limit ("A resolution greater than 0.33 may cause accuracy issues"), and (b) MaximumRefinement=40000 caps TETRAHEDRA and 40000 < the 46,535-tet initial mesh, so refinement was impossible and the adaptive loop stopped after pass 1.
 - Corrected knobs for convergence runs: `--lambda-target 0.33` (the accuracy limit) and `--max-refinement 100000` (peak ~6.5-7 GB, inside the 7.0 GB pre-flight threshold). The trio re-runs with these knobs; its convergence flags decide whether RQ2 evidence is "4-pass converged" or must stay labelled "pass-1 estimate".
 
+## C-17 | A1/A2 investigation | 90 deg anomaly resolved: R2-gated accuracy is variance-relative, not absolute; old trio values were pass-1 artifacts
+
+### A1 - the winner's 11.3 dB error at 90 deg (2026-12-09)
+
+Method: independent MATLAB recomputation of the LOOCV loop + the winner's position vs the 31-geometry DoE hull (script preserved in the session; numbers below are its output, hand-verified for unit consistency).
+
+- **Hypothesis (b) LOOCV miscomputation: REFUTED.** Fresh leave-one-geometry-out recomputation at 90 deg gives R2 = 0.9396, bit-identical to the shipped model. The metric is genuine: each fold excludes the whole geometry and refits scaling inside the fold.
+- **Hypothesis (a) extrapolation outlier: REFUTED.** The gated winner lies INSIDE the DoE hull: nearest standardized 8D distance 1.23 (next 2.00, 2.04), per-feature percentiles 19-61 %, and its raw 90 deg residual (-1.30 log10) is NOT clamped (range [-8.49, +11.97]).
+- **Actual mechanism - in-hull uncertainty that R2 hides.** The 90 deg analytic-vs-FEM residual across the 31 DoE geometries spans [-84.9, +119.7] dB (~200 dB). Three held-out folds err by 54.9 / 34.6 / 25.0 dB. R2 = 0.94 says the ridge explains 94 % of that enormous variance; the leftover absolute accuracy is the LOOCV RMSE = 14.5 dB. Decomposition at the winner: analytic baseline 12.37 dBsm + applied residual -13.0 dB = -0.61 dBsm (surrogate), vs Hertzon direct 10.68 dBsm (true residual -1.7 dB) -> residual model error +11.3 dB, exactly the LOOCV RMSE class. Self-consistent with the validation record.
+- **Gate-design finding (carried to the gate report):** the LOOCV gate enforced R2 > 0.7 but R2 alone does not bound absolute error when residual variance is dominated by a few extreme geometries. Every reported R2 must be paired with its RMSE and, for EA-found geometries, with the extrapolation caveat - even when the winner turns out in-hull. Wording per the locked framing: "90 deg LOOCV R2 = 0.94 (interpolation within DoE hull) - winner's direct-Hertzon error = 11.3 dB (in-hull residual-model error, LOOCV RMSE class 14.5 dB). LOOCV R2 is not a validation metric for out-of-hull designs."
+- **Hypothesis (c) non-converged reference: still live.** The 10.68 dBsm reference came from the default-knob pass-1 validation. The corrected-knob trio measures the pass-1 -> 4-pass shift at 90 deg on the reference aircraft; results land in the gate report.
+- The framing insight the user anticipated ("LOOCV R2 quantifies interpolation, not extrapolation; the EA explores outside the hull") remains TRUE AS A GENERAL CONSTRAINT and is stated in the gate report verbatim; at 90 deg specifically the winner is in-hull, so the operative finding is the variance-relative-accuracy one above.
+
+### A2 - previous "converged" trio values were pass-1 artifacts (2026-12-09, dated supersession)
+
+- **Superseded:** every P-38 / Spitfire / B-17 RCS value in `Evidence Package.md` section 4 was produced by solves that NEVER refined past adaptive pass 1: the job's `MaximumRefinement=40000` caps tetrahedra and the initial meshes at those settings had 46,535+ tets, so the adaptive loop could not create a second mesh (C-15). The values are pass-1 estimates on lambdaTarget-0.5 meshes (coarser than the solver's own 0.33 accuracy limit). They are NOT converged RCS.
+- **Replacement:** the corrected-knob re-run (lambdaTarget 0.33, maxRefinement 100000, 4 passes) is the gate-v1 source for the trio. Corrected values + per-solve convergence flags are inserted here and into the gate report when the re-run lands (queued; throttled behind the 7.0 GB RAM pre-flight at write time).
+- Any artefact still citing the old section-4 trio numbers (including the Evidence Package itself) inherits this supersession note by reference.
+
 ## C-16 | Fix 3 (gated) | EA re-run on the gate-compliant surrogate + winner comparison
 
 - Run: `runs/r20261209-043527-fix7gated` (popSize 100, 1000 generations, seed 42, seedBlueprints all, validateBest). Completed 1000 generations in 48.3 s EA time; best fitness 3.58312.
