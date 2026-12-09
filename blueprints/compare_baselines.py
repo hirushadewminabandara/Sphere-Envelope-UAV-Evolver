@@ -12,20 +12,27 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OLD = json.loads(subprocess.run(
-    ["git", "show", "HEAD:blueprints/rcs_baselines.json"],
+    ["git", "show", "e260e45:blueprints/rcs_baselines.json"],   # the original OLD-mesh baseline (pre mesh rebuilds)
     cwd=str(ROOT.parent), capture_output=True, text=True).stdout or "{}")
 
 # merge current results into a fresh dict (same logic as run_rcs.merge)
 sys.path.insert(0, str(ROOT))
 import run_rcs  # noqa: E402
 
-new = run_rcs.merge()
+new = run_rcs.merge(3.0, 10.0)   # the 3 GHz / ka=10 baseline set (default job naming)
 
 rows = []
+def _band_rows(entry, freq=3.0):
+    """Return the 3 GHz angle rows for an rcs_baselines entry (bands list)."""
+    for b in entry.get("bands", []):
+        if abs(float(b.get("frequency_GHz", -1)) - freq) < 1e-9:
+            return b.get("angles", [])
+    return []
+
 for pid, entry in sorted(new.items()):
     old_entry = OLD.get(pid, {})
-    old_by_ang = {r["angle_deg"]: r for r in old_entry.get("results", [])}
-    for r in entry["results"]:
+    old_by_ang = {r["angle_deg"]: r for r in _band_rows(old_entry)}
+    for r in _band_rows(entry):
         ang = r["angle_deg"]
         o = old_by_ang.get(ang)
         old_db = o["sigma_dbsm"] if o else None

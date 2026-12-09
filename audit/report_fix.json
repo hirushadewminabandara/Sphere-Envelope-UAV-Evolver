@@ -1,0 +1,275 @@
+{
+ "gate": "v1",
+ "generated_utc": "2026-12-09T17:25:37Z",
+ "status": "SUBMITTED_FOR_GATE_REVIEW_PHASE2_HARD_STOP",
+ "rq2": {
+  "defensible": {
+   "methodological_finding": true,
+   "stealthy_geometry_claim": false
+  },
+  "statement": "Under surrogate-based EA optimization with a 31-sample LHS DoE, the gate criterion LOOCV R2 > 0.7 passed at 90 deg (R2 0.94 original fit) while LOOCV RMSE was 14.5 dB and the DoE 90 deg residual span ~200 dB. R2 is variance-relative; it does not bound absolute error. The gate criterion itself is the finding: R2 alone is insufficient; RMSE must be co-required with a hard dB ceiling."
+ },
+ "fix1": {
+  "gate_applied": true,
+  "shipped_surrogate": "converged-only residual fit (refit under earlier authorization; reviewer decides at gate)",
+  "aspects": [
+   {
+    "deg": 0,
+    "n_converged": 18,
+    "method": "analytic",
+    "r2_attempted": 0.495,
+    "reason": "R2_GATE"
+   },
+   {
+    "deg": 30,
+    "n_converged": 15,
+    "method": "analytic",
+    "r2_attempted": 0.173,
+    "reason": "R2_GATE"
+   },
+   {
+    "deg": 45,
+    "n_converged": 7,
+    "method": "analytic",
+    "r2_attempted": null,
+    "reason": "INSUFFICIENT_DATA"
+   },
+   {
+    "deg": 60,
+    "n_converged": 14,
+    "method": "ridge",
+    "r2": 0.944,
+    "rmse_db": 6.49
+   },
+   {
+    "deg": 90,
+    "n_converged": 17,
+    "method": "ridge",
+    "r2": 0.967,
+    "rmse_db": 9.82
+   },
+   {
+    "deg": 120,
+    "n_converged": 9,
+    "method": "analytic",
+    "r2_attempted": null,
+    "reason": "INSUFFICIENT_DATA"
+   },
+   {
+    "deg": 180,
+    "n_converged": 10,
+    "method": "analytic",
+    "r2_attempted": 0.562,
+    "reason": "R2_GATE"
+   }
+  ],
+  "rmse_unit_bug_fixed": true,
+  "test": "test_rcs_fit PASS",
+  "tier_b": {
+   "absolute_target_wins_r2_everywhere": true,
+   "table_db": {
+    "0": [
+     0.817,
+     29.89
+    ],
+    "30": [
+     0.882,
+     19.91
+    ],
+    "60": [
+     0.991,
+     6.74
+    ],
+    "90": [
+     0.988,
+     9.98
+    ],
+    "180": [
+     0.835,
+     18.17
+    ]
+   },
+   "analytic_fallback_defensible": true,
+   "root_cause": "DoE degenerate-scale sampling (converged FEM up to 305 dBsm on LHS geometries)"
+  }
+ },
+ "fix3": {
+  "runs": [
+   {
+    "id": "r20261207-191641-b95c",
+    "label": "ungated",
+    "hertzon_dbsm": [
+     -6.36,
+     10.12,
+     18.39
+    ],
+    "errors_db": [
+     50.7,
+     29.4,
+     18.1
+    ],
+    "converged": [
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "r20261209-043527-fix7gated",
+    "label": "gated v1 (unconverged-DoE surrogate)",
+    "hertzon_dbsm": [
+     7.3,
+     8.19,
+     10.68
+    ],
+    "errors_db": [
+     2.58,
+     1.61,
+     11.29
+    ],
+    "converged": [
+     false,
+     false,
+     false
+    ]
+   },
+   {
+    "id": "r20261209-121635-fix7converged",
+    "label": "gated v2 (converged-only surrogate)",
+    "hertzon_dbsm": [
+     5.68,
+     4.64,
+     14.91
+    ],
+    "errors_db": [
+     -2.64,
+     -6.84,
+     14.92
+    ],
+    "converged": [
+     true,
+     false,
+     true
+    ]
+   }
+  ],
+  "first_converged_ea_validations": true
+ },
+ "trio": {
+  "jobs": 15,
+  "solved": 15,
+  "failed": 0,
+  "converged": 0,
+  "wall_min": 50,
+  "per_solve_s": [
+   165,
+   285
+  ],
+  "hardware_wall": "solver: next pass would need about 11.1 GB, 7.7 GB available (production 9k-face meshes start 46-64k tets; pass 2+ RAM-infeasible on 16 GB)",
+  "results_file": "audit/trio_corrected_results.json",
+  "section4_superseded": true,
+  "decomposition_note": "15 jobs x 4 passes inside each job, not 60 independent solves"
+ },
+ "q1": {
+  "outliers_90deg": [
+   {
+    "geom": 18,
+    "converged": true,
+    "analytic_dBsm": 18.54,
+    "hertzon_dBsm": 305.08,
+    "class": "genuine extreme-geometry FEM output (degenerate LHS scale)"
+   },
+   {
+    "geom": 25,
+    "converged": true,
+    "analytic_dBsm": 17.93,
+    "hertzon_dBsm": 279.2,
+    "class": "genuine extreme-geometry FEM output"
+   },
+   {
+    "geom": 27,
+    "converged": true,
+    "analytic_dBsm": 7.93,
+    "hertzon_dBsm": 178.41,
+    "class": "genuine extreme-geometry FEM output"
+   },
+   {
+    "geom": 3,
+    "converged": true,
+    "analytic_dBsm": 19.02,
+    "hertzon_dBsm": 275.14,
+    "class": "genuine extreme-geometry FEM output"
+   },
+   {
+    "geom": 1,
+    "converged": false,
+    "hertzon_dBsm": 278.51,
+    "class": "NON-CONVERGED artefact"
+   },
+   {
+    "geom": 2,
+    "converged": false,
+    "hertzon_dBsm": 262.38,
+    "class": "NON-CONVERGED artefact"
+   },
+   {
+    "geom": 19,
+    "converged": false,
+    "hertzon_dBsm": 36.42,
+    "class": "NON-CONVERGED artefact"
+   }
+  ],
+  "verdict": "DoE sampling flaw (degenerate scales), not solver garbage; baseline-vs-residual corr 0.203"
+ },
+ "q2": {
+  "trio_deadlock": false,
+  "answer": "trio COMPLETED 15/15 after relaunch; original queue process had died silently; corrected-knob run hit the measured 11.1 GB pass-2 wall -> 0/15 converged; threshold stays 7.0 (trio peak need ~7.2 GB > 6.5)"
+ },
+ "q3": {
+  "deception_csv": "audit/surrogate_deception_index.csv",
+  "references_90deg_signed_deception_db": {
+   "p38": -117.03,
+   "spitfire": -111.8,
+   "b17": -108.72
+  },
+  "finding": "surrogate structurally inapplicable outside the DoE degenerate regime (worse than the 5-15 dB branch)"
+ },
+ "d3": {
+  "inventory": "audit/leftover_sweep_jobs.json",
+  "jobs": 8,
+  "sweep": "launched 2026-12-09T22:36 local, log blueprints/rcs_final_sweep_d3.log",
+  "partial_rule": "any ram-timeout becomes a PARTIAL item with its driver-log reason"
+ },
+ "compare_baselines": {
+  "report": "blueprints/baseline_changes_report.json",
+  "material_gt1db": 9,
+  "noise_lt1db": 26,
+  "new_only_rows": 462,
+  "material_all_trio": true,
+  "scope_partial": "old-mesh baseline (e260e45) covered only 35 rows; no committed old-mesh counterpart for the other 462 rows incl. the 9 rebuilt-mesh aircraft"
+ },
+ "fix2": {
+  "status": "IN_PROGRESS",
+  "pass1_flags_recorded": true,
+  "hardware_bounded": true,
+  "rescope_options": [
+   "decimated meshes",
+   "larger-RAM machine",
+   "redefined convergence criterion"
+  ]
+ },
+ "limitations": [
+  "5 of 7 aspects fall back to analytic",
+  "the analytic fallback means the EA's stealth term at head-on is optimizing against simplified physics, not against Hertzon",
+  "the 31-sample DoE is insufficient for head-on RCS learning",
+  "the P-38 anecdote remains weakly supported under converged solves (pending trio; head-on unstable across knob range)"
+ ],
+ "refuted_hypotheses": [
+  "H(a) extrapolation: winner in-hull (1.23 sigma, percentiles 19-61, unclamped)",
+  "H(b) LOOCV miscomputation: independent LOOG recomputation bit-identical (0.9396)",
+  "H(c) non-converged reference at 90 deg: trio matches section-4 within 0.6 dB",
+  "H(user) out-of-hull EA search: refuted at 90 deg; retained as general constraint"
+ ],
+ "phase3_proposal": "research/surrogate_hardening_plan.md (not applied)",
+ "hard_stop": "no Phase 3 until reviewer approves after audit/report_fix.*"
+}

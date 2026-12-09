@@ -49,38 +49,38 @@
     "angles": [
      {
       "angle_deg": 0,
-      "sigma_m2": 20.788683718625858,
-      "sigma_dbsm": 13.178,
+      "sigma_m2": 6.265336346744794,
+      "sigma_dbsm": 7.969,
       "converged": false,
-      "seconds": 116.6
+      "seconds": 210.6
      },
      {
       "angle_deg": 45,
-      "sigma_m2": 5.123710713712682,
-      "sigma_dbsm": 7.096,
+      "sigma_m2": 1.6343054904727226,
+      "sigma_dbsm": 2.133,
       "converged": false,
-      "seconds": 113.4
+      "seconds": 178.0
      },
      {
       "angle_deg": 90,
-      "sigma_m2": 48.924621937784174,
-      "sigma_dbsm": 16.895,
+      "sigma_m2": 73.87444975896952,
+      "sigma_dbsm": 18.685,
       "converged": false,
-      "seconds": 116.3
+      "seconds": 180.7
      },
      {
       "angle_deg": 135,
-      "sigma_m2": 13.167914139987982,
-      "sigma_dbsm": 11.195,
+      "sigma_m2": 12.647505420636419,
+      "sigma_dbsm": 11.02,
       "converged": false,
-      "seconds": 115.1
+      "seconds": 175.0
      },
      {
       "angle_deg": 180,
-      "sigma_m2": 11.372077700487027,
-      "sigma_dbsm": 10.558,
+      "sigma_m2": 2.4938743667813785,
+      "sigma_dbsm": 3.969,
       "converged": false,
-      "seconds": 114.2
+      "seconds": 172.5
      }
     ]
    }
@@ -137,38 +137,38 @@
     "angles": [
      {
       "angle_deg": 0,
-      "sigma_m2": 14.346313602410861,
-      "sigma_dbsm": 11.567,
+      "sigma_m2": 7.313491396832416,
+      "sigma_dbsm": 8.641,
       "converged": false,
-      "seconds": 207.3
+      "seconds": 275.8
      },
      {
       "angle_deg": 45,
-      "sigma_m2": 2.6990369889418697,
-      "sigma_dbsm": 4.312,
+      "sigma_m2": 5.141535949725126,
+      "sigma_dbsm": 7.111,
       "converged": false,
-      "seconds": 209.7
+      "seconds": 282.8
      },
      {
       "angle_deg": 90,
-      "sigma_m2": 190.22182296360532,
-      "sigma_dbsm": 22.793,
+      "sigma_m2": 166.3642358311861,
+      "sigma_dbsm": 22.211,
       "converged": false,
-      "seconds": 208.2
+      "seconds": 272.6
      },
      {
       "angle_deg": 135,
-      "sigma_m2": 2.3991277801783353,
-      "sigma_dbsm": 3.801,
+      "sigma_m2": 1.1572486774047872,
+      "sigma_dbsm": 0.634,
       "converged": false,
-      "seconds": 215.8
+      "seconds": 279.8
      },
      {
       "angle_deg": 180,
-      "sigma_m2": 5.726249346847457,
-      "sigma_dbsm": 7.579,
+      "sigma_m2": 9.047707211219498,
+      "sigma_dbsm": 9.565,
       "converged": false,
-      "seconds": 218.0
+      "seconds": 266.3
      }
     ]
    }
@@ -225,38 +225,38 @@
     "angles": [
      {
       "angle_deg": 0,
-      "sigma_m2": 74.17197281295032,
-      "sigma_dbsm": 18.702,
+      "sigma_m2": 39.839268411730956,
+      "sigma_dbsm": 16.003,
       "converged": false,
-      "seconds": 123.1
+      "seconds": 189.1
      },
      {
       "angle_deg": 45,
-      "sigma_m2": 79.20805904706512,
-      "sigma_dbsm": 18.988,
+      "sigma_m2": 9.265307526788023,
+      "sigma_dbsm": 9.669,
       "converged": false,
-      "seconds": 124.9
+      "seconds": 181.7
      },
      {
       "angle_deg": 90,
-      "sigma_m2": 735.8723237049401,
-      "sigma_dbsm": 28.668,
+      "sigma_m2": 874.8992599669477,
+      "sigma_dbsm": 29.42,
       "converged": false,
-      "seconds": 113.4
+      "seconds": 164.6
      },
      {
       "angle_deg": 135,
-      "sigma_m2": 18.506462559533816,
-      "sigma_dbsm": 12.673,
+      "sigma_m2": 8.35050970778444,
+      "sigma_dbsm": 9.217,
       "converged": false,
-      "seconds": 115.8
+      "seconds": 180.7
      },
      {
       "angle_deg": 180,
-      "sigma_m2": 26.07256188923746,
-      "sigma_dbsm": 14.162,
+      "sigma_m2": 67.58934654098634,
+      "sigma_dbsm": 18.299,
       "converged": false,
-      "seconds": 116.0
+      "seconds": 182.7
      }
     ]
    }

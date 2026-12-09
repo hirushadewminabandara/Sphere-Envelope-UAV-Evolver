@@ -61,38 +61,71 @@ beta = zeros(numel(idx) + 1, A); mu = []; sd = [];
 r2Train = zeros(1, A); rmseTrain = zeros(1, A);
 r2Cv = zeros(1, A); rmseCv = zeros(1, A); cvPred = nan(n, A);
 residRange = zeros(A, 2);
-lam = 0.01 * n;
+gateInsufficient = false(1, A);
+
+% Convergence validity mask (Q1, 2026-12-09): the DoE's per-aspect converged
+% flags arrive via meta.validMask (n x A logical).  Aspects are fitted ONLY on
+% converged solves; an aspect with fewer converged samples than fit parameters
+% + 2 cannot support a fit and is gate-failed as INSUFFICIENT DATA (distinct
+% from an R2 failure, disclosed separately).  Non-converged solves are never
+% fitted silently: the model records nConvergedPerAspect either way.
+if isfield(meta, 'validMask') && ~isempty(meta.validMask)
+    validMask = logical(meta.validMask);
+    assert(isequal(size(validMask), [n, A]), 'validMask must be n x A');
+else
+    validMask = true(n, A);
+end
+model.nConvergedPerAspect = sum(validMask, 1);
+model.nonConvergedPerAspect = sum(~validMask, 1);
 for a = 1:A
     X = X0{a}(:, idx);
+    vm = validMask(:, a); nv = sum(vm);
     if a == 1
+        % Standardisation from ALL samples' features: features are geometry
+        % properties, not solve outcomes, so no convergence leakage.
         mu = mean(X, 1);
         sd = std(X, 0, 1);
         sd(sd < 1e-9) = 1;
     end
-    Z = [ones(n, 1), (X - mu) ./ sd];    % linear ridge, no cross terms
-    P = eye(size(Z, 2)); P(1, 1) = 0;
-    betaA = (Z' * Z + lam * P) \ (Z' * y(:, a));
-    pred = Z * betaA;
-    r2Train(a) = 1 - sum((y(:, a) - pred).^2) / max(sum((y(:, a) - mean(y(:, a))).^2), eps);
-    rmseTrain(a) = sqrt(mean((y(:, a) - pred).^2));
-    residRange(a, :) = [min(y(:, a)), max(y(:, a))];
+    P = eye(numel(idx) + 1); P(1, 1) = 0;
+    if nv < numel(idx) + 2
+        % INSUFFICIENT converged solves: no fit is attempted; the aspect is
+        % gate-failed with a distinct reason (disclosed next to R2 failures).
+        gateInsufficient(a) = true;
+        beta(:, a) = zeros(numel(idx) + 1, 1);
+        r2Train(a) = NaN; rmseTrain(a) = NaN;
+        r2Cv(a) = NaN; rmseCv(a) = NaN;
+        residRange(a, :) = [0, 0];
+        cvPred(:, a) = NaN;
+        continue;
+    end
+    Xv = X(vm, :); yv = y(vm, a);
+    Zv = [ones(nv, 1), (Xv - mu) ./ sd];    % linear ridge, no cross terms
+    lamA = 0.01 * nv;
+    betaA = (Zv' * Zv + lamA * P) \ (Zv' * yv);
+    pred = Zv * betaA;
+    r2Train(a) = 1 - sum((yv - pred).^2) / max(sum((yv - mean(yv)).^2), eps);
+    rmseTrain(a) = sqrt(mean((yv - pred).^2));
+    residRange(a, :) = [min(yv), max(yv)];
     beta(:, a) = betaA;
 
-    % Leave one complete geometry out at a time. All of its aspect solves are
+    % Leave one CONVERGED geometry out at a time. All of its aspect solves are
     % excluded together, so the score measures generalisation to new shapes,
     % not interpolation of the training set. Scaling is refitted inside each
     % fold to avoid leaking the held-out sample into the normalisation.
-    for holdout = 1:n
-        tr = true(n, 1); tr(holdout) = false;
-        muCv = mean(X0{1}(tr, idx), 1);
-        sdCv = std(X0{1}(tr, idx), 0, 1); sdCv(sdCv < 1e-9) = 1;
-        Ztr = [ones(n - 1, 1), (X(tr, :) - muCv) ./ sdCv];
-        Zte = [1, (X(holdout, :) - muCv) ./ sdCv];
-        betaCv = (Ztr' * Ztr + lam * P) \ (Ztr' * y(tr, a));
-        cvPred(holdout, a) = Zte * betaCv;
+    for h = find(vm)'
+        tr = vm; tr(h) = false;
+        Xtr = X(tr, :); ytr = y(tr, a);
+        muCv = mean(Xtr, 1);
+        sdCv = std(Xtr, 0, 1); sdCv(sdCv < 1e-9) = 1;
+        Ztr = [ones(sum(tr), 1), (Xtr - muCv) ./ sdCv];
+        Zte = [1, (X(h, :) - muCv) ./ sdCv];
+        betaCv = (Ztr' * Ztr + 0.01 * sum(tr) * P) \ (Ztr' * ytr);
+        cvPred(h, a) = Zte * betaCv;
     end
-    r2Cv(a) = 1 - sum((y(:, a) - cvPred(:, a)).^2) / max(sum((y(:, a) - mean(y(:, a))).^2), eps);
-    rmseCv(a) = sqrt(mean((y(:, a) - cvPred(:, a)).^2));
+    idxV = find(vm);
+    r2Cv(a) = 1 - sum((y(idxV, a) - cvPred(idxV, a)).^2) / max(sum((y(idxV, a) - mean(y(idxV, a))).^2), eps);
+    rmseCv(a) = sqrt(mean((y(idxV, a) - cvPred(idxV, a)).^2));
 end
 
 % ---- Kriging/GP comparison (base MATLAB, no toolbox) -----------------------
@@ -105,16 +138,24 @@ gpR2Cv = zeros(1, A); gpRmseCv = zeros(1, A); gpPredCv = nan(n, A);
 gpHyp = nan(3, A);   % [ell; sf2; sn2] per aspect (fitted on all samples)
 gpAlpha = nan(n, A);
 for a = 1:A
+    % The GP is only compared on aspects with enough CONVERGED solves.
+    if gateInsufficient(a)
+        gpR2Cv(a) = NaN; gpRmseCv(a) = NaN;
+        continue;
+    end
+    vm = validMask(:, a); nv = sum(vm);
     Xall = X0{1}(:, idx);
-    Za = (Xall - mu) ./ sd;
-    [predCv, hyp] = uav_gp_loocv(Za, y(:, a), struct('folds', n));
-    gpPredCv(:, a) = predCv;
-    gpR2Cv(a) = 1 - sum((y(:, a) - predCv).^2) / max(sum((y(:, a) - mean(y(:, a))).^2), eps);
-    gpRmseCv(a) = sqrt(mean((y(:, a) - predCv).^2));
+    Za = (Xall(vm, :) - mu) ./ sd;
+    [predCv, hyp] = uav_gp_loocv(Za, y(vm, a), struct('folds', nv));
+    gpPredCv(:, a) = NaN;
+    gpPredCv(vm, a) = predCv;
+    gpR2Cv(a) = 1 - sum((y(vm, a) - predCv).^2) / max(sum((y(vm, a) - mean(y(vm, a))).^2), eps);
+    gpRmseCv(a) = sqrt(mean((y(vm, a) - predCv).^2));
     gpHyp(:, a) = hyp;
-    % Deployment fit on all samples with the selected hyperparameters.
-    [~, alphaAll] = uav_gp_fit(Za, y(:, a), hyp(1), hyp(2), hyp(3));
-    gpAlpha(:, a) = alphaAll;
+    % Deployment fit on the converged samples with the selected hyperparameters.
+    [~, alphaAll] = uav_gp_fit(Za, y(vm, a), hyp(1), hyp(2), hyp(3));
+    gpAlpha(:, a) = NaN;
+    gpAlpha(vm, a) = alphaAll;
 end
 useGp = gpR2Cv > r2Cv;
 method = arrayfun(@(k) string("ridge"), 1:A);
@@ -129,7 +170,7 @@ method(useGp) = "gp";
 GATE_R2 = 0.7;
 r2Best = r2Cv;
 r2Best(useGp) = gpR2Cv(useGp);
-gateFail = r2Best <= GATE_R2;
+gateFail = (r2Best <= GATE_R2) | gateInsufficient;   % NaN R2 (insufficient) fails via the flag
 method(gateFail) = "analytic";
 r2Ship = r2Cv;   r2Ship(useGp) = gpR2Cv(useGp);
 rmseShip = rmseCv; rmseShip(useGp) = gpRmseCv(useGp);
@@ -140,6 +181,7 @@ model.mu = mu;
 model.sd = sd;
 model.method = cellstr(method);
 model.gate = struct('threshold', GATE_R2, 'failedAspectAngles_deg', angles(gateFail), ...
+    'insufficientDataAngles_deg', angles(gateInsufficient), ...
     'action', 'analytic PO fallback (no surrogate residual applied)');
 model.ridgeR2Cv = r2Cv;
 model.ridgeRmseCvDb = rmseCv;
@@ -156,29 +198,37 @@ model.featureNames = allNames(idx);
 % separately and must never be presented as evidence that the surrogate
 % generalises.
 model.r2 = r2Ship;
-model.rmseLog10 = rmseShip;
+model.rmseLog10 = rmseShip;              % log10(m^2) units (kept for compatibility)
+model.rmseCvDb = 10 * rmseShip;          % TRUE dB units (bug fix: rmseCvDb previously held log10 mislabeled as dB)
+model.rmseTrainDb = 10 * rmseTrain;      % TRUE dB units (same fix)
 model.r2Train = r2Train;
-model.rmseTrainDb = rmseTrain;
 model.r2Cv = r2Ship;
-model.rmseCvDb = rmseShip;
+model.rmseCvDb = 10 * rmseShip;   % dB (see fix note above; was log10 mislabeled as dB)
 model.r2Attempted = r2Best;
-model.cvPredictionsDb = cvPred;
+model.cvPredictionsDb = 10 * cvPred;   % dB (bug fix: previously stored log10 mislabeled as dB)
 model.gpPredictionsCv = gpPredCv;
 model.validationMethod = 'leave-one-geometry-out cross-validation; all aspect solves held out together';
 model.methodNote = sprintf(['%d of %d aspects ship the ridge residual, %d the GP; ' ...
-    '%d aspect(s) below the LOOCV R2 > %.1f gate fall back to the analytic PO baseline: %s deg'], ...
-    nnz(method == "ridge"), A, nnz(method == "gp"), nnz(gateFail), GATE_R2, ...
-    strjoin(string(angles(gateFail)), '/'));
+    '%d aspect(s) fall back to the analytic PO baseline (%d below the LOOCV R2 > %.1f gate, ' ...
+    '%d with insufficient converged solves); converged solves per aspect: %s'], ...
+    nnz(method == "ridge"), A, nnz(method == "gp"), nnz(gateFail), ...
+    nnz(gateFail & ~gateInsufficient), GATE_R2, nnz(gateInsufficient), ...
+    mat2str(model.nConvergedPerAspect));
 model.angles_deg = angles;
 model.featureIndex = idx;
 model.residualRange = residRange;
 model.polynomialDegree = 1;
 model.nSamples = n;
-if any(gateFail)
-    model.source = sprintf('Hertzon FEM DoE, LHS + per-aspect ridge-or-GP residual; analytic PO fallback (LOOCV R2 <= %.1f gate) for aspects: %s deg', ...
+if any(gateInsufficient)
+    model.source = sprintf('Hertzon FEM DoE (converged solves only), LHS + per-aspect ridge-or-GP residual; analytic PO fallback for aspects: %s deg (R2 gate / insufficient data: %s / %s)', ...
+        strjoin(string(angles(gateFail)), '/'), ...
+        strjoin(string(angles(gateFail & ~gateInsufficient)), '-'), ...
+        strjoin(string(angles(gateInsufficient)), '-'));
+elseif any(gateFail)
+    model.source = sprintf('Hertzon FEM DoE (converged solves only), LHS + per-aspect ridge-or-GP residual; analytic PO fallback (LOOCV R2 <= %.1f gate) for aspects: %s deg', ...
         GATE_R2, strjoin(string(angles(gateFail)), '/'));
 else
-    model.source = 'Hertzon FEM DoE, LHS + per-aspect ridge-or-GP residual';
+    model.source = 'Hertzon FEM DoE (converged solves only), LHS + per-aspect ridge-or-GP residual';
 end
 model.createdUtc = datestr(now, 'yyyy-mm-dd HH:MM:SS');
 model.frequency_GHz = getf(cfg.stealth, 'frequency_GHz', 3.0);

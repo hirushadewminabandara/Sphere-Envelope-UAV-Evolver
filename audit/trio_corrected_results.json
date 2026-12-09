@@ -1,0 +1,122 @@
+[
+ {
+  "id": "p38",
+  "angle": 0,
+  "sigma_m2": 6.265336346744794,
+  "dBsm": 7.969443905120224,
+  "converged": false,
+  "secs": 210.6
+ },
+ {
+  "id": "p38",
+  "angle": 45,
+  "sigma_m2": 1.6343054904727226,
+  "dBsm": 2.13333239727581,
+  "converged": false,
+  "secs": 178.0
+ },
+ {
+  "id": "p38",
+  "angle": 90,
+  "sigma_m2": 73.87444975896952,
+  "dBsm": 18.684942591342093,
+  "converged": false,
+  "secs": 180.7
+ },
+ {
+  "id": "p38",
+  "angle": 135,
+  "sigma_m2": 12.647505420636419,
+  "dBsm": 11.020048742163615,
+  "converged": false,
+  "secs": 175.0
+ },
+ {
+  "id": "p38",
+  "angle": 180,
+  "sigma_m2": 2.4938743667813785,
+  "dBsm": 3.9687457136069115,
+  "converged": false,
+  "secs": 172.5
+ },
+ {
+  "id": "spitfire",
+  "angle": 0,
+  "sigma_m2": 7.313491396832416,
+  "dBsm": 8.641247548495167,
+  "converged": false,
+  "secs": 275.8
+ },
+ {
+  "id": "spitfire",
+  "angle": 45,
+  "sigma_m2": 5.141535949725126,
+  "dBsm": 7.110928767470995,
+  "converged": false,
+  "secs": 282.8
+ },
+ {
+  "id": "spitfire",
+  "angle": 90,
+  "sigma_m2": 166.3642358311861,
+  "dBsm": 22.210599694873842,
+  "converged": false,
+  "secs": 272.6
+ },
+ {
+  "id": "spitfire",
+  "angle": 135,
+  "sigma_m2": 1.1572486774047872,
+  "dBsm": 0.6342669310908816,
+  "converged": false,
+  "secs": 279.8
+ },
+ {
+  "id": "spitfire",
+  "angle": 180,
+  "sigma_m2": 9.047707211219498,
+  "dBsm": 9.565385381365477,
+  "converged": false,
+  "secs": 266.3
+ },
+ {
+  "id": "b17",
+  "angle": 0,
+  "sigma_m2": 39.839268411730956,
+  "dBsm": 16.003113546596552,
+  "converged": false,
+  "secs": 189.1
+ },
+ {
+  "id": "b17",
+  "angle": 45,
+  "sigma_m2": 9.265307526788023,
+  "dBsm": 9.668598386544403,
+  "converged": false,
+  "secs": 181.7
+ },
+ {
+  "id": "b17",
+  "angle": 90,
+  "sigma_m2": 874.8992599669477,
+  "dBsm": 29.419580491832228,
+  "converged": false,
+  "secs": 164.6
+ },
+ {
+  "id": "b17",
+  "angle": 135,
+  "sigma_m2": 8.35050970778444,
+  "dBsm": 9.2171298524673,
+  "converged": false,
+  "secs": 180.7
+ },
+ {
+  "id": "b17",
+  "angle": 180,
+  "sigma_m2": 67.58934654098634,
+  "dBsm": 18.29878247671254,
+  "converged": false,
+  "secs": 182.7
+ }
+]
