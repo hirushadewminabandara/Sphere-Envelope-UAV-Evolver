@@ -96,6 +96,17 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Can it produce a false converged:true? No. The guard only EXCLUDES results from the cached-check and the baseline merge; it never sets or alters the converged flag. The residual risk runs the other way: a solve can be numerically converged on a degenerate field (zero-volume tets) and report converged:true with a clamped sigma - the noise-floor guard catches exactly that case by value. Both signals (flag AND magnitude) are recorded per solve.
 - 15 garbage results were excluded this way (3 aircraft x 5 angles); all 15 re-solved clean after the mesh rebuilds.
 
+## C-26 | 2026-12-09 | Skeleton revision per structural review (C-1..C-3, I-1..I-3)
+
+- **C-1(a):** the unseeded GA's one-sample Wilcoxon against (c) computed and reported in §4 Finding 1 (W+ = 0, z = −4.78, p = 1.73e-06, 30/30, worst unseeded 4.990 vs baseline 29.161); abstract updated to "each p = 1.7e-06" and both random-search p-values (1.6e-08 / 7.8e-11).
+- **C-2 (data-driven):** diversity data EXISTS in the traces — and it does NOT support the collapse story: mean diversity at gens 100/500/1000 is 0.019/0.013/0.013 (seeded) vs 0.013/0.013/0.013 (unseeded) — the seeded arm nominally MORE diverse by gen 100. §4 Finding 2 reports the measurement; §5 weakens the mechanism claim accordingly (harm consistent with early basin selection in the historical region; design does not isolate diversity as causal). No fabrication.
+- **C-3:** §5 leads with the effect size (δ = −0.51, p = 7.1e-04) before the 0.16 mean difference.
+- **I-1:** §5 reworded to practitioner default + the Surry & Radcliffe trade-off framing (the paper confirms a known warning rather than contradicting the field).
+- **I-2:** §2 expanded (~481 words, +~0.15 pp): inoculation trade-off discussed, CBR seeding chain (IJCIA 2001, GT2010, ESDA 2006), aircraft EA design baseline practices, closing "what the search did not find" sentence. Revised estimate ~5.8 pp — still under 6; nothing further moves to supplementary.
+- **I-3:** plan-file duplicate check — §7 has exactly one row per artefact (5 Fig + 3 Table rows, 1 estimate line); NO regeneration needed (the duplication was a paste artifact).
+- **M-1:** abstract word count **238/250** — no cut needed. **M-2:** EvoRobogami cited once with the fuller title in §2, abbreviated thereafter.
+- Draft hash: `e1a1cbc24765f9a6`. Post-hoc RCS: seeded-GA values real in the draft; other three arms still [TBD] (background job). HARD STOP unchanged.
+
 ## C-25 | 2026-12-09 | Drafting gates applied + paper skeleton produced
 
 - **Plan updates (reviewer Constraints 1-3):** Fig 3 (box plot) → supplementary (redundant with Fig 4b); discussion 0.3 → 0.5 pages; Execution Notes subsection added to the artefact map (~0.25 pages, four disclosures); revised estimate ~5.65 pages (0.35 headroom); manuscript contribution-paragraph target (~100 words) written into §7.
