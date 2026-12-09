@@ -96,6 +96,17 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Can it produce a false converged:true? No. The guard only EXCLUDES results from the cached-check and the baseline merge; it never sets or alters the converged flag. The residual risk runs the other way: a solve can be numerically converged on a degenerate field (zero-volume tets) and report converged:true with a clamped sigma - the noise-floor guard catches exactly that case by value. Both signals (flag AND magnitude) are recorded per solve.
 - 15 garbage results were excluded this way (3 aircraft x 5 angles); all 15 re-solved clean after the mesh rebuilds.
 
+## C-24 | 2026-12-09 | Corrected paper frame applied to the RQ1 plan ("When History Hinders")
+
+- **§1:** title + two-sentence claim replaced verbatim per review — the three findings (both GAs beat history ~7×; seeding actively hurts, p = 7.1e-4, δ = −0.51, EvoRobogami replication in a new domain; the shell-thickness model exploit) and the MIXED-verdict caveat carried in the claim itself.
+- **§3:** first bullet rewritten ("the novelty is the framing and the measurement, not the outcome"); new bullets added: the seeding-hurts replication (first outside robotics, first paired with a by-construction baseline bound) and the model-exploit disclosure as a third contribution (boundary exploitation caution for analytical-model-as-fitness pipelines).
+- **§6:** fourth branch added post-hoc as a pre-registration limitation — the rule fires NO on the "loses to (b)" clause while the seeded GA retains gains over (a) and (c); reported as a limitation, not a reframing.
+- **§7:** Fig 1 (render) → supplementary; Fig 4 becomes a two-panel money plot ((a) both GAs vs (c) log-scale, (b) seeded vs unseeded); Fig 5 NEW (fitness vs shell thickness at the winner — the monotonic axis/bound). Estimated ~5.9 pages.
+- **§10:** risk 1 replaced with the realized outcome (REFUTED + the "seeding hurts" shift, stronger because pre-registration-bounded); new risk 6 (the model exploit, mitigation = the Plausibility Check disclosure). The earlier interim risk-6 row removed (superseded by the reviewer's wording).
+- Hashes: `research/paper_plan_rq1.md` before `d0408ec0d75f850e` → after `2325e0d1390f64c6`; backup `audit/backups/paper_plan_rq1_pre_phase3/`.
+- **Archive slimmed:** 977 → 483 files (target <500) — blueprint renders/meshes (494 regeneratable STL/PNG files) removed; per-aircraft `spec.json` + `catalog.json` retained; MANIFEST.sha256 rebuilt. Breakdown: code 189 (matlab 54 + config 2 + blueprints 133), results 281, research 10, root 3.
+- **Post-hoc Hertzon validation still running** (4 winners × 3 aspects, RAM pre-flight); results will append to `results/posthoc_validation_*.json` and the results prose on completion. HARD STOP unchanged: no paper drafting.
+
 ## C-23 | 2026-12-09 | Phase 3 campaign + Plausibility Gate + review-pass plan updates
 
 - **Execution correction (disclosed):** the first campaign pass ran the unseeded arm SEEDED — `uav_config()` populates `cfg.seedGenomes` with all 100 blueprints by default (`seedBlueprints: "all"`), detected by the bit-identical 30-seed fitness distributions across arms. Re-run with `seedGenomes` emptied + the EA's documented `allowRandomFill = true` ablation path. All statistics use the corrected runs (130 valid).

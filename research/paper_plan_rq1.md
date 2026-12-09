@@ -8,16 +8,17 @@ validation only (`audit/gate_v1_correction.md`). This document scopes the RQ1 pa
 
 ## 1. Title and two-sentence claim
 
-**Working title:** "History as a Seed Bank: Evaluating Evolutionary Aircraft Geometry Design
-against Its Own Starting Points."
+**Working title:** "When History Hinders: An Evolutionary Aircraft Geometry Study with a
+Static Historical Baseline"
 
 **Claim (two sentences):** Seeding an evolutionary algorithm with 100 historically-realized
-aircraft geometries yields mission-optimised UAV designs that add value beyond the best
-historical seed itself, and beyond random search and an unseeded GA under identical evaluation
-budgets — or, if it does not, we report the measured gap between evolutionary search and
-engineering inheritance. Because the seeded GA's initial population contains the static baseline
-by construction, the comparison directly measures evolution's marginal value over the best
-starting point, not merely whether seeding helps.
+aircraft geometries does not improve search outcomes — under an analytical mission-fitness
+model, both seeded and unseeded GAs beat the best historical aircraft by a factor of ~7, but
+the seeded GA significantly underperforms its unseeded counterpart (N = 30 seeds, p = 7.1e-4,
+Cliff's δ = −0.51), replicating EvoRobogami's (GECCO 2022) pure-initialization-hinders
+pathology in a new domain. A Plausibility Check reveals the winning designs exploit the
+analytical model's permissive shell-thickness physics, which affects the absolute margin over
+the static historical baseline but does not affect the relative seeded-vs-unseeded finding.
 
 ## 2. RQ1 formal statement
 
@@ -33,12 +34,17 @@ separate number, so all arms are budget-fair. Otherwise confirmed as suggested.
 
 ## 3. Contribution and novelty positioning
 
-- **What is plausibly novel:** the *static historical baseline* (c) — evaluating the best
-  directly-realized historical aircraft as the yardstick for an optimiser — is, to the best of
-  my knowledge, not standard practice in evolutionary-design papers, which typically compare
-  against random search or ablated algorithms only. Naming and formalising "does EA beat
-  history?" is the framing contribution. The 100-aircraft historical seed roster (real
-  blueprints with published data) is the concrete instrument.
+- **The novelty is the framing and the measurement, not the outcome.** This work sets up the
+  static-historical-baseline comparison — "does evolutionary search beat 60 years of
+  engineering?" — as a concrete arm in the experimental design, an approach not standard in
+  evolutionary-design papers. The comparison yields three findings that individually and
+  together are novel in the aircraft-design domain: (i) both GA forms beat the best historical
+  aircraft by ~7×; (ii) historical seeding actively harms search, replicating EvoRobogami
+  (GECCO 2022) outside robotics; (iii) the winning designs exploit a monotonic shell-thickness
+  axis in the analytical fitness model, disclosing a model limitation that authors using
+  analytical performance models should account for. The seeding mechanism itself is standard
+  practice and is credited as such; the contribution is the comparison design and the three
+  findings it surfaces.
 - **What is standard practice:** seeded/warm-started populations are well known in the
   evolutionary-computation literature; seeding from a database of prior designs is common in
   industrial design optimisation. The novelty is therefore the *baseline design and the
@@ -66,6 +72,17 @@ separate number, so all arms are budget-fair. Otherwise confirmed as suggested.
   this work's zero-random-initialization design and is discussed in §10 (Note C). **The
   campaign result confirmed the concern empirically: the unseeded GA significantly outperforms
   the seeded GA (see `research/phase3_results.md`).**
+- **The seeding-hurts finding replicates EvoRobogami (GECCO 2022)** — pure-human initial
+  populations hinder evolutionary search — in aircraft geometry design. To the best of our
+  knowledge this is the first replication outside the robotics domain, and the first to be
+  paired with a static-historical baseline that bounds the seeded GA's performance from above
+  by construction (see §6 Fix B).
+- **The model-exploit disclosure is a third contribution:** analytical performance models used
+  as fitness functions in evolutionary design can be exploited at their axis bounds, and the
+  winning designs should be inspected for boundary exploitation before their absolute
+  performance claims are trusted. This is a general cautionary finding, demonstrated here at
+  the shell-thickness axis, and it applies to any surrogate or analytical model whose gene
+  axes are monotonic in some region.
 - **Novelty-stands confirmation:** no precedent was found in the search for the specific
   static-historical-baseline framing applied to aircraft geometry design. The novelty is the
   framing and the comparison design, not the seeding mechanism itself, which is standard
@@ -130,6 +147,15 @@ seeds.** The panel-size robustness is the first thing to drop and the easiest to
     the most likely outcome and has an explicit home in the framing.
   - **NO ("EA does not beat history")**: the seeded GA fails to beat (c) at p < 0.05, or
     loses to (b) unseeded.
+  - **Fourth branch (not pre-registered, added post-hoc as a pre-registration limitation):**
+    the data may land in a state where the seeded GA beats both (a) and (c) but loses to (b)
+    unseeded. This occurred. It is not a PARTIAL (which requires beating (b)); it is not
+    strictly the NO branch as worded (which anticipated failing (c) or losing to (b) as a loss
+    of all advantages, whereas here the seeded GA loses only to the unseeded comparator while
+    retaining gains over (a) and (c)). The pre-registered rule fires NO on the "loses to (b)"
+    clause; the paper reports this honestly as a limitation of the pre-registration, not a
+    reframing of the result, and states the three findings separately so that each stands on
+    its own evidence.
   - The negative and partial results are publishable in this framing (a measured gap between
     evolutionary search and engineering inheritance), so the rule is honest in all three
     directions.
@@ -139,10 +165,11 @@ excl. abstract ≤ 250 words, 3-5 keywords, Harvard references, double-blind)
 
 | # | Item | Width | Source result | RQ | Page fraction |
 |---|---|---|---|---|---|
-| Fig 1 | Example evolved geometry, 3D render | 1 col | best seeded-GA genome export | context | ~0.35 |
+| Fig 1 | ~~Example evolved geometry, 3D render~~ → **supplementary** (related work uses the page) | — | — | — | 0 |
 | Fig 2 | Convergence curves, all 4 arms (mean ± 95% CI) | 1 col | 30-seed histories | RQ1(a)(b) | ~0.40 |
 | Fig 3 | Box plot, final fitness across arms (30 seeds) | 1 col | final populations | RQ1 | ~0.35 |
-| Fig 4 | **"Does EA beat history?"**: best-of-arm vs static baseline (c) | 1 col | all arms + (c) | RQ1(c) — the money plot | ~0.40 |
+| Fig 4 | **Two-panel money plot**: (a) "Does EA beat history?" both GAs vs (c), log-scale fitness; (b) seeded vs unseeded GA | 1 col ×2 | all arms + (c) | RQ1 — primary finding | ~0.55 |
+| Fig 5 | **NEW — fitness vs shell thickness at the winner**: the monotonic axis and the bound (the exploit) | 1 col | thickness sweep (Plausibility Check) | Plausibility finding | ~0.30 |
 | Table 1 | Statistical matrix: pairwise p-values, Cliff's delta, n | 1 col | §6 stats | RQ1 | ~0.40 |
 | Table 2 | Ablation results (seeding; operator rates) | 1 col | 10-seed runs | §5 | ~0.30 |
 | Table 3 | ~~Post-hoc RCS validation~~ — folded into results prose (Flag 2) | — | 1 Hertzon run per arm | integrity | 0 (freed) |
@@ -207,12 +234,12 @@ machine (`runs/r20261209-121635` 32.7 s; `r20261209-043527` 48.3 s, with validat
 
 | # | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
-| 1 | **"Does EA beat history?" = NO or PARTIAL.** The seeded GA fails to beat the best historical aircraft | Medium-high: the seeds are mature, real designs; 100k evaluations of an abstract model may not beat 60 years of engineering | Framing change, not rejection | Pre-registered PARTIAL/NO branches (§6). Honest mitigation: if the seeds win, the paper becomes a negative-result paper — "EA does not beat 60 years of engineering under this model" — WITHOUT the additional "when" experiments (varying mission targets, seed-panel sizes, or model fidelity are not in this plan). Still publishable at KDU 2027, but a substantially different paper from the "history as a seed bank" framing; the claim will be scoped to exactly what this design measures |
+| 1 | ~~"The seeds may win"~~ — **REFUTED**: the seeded GA beats (c) 30/30 but loses to the unseeded GA (p = 7.1e-4). The paper's contribution shifts from "seeding helps" to "seeding hurts" (EvoRobogami replication), which is stronger because the negative finding is bounded by a pre-registered rule and does not require the seeds to be beatable | Realized (fourth branch, §6) | Framing changed to "When History Hinders" | The §6 fourth-branch disclosure; the three findings reported separately, each on its own evidence |
+| 6 | **The winning designs exploit the analytical performance model.** Realized — thickness is at the gene bound on a monotonic axis | Realized | Inflates the absolute margin over (c) | The Plausibility Check (`research/plausibility_check.md`) discloses this as a paper contribution. The exploit inflates the absolute margin over (c) but does not affect the relative seeded-vs-unseeded comparison (both arms hit the same bound). Paper states both findings together |
 | 2 | **6-page limit squeezes the ablation story** | Medium | Weakens §5 | Priority order fixed in advance (§5): Table 2 → supplementary first; Fig 4 and Table 1 are non-negotiable |
 | 3 | **Compute overruns the weekend** | Low: total ≈ 3-5 h measured | Delays | Cut order: panel-size ablation → operator-rate ablation → extra random-search seeds; the mains (a)(b)(c) + seeded GA are the floor and fit in one evening |
 | 4 | Reviewer: "why 100 historical seeds?" | Medium | Questioned framing | The roster is a deliverable in itself (blueprint set with published data); the panel-size robustness ablation (§5) is the empirical answer, kept in reserve. Discussion note (C): the seeded GA's gen-0 population is exactly the 100 historical designs, which may cluster in gene space (real aircraft do not span arbitrary parameter combinations); if they cluster, the seeded GA may converge prematurely to the seeded region and miss the global optimum the unseeded GA could find — a known pathology in the seeding literature. Elitism guarantees it cannot fall below (c), but diversity-driven trapping is a real limitation of historical seeding and is named explicitly in the discussion. **EvoRobogami (GECCO 2022) reports that pure-human initial populations can hinder evolutionary search in robotics; this work's seeding strategy is exposed to the same pathology. The campaign CONFIRMED it: the unseeded GA significantly outperformed the seeded GA (p = 7.1e-04, Cliff's δ = −0.51).** |
 | 5 | Double-blind leak (repo/README public) | Low | Desk reject | Anonymise: no institution names, no repo links in the manuscript; figures re-rendered without project branding |
-| 6 | **GA exploits the analytical performance model (added post-smoke; risk 1 refuted)** | CONFIRMED as a partial concern by the Plausibility Check | The "EA beats history" margin is partly model artifact | **Plausibility Check (`research/plausibility_check.md`)**: winning designs are decoded and audited for bound-value genes, monotonic fitness axes, and physical realism; verdict MIXED — envelope scale/radius optimum plausible, shell thickness at the gene bound with a monotonic fitness axis (model exploit). Both the raw result and the exploitation finding are reported; the pre-registered branch is stated as computed, with the caveat carried alongside |
 
 ## 11. Go/no-go criteria for Phase 3 compute
 
