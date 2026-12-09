@@ -175,12 +175,15 @@ mechanism.
 **Integrity context — post-hoc RCS validation.** One full-wave Hertzon
 validation per arm winner at 0/45/90°: the seeded-GA winner reads 6.88/6.62/6.91 dBsm
 (3/3 mesh-converged; surrogate errors −2.90/−4.42/+1.30 dB with the corrected application)
-(`results/posthoc_validation_seeded_ga.json`). Remaining arm winners: **[TBD — background
+(`results/posthoc_validation_seeded_ga.json`); the unseeded-GA winner reads 6.64/6.63/4.91 dBsm
+(1/3 mesh-converged; surrogate errors −3.18/−4.04/−0.68 dB)
+(`results/posthoc_validation_unseeded_ga.json`). Remaining arm winners: **[TBD — background
 job]**. These values are integrity context, not a fitness claim.
 
-**Post-hoc RCS numbers to insert when the background job lands:** unseeded [TBD], random
-[TBD], static [TBD]. If all four winners sit in the same RCS class, the prose states that the
-seeding difference is not materially observable at the RCS scale.
+**Post-hoc RCS numbers to insert when the background job lands:** random
+[TBD], static [TBD]. Where both GA winners are available they sit within 0.24/0.01/2.00 dB of
+each other at 0/45/90° — the same RCS class, indicating the seeding difference is not
+materially observable at the RCS scale.
 
 ### 4.1 Execution Notes (~0.2 pages)
 
@@ -293,4 +296,4 @@ filled.
 Fig 1 (render) → supplementary; Fig 2 convergence curves; ~~Fig 3~~ → supplementary; Fig 4
 two-panel money plot; Fig 5 thickness-exploit sweep; Table 1 statistics; Table 2 ablations;
 post-hoc RCS → prose (§4 integrity context); Execution Notes → §4.1. Figures are placeholders pending
-generation; no PDF assembly, no anonymisation, no KDU formatting in this pass.
+generation; no PDF assembly, no anonymisation, no [ANONYMISED] venue formatting in this pass.
