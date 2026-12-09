@@ -96,6 +96,14 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Can it produce a false converged:true? No. The guard only EXCLUDES results from the cached-check and the baseline merge; it never sets or alters the converged flag. The residual risk runs the other way: a solve can be numerically converged on a degenerate field (zero-volume tets) and report converged:true with a clamped sigma - the noise-floor guard catches exactly that case by value. Both signals (flag AND magnitude) are recorded per solve.
 - 15 garbage results were excluded this way (3 aircraft x 5 angles); all 15 re-solved clean after the mesh rebuilds.
 
+## C-22 | 2026-12-09 | Phase 3 approved conditional — Fix A + Fix B + Note C applied to the RQ1 plan
+
+- **Fix A (§6):** statistical test against the deterministic baseline (c) specified BEFORE the campaign: one-sample Wilcoxon signed-rank of the 30 seeded-GA final bests vs the (c) value, median difference, 95% bootstrap CI (10,000 resamples), proportion-of-seeds-exceeding-(c); (a)/(b)/seeded-GA comparisons stay two-sample Wilcoxon rank-sum. Pre-registration is now executable as written.
+- **Fix B (§1/§3/§6):** the (c)-is-a-lower-bound framing applied — the claim sentence now measures evolution's marginal value over the best starting point; §3 states (c) IS in the seeded GA's initial population so any improvement is attributable to selection/crossover/mutation; the YES branch annotates "beats (c)" accordingly.
+- **Note C (§10 risk 4):** gen-0 diversity/trapping discussion note added (seeds may cluster in gene space; elitism bounds the floor, not the ceiling).
+- Hashes: `research/paper_plan_rq1.md` before `6cb7ba4b8bccf950` → after `69204e2af9228f01`; backup `audit/backups/phase3_fixes/paper_plan_rq1.md`.
+- Phase 3 sequence unlocked: smoke test (measures random-search wall-clock) → literature pass (anchor count) → report at smoke completion → main campaign if both gates pass. Pre-registered rule branches (YES/PARTIAL/NO) locked against post-hoc reframing.
+
 ## C-21 | 2026-12-09 | RQ1 scoping doc revised per gate review (Fixes 1-3, Flags 1-3, §11 relaxed); C-a/C-b/C-c answered
 
 - **Fix 1 (§4):** the seeded-GA arm rewritten verbatim per the reviewer: initial population = exactly the 100 historical blueprints, zero random individuals (locked by spec §2) — no partial-random hybrid.

@@ -12,11 +12,12 @@ validation only (`audit/gate_v1_correction.md`). This document scopes the RQ1 pa
 against Its Own Starting Points."
 
 **Claim (two sentences):** Seeding an evolutionary algorithm with 100 historically-realized
-aircraft geometries yields mission-optimised UAV designs that outperform random search, an
-unseeded GA, and the best of the historical seeds themselves under identical evaluation budgets
-— or, if it does not, we report the measured gap between evolutionary search and engineering
-inheritance. Either outcome is reported with full statistical treatment, because the question
-"does EA beat history?" is rarely asked with a concrete historical baseline.
+aircraft geometries yields mission-optimised UAV designs that add value beyond the best
+historical seed itself, and beyond random search and an unseeded GA under identical evaluation
+budgets — or, if it does not, we report the measured gap between evolutionary search and
+engineering inheritance. Because the seeded GA's initial population contains the static baseline
+by construction, the comparison directly measures evolution's marginal value over the best
+starting point, not merely whether seeding helps.
 
 ## 2. RQ1 formal statement
 
@@ -49,6 +50,12 @@ separate number, so all arms are budget-fair. Otherwise confirmed as suggested.
   operator-rate and comparison methodology); Bentley (1999), *Evolutionary Design by
   Computers*. **I have not yet verified these against the actual literature — they are anchors
   for the search in §12, not citations.**
+- **The (c) baseline is a lower bound on the seeded GA (Fix B):** because the static baseline
+  (c) is by construction a lower bound on the seeded GA's performance, the comparison measures
+  marginal value added by evolution over the best starting point, not the raw gap between two
+  independent searches. This sharper framing pre-empts the reviewer question "isn't the seeded
+  GA just recovering the best seed?" — the answer is that (c) IS in the initial population, so
+  any improvement is directly attributable to selection, crossover, and mutation.
 - **What the paper is NOT claiming:** no stealth optimization, no surrogate-based fitness, no
   novel geometry representation, no real-world flight qualification. The geometry model is an
   ellipsoid-envelope abstraction with an analytical performance model; results are
@@ -93,6 +100,16 @@ seeds.** The panel-size robustness is the first thing to drop and the easiest to
   - **YES ("EA is best practice")**: the seeded GA beats (a) random search at p < 0.05 AND
     beats (c) static historical at p < 0.05 AND matches or beats (b) unseeded GA.
     Matching random search does not count as YES — random search is the weakest comparator.
+    Beats (c) means the seeded GA's final best exceeds the best historical design's fitness.
+    Because (c) is in the seeded GA's initial population, this is a test of whether evolution
+    adds value beyond the best starting design — not a test of whether the EA family beats
+    history in general (Fix B).
+  - **Test specification against the deterministic baseline (c) (Fix A):** one-sample Wilcoxon
+    signed-rank test of the 30 seeded-GA final bests against the (c) value. Reported: the
+    median difference between seeded-GA bests and (c), a 95% bootstrap CI on that difference
+    (bootstrap over the 30 seeds, 10,000 resamples), and the proportion of seeds whose final
+    best exceeds (c). Comparisons between (a), (b), and the seeded GA use the standard
+    two-sample Wilcoxon rank-sum.
   - **PARTIAL ("seeding helps, history still dominates")**: the seeded GA beats (b) unseeded
     at p < 0.05 but does not beat (c) static. Reported as a partial-advance finding — the
     seeding effect is real but engineering inheritance is not overturned. This is considered
@@ -177,7 +194,7 @@ machine (`runs/r20261209-121635` 32.7 s; `r20261209-043527` 48.3 s, with validat
 | 1 | **"Does EA beat history?" = NO or PARTIAL.** The seeded GA fails to beat the best historical aircraft | Medium-high: the seeds are mature, real designs; 100k evaluations of an abstract model may not beat 60 years of engineering | Framing change, not rejection | Pre-registered PARTIAL/NO branches (§6). Honest mitigation: if the seeds win, the paper becomes a negative-result paper — "EA does not beat 60 years of engineering under this model" — WITHOUT the additional "when" experiments (varying mission targets, seed-panel sizes, or model fidelity are not in this plan). Still publishable at KDU 2027, but a substantially different paper from the "history as a seed bank" framing; the claim will be scoped to exactly what this design measures |
 | 2 | **6-page limit squeezes the ablation story** | Medium | Weakens §5 | Priority order fixed in advance (§5): Table 2 → supplementary first; Fig 4 and Table 1 are non-negotiable |
 | 3 | **Compute overruns the weekend** | Low: total ≈ 3-5 h measured | Delays | Cut order: panel-size ablation → operator-rate ablation → extra random-search seeds; the mains (a)(b)(c) + seeded GA are the floor and fit in one evening |
-| 4 | Reviewer: "why 100 historical seeds?" | Medium | Questioned framing | The roster is a deliverable in itself (blueprint set with published data); the panel-size robustness ablation (§5) is the empirical answer, kept in reserve |
+| 4 | Reviewer: "why 100 historical seeds?" | Medium | Questioned framing | The roster is a deliverable in itself (blueprint set with published data); the panel-size robustness ablation (§5) is the empirical answer, kept in reserve. Discussion note (C): the seeded GA's gen-0 population is exactly the 100 historical designs, which may cluster in gene space (real aircraft do not span arbitrary parameter combinations); if they cluster, the seeded GA may converge prematurely to the seeded region and miss the global optimum the unseeded GA could find — a known pathology in the seeding literature. Elitism guarantees it cannot fall below (c), but diversity-driven trapping is a real limitation of historical seeding and is named explicitly in the discussion |
 | 5 | Double-blind leak (repo/README public) | Low | Desk reject | Anonymise: no institution names, no repo links in the manuscript; figures re-rendered without project branding |
 
 ## 11. Go/no-go criteria for Phase 3 compute
