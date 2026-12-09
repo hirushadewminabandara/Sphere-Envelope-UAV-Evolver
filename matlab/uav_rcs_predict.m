@@ -97,8 +97,25 @@ if ~isempty(mdl.beta) && isfield(mdl, 'beta')
         if isfield(mdl, 'residualRange') && size(mdl.residualRange, 1) >= j
             resid = min(max(resid, mdl.residualRange(j, 1)), mdl.residualRange(j, 2));
         end
-        sigmaLin(:, k) = sigmaLin(:, k) .* 10.^(resid);
+        % UNIT TRUTH (2026-12-09): the residual model is trained on
+        % sigmaDb - baselineDb, i.e. resid is in DECIBELS. The application
+        % must therefore be sigmaLin .* 10.^(resid/10) (= +resid dB).
+        % The former 10.^(resid) applied dB residuals as log10 - 10x too
+        % strong - and silently distorted every surrogate prediction and
+        % every EA stealth fitness evaluation since the first surrogate.
+        sigmaLin(:, k) = sigmaLin(:, k) .* 10.^(resid / 10);
         applied = true;
+        % Permanent unit-truth assertion: the returned dB must equal
+        % baseline dB + applied residual dB to 1e-6 (multiplicative in
+        % linear space is additive in dB).  sigmaDb still holds the
+        % analytic baseline in dB at this point (it is recomputed after
+        % the loop).
+        if isfield(mdl, 'residualRange') && size(mdl.residualRange, 1) >= j
+            assert(max(abs(10 * log10(max(sigmaLin(:, k), 1e-300)) ...
+                - (sigmaDb(:, k) + resid))) < 1e-6, ...
+                'uav:rcs:unitTruth', ...
+                'RCS prediction violated the dB unit-truth identity at aspect %.1f deg', angles(k));
+        end
     end
     if applied
         mdl.source = ['Hertzon-calibrated surrogate (' mdl.source ')'];
