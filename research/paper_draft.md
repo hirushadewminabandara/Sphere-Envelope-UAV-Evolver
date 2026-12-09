@@ -23,9 +23,9 @@ Wilcoxon rank-sum, p = 1.6e-08 and 7.8e-11 respectively). However, the seeded GA
 significantly underperforms its unseeded counterpart (p = 7.1e-04, Cliff's δ = −0.51),
 replicating in aircraft geometry design the pure-initialization-hinders-search pathology
 reported for human-design seeding in evolutionary robot co-design (EvoRobogami, GECCO 2022).
-A pre-registered decision rule with three branches did not anticipate this fourth outcome —
-evolution beats history, but history as an initial population hurts — and we report it as a
-limitation of the pre-registration. A Plausibility Check further shows that the winning
+A pre-registered decision rule with three branches landed on NO via its "loses to (b)"
+clause — on a combination the plan treated as equivalent to other NO cases when it deserved
+separate reporting as a limitation of the pre-registration. A Plausibility Check further shows that the winning
 designs exploit a monotonic shell-thickness axis in the analytical fitness model, inflating
 the absolute margin over the historical baseline; we disclose this as a cautionary finding
 for analytical-model-as-fitness pipelines. The static-historical-baseline framing, to our
@@ -56,10 +56,11 @@ Our experimental design has four arms: a GA seeded with exactly the 100 historic
 blueprints (zero random individuals), an unseeded GA, uniform random search, and the static
 historical baseline (§4). Because the seeded GA's initial population contains the static
 baseline by construction, the comparison directly measures evolution's marginal value over
-the best starting design (§3). The study yields three findings, previewed here and stated
-separately in §4: both GA forms beat history by ~7× (Finding 1); historical seeding actively
-hurts relative to random initialisation (Finding 2); and the winning designs exploit a
-monotonic axis in the analytical model (Finding 3, §4.2).
+the best starting design (§3). The study yields two experimental findings and one disclosure,
+previewed here and stated separately in §4: both GA forms beat history by ~7× (Finding 1);
+historical seeding actively hurts relative to random initialisation (Finding 2); and a
+Plausibility Check of the winning designs (§4.2) discloses that they exploit a monotonic axis
+in the analytical model.
 
 ## 2. Related Work (~0.7 pages)
 
@@ -68,39 +69,33 @@ monotonic axis in the analytical model (Finding 3, §4.2).
 (1996) formalised the trade-off across industrial problems: mean solution quality and
 convergence speed improved as initial populations were clustered around known-good seeds, but
 the quality of the *best* solution found over repeated runs often deteriorated — in their
-pipe-sizing problem the very best networks were found only from random populations
-[citation verification needed: AISB '96, Springer LNCS]. Case-based seeding from design
-databanks industrialised the idea: a case-retrieval study seeded GAs from prior solutions and
-reported a persistent head start on TSP and job-shop scheduling (IJCIA 2001) [citation
-verification needed]; a case-based-reasoning front-end for gas-turbine rotor discs
-initialised GA island populations from the closest databank matches and produced discs 5.0%
-lighter on average than random initialisation, alongside comparisons against SQP and
-pattern-search solvers (ASME GT2010) [citation verification needed]; and a neural case-based
-design module supplied initial populations and starting points for oscillating-conveyor
-design (ASME ESDA 2006) [citation verification needed]. These works seed *part* of the
-population from *analogous* problems; none seeds the entire population from same-domain
-historical artefacts, and none pairs the seeded GA with a static evaluation of the seed
-panel itself.
+pipe-sizing problem the very best networks were found only from random populations. Case-based
+seeding from design databanks industrialised the idea: Oman and Cunningham (2001) seeded GAs
+from prior solutions and reported a persistent head start on travelling-salesman problems
+(and a null result on job-shop scheduling, where parent-offspring fitness correlation was
+weak), while Dominique and Trépanier (2010) initialised GA island populations from the
+closest databank matches for gas-turbine rotor discs and produced discs 5.0% lighter on
+average than random initialisation, alongside comparisons against SQP, pattern-search and
+commercial solvers. These works seed *part* of the population from *analogous* problems; none
+seeds the entire population from same-domain historical artefacts, and none pairs the seeded
+GA with a static evaluation of the seed panel itself.
 
 **Human/historical designs in EA populations.** The closest precedent to our design is
-EvoRobogami: Co-designing with Humans in Evolutionary Robotics Experiments (GECCO 2022),
-which injected human-designed robots into EA initial populations and found that
-**pure-human initialisation can hinder search**, with a random-plus-human mixture
-outperforming either extreme (DOI: 10.1145/3512290.3528867; arXiv:2205.08086). Our study
-differs in scale (100 historical aircraft rather than a small human-design set), in the
-presence of a formal static-historical baseline arm, and in domain. To our knowledge the
-seeding-hurts finding has not previously been replicated outside robotics (§4, Finding 2)
-[citation verification needed: systematic check pending — see the §12 keyword list in the
-project plan].
+EvoRobogami: Co-designing with Humans in Evolutionary Robotics Experiments (Huang, Wu,
+Howard and Sung, 2022), which injected human-designed robots into EA initial populations and
+found that **pure-human initialisation can hinder search**, with a random-plus-human mixture
+outperforming either extreme (DOI: 10.1145/3512290.3528867). Our study differs in scale (100
+historical aircraft rather than a small human-design set), in the presence of a formal
+static-historical baseline arm, and in domain. To our knowledge the seeding-hurts finding has
+not previously been replicated outside robotics (§4, Finding 2).
 
 **Aircraft and UAV evolutionary design.** Evolutionary optimisation is well represented in
-aircraft conceptual design: recent differential-evolution pipelines select rational
-parameters for aircraft-type UAVs at the initial design stages against numerical
-aerodynamic models (Drones, 2024; related 2024 MDO work on large aircraft-type UAVs)
-[citation verification needed for both], and multi-disciplinary EA surveys document three
-decades of the pattern (2023) [citation verification needed]. These studies compare
-algorithms against each other or against gradient/random baselines; the historical record
-enters, when at all, as a sanity check on realism rather than as a formal comparison arm.
+aircraft conceptual design: Lukyanov, Hoang, Kurkin and Quijada-Pioquinto (2024) select
+rational parameters for aircraft-type UAVs at the initial design stages with a differential-
+evolution algorithm over numerical aerodynamic models, validating against two existing
+heavy-class UAVs. Such studies compare algorithms against each other or against
+gradient/random baselines; the historical record enters, when at all, as a sanity check on
+realism rather than as a formal comparison arm.
 
 **What the search did not find.** No precedent was found for treating the best of a panel of
 historically-realized aircraft as a formal static baseline against which an optimiser is
@@ -169,13 +164,15 @@ setting tested (70/10/20, 50/10/40, 90/5/5; Table 2), with the best overall conf
 being unseeded at 50/10/40 (4.133 ± 0.081). A diversity check does **not** support the
 simplest mechanism: mean normalised population diversity at generations 100/500/1000 is
 0.019/0.013/0.013 for the seeded arm against 0.013/0.013/0.013 for the unseeded arm (30-seed
-means; per-seed `trace.csv`) — the seeded arm is nominally *more* diverse by generation 100.
+means; diversity = mean per-gene RMS distance from the population centroid in gene space
+normalized to [0, 1] per gene, divided by √13 — range [0, ~0.5]; per-seed `trace.csv`) — the
+seeded arm is nominally *more* diverse by generation 100.
 The deficit is therefore consistent with early basin selection — the historical blueprints
 cluster in a region of gene space from which the GA converges to a worse optimum — rather
 than with measured diversity collapse; our design does not isolate diversity as the causal
 mechanism.
 
-**Finding 3 — integrity context (post-hoc RCS validation).** One full-wave Hertzon
+**Integrity context — post-hoc RCS validation.** One full-wave Hertzon
 validation per arm winner at 0/45/90°: the seeded-GA winner reads 6.88/6.62/6.91 dBsm
 (3/3 mesh-converged; surrogate errors −2.90/−4.42/+1.30 dB with the corrected application)
 (`results/posthoc_validation_seeded_ga.json`). Remaining arm winners: **[TBD — background
@@ -225,11 +222,13 @@ seeding produced a medium-to-large negative effect (Cliff's δ = −0.51, p = 7.
 trade-off the seeding literature has documented since Surry and Radcliffe (1996) — whose
 inoculation experiments already showed best-solution quality can deteriorate as initial
 populations become less random — and which EvoRobogami demonstrated for human-design seeding
-in robot co-design. Notably, our diversity traces do not show the naive mechanism (§4,
-Finding 2): the harm operates through where the search starts, not through a measured
-diversity collapse. The practical implication for design practitioners is that historical
-designs belong in the **evaluation set** — as baselines that bound claims — rather than as
-the entire starting population.
+in robot co-design. Notably, our diversity traces do not support the naive mechanism — the
+seeded arm is nominally more diverse by generation 100 and equal thereafter (§4, Finding 2),
+so the fitness deficit is not explained by diversity collapse. The specific mechanism —
+whether early convergence to a worse basin in gene space, a stale-gene exploitation pattern,
+or something else — remains to be isolated by future work. The practical implication for
+design practitioners is that historical designs belong in the **evaluation set** — as
+baselines that bound claims — rather than as the entire starting population.
 
 **Limitations.** Results are relative to one analytical model and one mission profile; the
 thickness-axis exploit (§4.2) means absolute margins over history are partly model artifacts;
@@ -250,29 +249,48 @@ to random initialisation (p = 7.1e-04), replicating EvoRobogami outside robotics
 winning designs exploited a monotonic shell-thickness axis in the analytical model. History
 belongs in the comparison, not the population.
 
-## References (Harvard, alphabetical — verification pending where marked)
+## References (Harvard, alphabetical — all 9 entries verified against publisher/DOI sources)
 
-- Bentley, P.J. (1999) *Evolutionary Design by Computers*. San Francisco: Morgan Kaufmann.
-  [citation verification needed]
-- Coello Coello, C.A. (2000s) evolutionary multi-objective design surveys. [citation
-  verification needed — specific survey to be selected]
+- Bentley, P.J. (ed.) (1999) *Evolutionary Design by Computers*. San Francisco: Morgan
+  Kaufmann. ISBN 1-55860-605-X. [verified: Elsevier/AbeBooks listing]
 - Deb, K., Pratap, A., Agarwal, S. and Meyarivan, T. (2002) 'A fast and elitist multiobjective
   genetic algorithm: NSGA-II', *IEEE Transactions on Evolutionary Computation*, 6(2),
-  pp. 182-197. [citation verification needed]
-- EvoRobogami authors (2022) 'EvoRobogami: Co-designing with Humans in Evolutionary Robotics
-  Experiments', *Proceedings of GECCO 2022*. DOI: 10.1145/3512290.3528867; arXiv:2205.08086.
-  [author names to be filled from the ACM page]
+  pp. 182-197. doi: 10.1109/4235.996017. [verified: IEEE Xplore document 996017]
+- Dominique, S. and Trépanier, J.-Y. (2010) 'Optimization of a Gas Turbine Engine Rotor Disc
+  Using Case-Based Reasoning and the GATE Genetic Algorithm', in *Proceedings of ASME Turbo
+  Expo 2010: Power for Land, Sea and Air*, Glasgow, UK, 14-18 June. New York: ASME, pp. 875-887.
+  doi: 10.1115/GT2010-23011. [verified: ASME Digital Collection]
 - Forrester, A.I.J. and Keane, A.J. (2009) 'Recent advances in surrogate-based optimization',
-  *Progress in Aerospace Sciences*, 45(1-3), pp. 50-79. [citation verification needed]
-- Surry, P.D. and Radcliffe, N.J. (1996) 'Inoculation to Initialise Evolutionary Search', in
-  *Evolutionary Computing: AISB Workshop*. Berlin: Springer LNCS.
-  [citation verification needed]
+  *Progress in Aerospace Sciences*, 45(1-3), pp. 50-79. doi: 10.1016/j.paerosci.2008.11.001.
+  [verified: ScienceDirect/ADS]
+- Huang, Z., Wu, Q., Howard, D. and Sung, C. (2022) 'EvoRobogami: Co-designing with Humans in
+  Evolutionary Robotics Experiments', in *Proceedings of the Genetic and Evolutionary
+  Computation Conference (GECCO '22)*. New York: ACM. doi: 10.1145/3512290.3528867.
+  [verified: ACM DL author list]
+- Lukyanov, O., Hoang, V.H., Kurkin, E. and Quijada-Pioquinto, J.G. (2024) 'Atmospheric
+  Aircraft Conceptual Design Based on Multidisciplinary Optimization with Differential
+  Evolution Algorithm and Neural Networks', *Drones*, 8(8), 388. doi: 10.3390/drones8080388.
+  [verified: MDPI]
+- Oman, S. and Cunningham, P. (2001) 'Using Case Retrieval to Seed Genetic Algorithms',
+  *International Journal of Computational Intelligence and Applications*, 1(1), pp. 71-82.
+  doi: 10.1142/S1469026801000056. [verified: World Scientific]
 - Sóbester, A. and Forrester, A.I.J. (2014) *Aircraft Aerodynamic Design: Geometry and
-  Optimization*. Chichester: Wiley. [citation verification needed]
+  Optimization*. Chichester: Wiley. ISBN 978-0-470-66257-1. doi: 10.1002/9781118534748.
+  [verified: Wiley Online Library]
+- Surry, P.D. and Radcliffe, N.J. (1996) 'Inoculation to Initialise Evolutionary Search', in
+  Fogarty, T.C. (ed.) *Evolutionary Computing: AISB Workshop, Brighton, UK, 1-2 April 1996,
+  Selected Papers*. Lecture Notes in Computer Science, vol. 1143. Berlin: Springer,
+  pp. 269-285. doi: 10.1007/BFb0032789. [verified: Springer Nature Link + dblp]
+
+*Removed during verification (could not be fully verified: authors or venue):* Coello Coello
+survey (no specific survey selected/verified); a 2023 "thirty years of design optimization"
+survey chapter (authors unverified); the ASME ESDA 2006 case-based design paper (authors
+unverified after two searches). Per the no-fabrication rule these are removed rather than
+filled.
 
 ## Artefact mapping (per plan §7)
 
 Fig 1 (render) → supplementary; Fig 2 convergence curves; ~~Fig 3~~ → supplementary; Fig 4
 two-panel money plot; Fig 5 thickness-exploit sweep; Table 1 statistics; Table 2 ablations;
-post-hoc RCS → prose (§4 Finding 3); Execution Notes → §4.1. Figures are placeholders pending
+post-hoc RCS → prose (§4 integrity context); Execution Notes → §4.1. Figures are placeholders pending
 generation; no PDF assembly, no anonymisation, no KDU formatting in this pass.
