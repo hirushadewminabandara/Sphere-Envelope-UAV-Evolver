@@ -96,6 +96,14 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Can it produce a false converged:true? No. The guard only EXCLUDES results from the cached-check and the baseline merge; it never sets or alters the converged flag. The residual risk runs the other way: a solve can be numerically converged on a degenerate field (zero-volume tets) and report converged:true with a clamped sigma - the noise-floor guard catches exactly that case by value. Both signals (flag AND magnitude) are recorded per solve.
 - 15 garbage results were excluded this way (3 aircraft x 5 angles); all 15 re-solved clean after the mesh rebuilds.
 
+## C-25 | 2026-12-09 | Drafting gates applied + paper skeleton produced
+
+- **Plan updates (reviewer Constraints 1-3):** Fig 3 (box plot) → supplementary (redundant with Fig 4b); discussion 0.3 → 0.5 pages; Execution Notes subsection added to the artefact map (~0.25 pages, four disclosures); revised estimate ~5.65 pages (0.35 headroom); manuscript contribution-paragraph target (~100 words) written into §7.
+- **`research/paper_draft.md`:** full skeleton (Abstract ≤250 words, 1-6 + Execution Notes + Model Exploit subsections, Harvard references), every number traced to `results/` or `research/` files, unverified citations marked [citation verification needed], EvoRobogami cited with its DOI (10.1145/3512290.3528867) pending author-name fill. Seeded-GA post-hoc RCS values real (6.88/6.62/6.91 dBsm, 3/3 converged, errors −2.90/−4.42/+1.30 dB); the other three arms [TBD] pending the background job. NO branch and fourth-branch limitation stated plainly.
+- **Post-hoc Hertzon validation:** 1 of 4 winners landed (seeded_ga); unseeded/random/static in progress (RAM pre-flight waits). Numbers append to `results/posthoc_validation_*.json` on completion and fill the [TBD] slots at final review.
+- Hashes: `research/paper_plan_rq1.md` before `2325e0d1390f64c6` → after `902aceaf4627b48c`; backup `audit/backups/rq1_draft_gates/`.
+- HARD STOP scope honored: no final figures, no PDF, no anonymisation, no KDU contact, no archive upload.
+
 ## C-24 | 2026-12-09 | Corrected paper frame applied to the RQ1 plan ("When History Hinders")
 
 - **§1:** title + two-sentence claim replaced verbatim per review — the three findings (both GAs beat history ~7×; seeding actively hurts, p = 7.1e-4, δ = −0.51, EvoRobogami replication in a new domain; the shell-thickness model exploit) and the MIXED-verdict caveat carried in the claim itself.
