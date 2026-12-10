@@ -3,7 +3,7 @@ a Static Historical Baseline
 NRHD Bandara1# 
 1 Department of Biosystems Technology, Faculty of Technology, General Sir John Kotelawala Defence University, Sri 
 Lanka 
-#<[CORRESPONDING AUTHOR EMAIL]> 
+#<43-ict-0042@kdu.ac.lk> 
 Abstract— We ask a question that evolutionary-design studies rarely pose concretely: does an evolutionary 
 algorithm outperform the best of 100 historically-realized aircraft designs when all are scored by the same mission 
 fitness? We seed a real-coded genetic algorithm for sphere-envelope UAV geometry with 100 historical aircraft 
@@ -323,12 +323,26 @@ designs exploited a monotonic shell-thickness axis in
 the analytical model. History belongs in the comparison, 
 not the population. 
 ACKNOWLEDGEMENT 
-[ACKNOWLEDGEMENT - 1-3 sentences; no persons by 
-post/position per the KDU template] 
+The author thanks the Department of Biosystems 
+Technology, Faculty of Technology, General Sir John 
+Kotelawala 
+Defence 
+University, 
+for 
+institutional 
+support and access to the computational resources 
+used in this study. The open-source software tools that 
+supported this work are gratefully acknowledged. 
 AUTHOR BIOGRAPHY 
 NRHD Bandara 
 [PHOTO - colour bust headshot, ~1.2 cm wide] 
-[BIO - 50-75 words] 
+NRHD Bandara is a researcher in the Department of Biosystems 
+Technology, Faculty of Technology, General Sir John Kotelawala 
+Defence University, Sri Lanka. His research focuses on 
+evolutionary computation and its application to aerospace 
+design, particularly aircraft geometry optimization using 
+nature-inspired algorithms. He is interested in evaluating 
+evolutionary methods against historical engineering baselines. 
 REFERENCES 
 Bentley PJ, ed. (1999) Evolutionary Design by Computers, San 
 Francisco: Morgan Kaufmann. 

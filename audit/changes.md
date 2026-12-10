@@ -96,6 +96,15 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Can it produce a false converged:true? No. The guard only EXCLUDES results from the cached-check and the baseline merge; it never sets or alters the converged flag. The residual risk runs the other way: a solve can be numerically converged on a degenerate field (zero-volume tets) and report converged:true with a clamped sigma - the noise-floor guard catches exactly that case by value. Both signals (flag AND magnitude) are recorded per solve.
 - 15 garbage results were excluded this way (3 aircraft x 5 angles); all 15 re-solved clean after the mesh rebuilds.
 
+## C-36 | 2026-12-10 | Final placeholder fill: email (43-ict-0042@kdu.ac.lk), acknowledgement, bio; photo left for human
+
+- **Filled (in-place .docx run edits, each exactly once):** email → `#<43-ict-0042@kdu.ac.lk>` (no space after #, angle brackets preserved); ACKNOWLEDGEMENT → the reviewer's exact 2-sentence text (no persons by post/position); AUTHOR BIOGRAPHY bio → the reviewer's exact text, **52 words** (reviewer estimated 56; actual count 52 — within the 50-75 target, no halt).
+- **Photo:** `research/assets/author_photo.jpg` does NOT exist → Part 2 path (b): the `[PHOTO - colour bust headshot, ~1.2 cm wide]` placeholder remains in place (page 5, AUTHOR BIOGRAPHY, between the name and the bio). No image fabricated. **Single remaining human-fill item.**
+- **Verification (final PDF):** placeholder scan = **exactly 1 match (the PHOTO placeholder)**, all other placeholder strings 0; email renders once in the `#<...>` form; acknowledgement and bio each render once; 6 pages; abstract-end y=391 pt (unchanged); body 4.99/6 (+0.18 vs 4.81 — within the 0.2-page shift tolerance); headroom 1.01. Pages 1 and 5 rasterized (`verify_p1.png`, `verify_p5.png`) and visually verified: email line clean under the affiliation; acknowledgement and bio read as continuous prose; photo placeholder visible between name and bio.
+- Artefacts: docx re-saved in place (backup at `audit/backups/rq1_final_fill/`, pre-fill hash `ecefcbb86fa5`), PDF re-exported, `pdf_text.txt` regenerated.
+- **Final status: paper is ready for CMT submission except photo insertion** (human inserts `research/assets/author_photo.jpg` at the marked spot in Word, then re-exports).
+- HARD STOP: no CMT submission, no KDU contact, no archive upload — the human handles submission when the 2027 call opens.
+
 ## C-35 | 2026-12-10 | Math-markup re-verification — reviewer's extract could not be reproduced; belt-and-braces rebuild
 
 - **Part 1 grep (run exactly as specified, three layers):** PDF text layer **$ = 0, \ = 0** (22,332 chars); `.md` source **$ = 0, \ = 0**; .docx text **$ = 0, \ = 0**. Every listed pattern (`$p = `, `$\delta`, `$\sqrt`, `$\chi`, `$U = `, `$\pm`, `$\times`, `\text{`, `\mathrm{`, `\mathbf{`, `$^{`, `\#`) = **0 matches in all three layers**. The reviewer's "15+ literal $...$ instances in the rendered PDF" could not be reproduced from any artifact on disk.
