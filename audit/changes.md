@@ -96,6 +96,15 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Can it produce a false converged:true? No. The guard only EXCLUDES results from the cached-check and the baseline merge; it never sets or alters the converged flag. The residual risk runs the other way: a solve can be numerically converged on a degenerate field (zero-volume tets) and report converged:true with a clamped sigma - the noise-floor guard catches exactly that case by value. Both signals (flag AND magnitude) are recorded per solve.
 - 15 garbage results were excluded this way (3 aircraft x 5 angles); all 15 re-solved clean after the mesh rebuilds.
 
+## C-35 | 2026-12-10 | Math-markup re-verification — reviewer's extract could not be reproduced; belt-and-braces rebuild
+
+- **Part 1 grep (run exactly as specified, three layers):** PDF text layer **$ = 0, \ = 0** (22,332 chars); `.md` source **$ = 0, \ = 0**; .docx text **$ = 0, \ = 0**. Every listed pattern (`$p = `, `$\delta`, `$\sqrt`, `$\chi`, `$U = `, `$\pm`, `$\times`, `\text{`, `\mathrm{`, `\mathbf{`, `$^{`, `\#`) = **0 matches in all three layers**. The reviewer's "15+ literal $...$ instances in the rendered PDF" could not be reproduced from any artifact on disk.
+- **The reviewer's content strings all EXIST with correct Unicode rendering:** W+ = 0 (×2), U = 679.0, z = +3.39, 4.133 ± 0.081, 50 µm, 5.3 × 2.2 × 5.7, p ≈ 3.5e-14, χ²(3) = 78.1, δ = −0.51 (×2), 4.366 ± 0.305, √13 (×2), §III (×11), §4 (0). Hypothesis for the discrepancy: the extract was taken from a different artifact version or a markdown-viewer rendering of `research/paper_draft.md` rather than the PDF.
+- **Belt-and-braces rebuild anyway** (per the reviewer's process): fresh python-docx build from the clean .md into the KDU template + fresh Word COM export; docx hash changed `7fcddb85bd04` → `ecefcbb86fa5` (deterministic build, cosmetic XML differences), pdf `919bff20220c`. Draft unchanged at `ebe383ad76862962` — **no source change was needed because no defect existed**.
+- **Post-rebuild verification:** 0 `$` / 0 `\`; 0 old-scheme refs; 100% Cambria spans (19,044/2,097/744/10); 6 pages; body 4.81/6 (headroom 1.19, unchanged); 6 PNGs re-rasterized; pages 1, 3, 5 vision-checked (abstract math clean, author ¹#, `#<[...]>` no-space, √13/±/χ² Unicode, §III refs, Hertzon spelling, Fig 5 caption, author-biography placeholders).
+- **Per-page table: all pass** (details in the pass reply).
+- HARD STOP: placeholders (email/ack/bio/photo at `research/assets/author_photo.jpg`) belong to the human; no CMT submission, no KDU contact, no archive upload.
+
 ## C-34 | 2026-12-10 | Math-markup verification + section-ref scheme remap + email spacing
 
 - **Part 1 verdict: (a) — math rendered correctly, no fix needed.** PDF text layer: **0 literal `$`, 0 backslashes** (PyMuPDF full-text census); the .md source itself contains **0 `$` characters** (the draft was authored in Unicode: δ, ±, ×, √, χ² — never LaTeX). The reviewer's math-markup extract matches neither the .docx nor the .md; Part 2 skipped per the pass rules.
