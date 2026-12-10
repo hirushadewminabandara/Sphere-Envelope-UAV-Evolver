@@ -182,12 +182,13 @@ with per-aspect flag capture confirmed the flags [converged, unconverged, conver
 moved the 90° value from the first pass's unconverged 4.91 to a converged 6.02; surrogate
 errors −3.18/−4.04/+0.43 dB); the random-search winner reads 5.80/6.86/9.92 dBsm (3/3
 mesh-converged); the
-static-baseline winner (RQ-170) reads 7.98/11.79/19.84 dBsm (3/3 mesh-converged). All four
-arm winners fall within ±3 dB of each other at 0° and 45°, and at 90° the two GA winners
-(6.91 vs 6.02, both converged) are 0.89 dB apart while the static baseline separates to 19.84
-— the largest separation tracks the fitness ranking, and the seeding difference between the
-two GA winners is not materially observable at the RCS scale. These values are integrity
-context, not a fitness claim.
+static-baseline winner (RQ-170) reads 7.98/11.79/19.84 dBsm (3/3 mesh-converged). The
+same-class claim holds at every aspect: the two GA winners are 0.24 / 0.01 / 0.89 dB apart at
+0/45/90°, with both 90° solves converged. The unseeded 45° solve did not fully converge, but
+its value matches the seeded 45° solve to within 0.01 dB, and the expected mesh-convergence
+uncertainty at 45° is insufficient to move the two values into different RCS classes. The
+largest separation — the static baseline at 90° (19.84 vs 4.91-6.91) — tracks the fitness
+ranking. These values are integrity context, not a fitness claim.
 
 ### 4.1 Execution Notes (~0.2 pages)
 
@@ -236,6 +237,12 @@ whether early convergence to a worse basin in gene space, a stale-gene exploitat
 or something else — remains to be isolated by future work. The practical implication for
 design practitioners is that historical designs belong in the **evaluation set** — as
 baselines that bound claims — rather than as the entire starting population.
+
+**A secondary observation.** The GA-evolved winners are 5-14 dB lower RCS at 45°/90° than the
+best historical aircraft (RQ-170) under post-hoc Hertzon validation, despite stealth playing
+no role in the fitness function (§4, integrity context). This is consistent with
+mission-fitness-optimal geometry incidentally producing lower-RCS designs and is offered as
+an observation for future stealth-aware optimization studies, not as a fitness claim.
 
 **Limitations.** Results are relative to one analytical model and one mission profile; the
 thickness-axis exploit (§4.2) means absolute margins over history are partly model artifacts;

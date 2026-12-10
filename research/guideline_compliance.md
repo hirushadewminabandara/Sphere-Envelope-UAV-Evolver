@@ -34,3 +34,7 @@ Every requirement from `research/guideline_summary.md` mapped to the artefact th
 | 28 | Re-verify 2027 rules when the call publishes | summary sections 1, 8, 10 | This file + gate report GUIDELINE-MISSING caveat (not triggered, three caveats carried) | 2 | LIVE (flagged) |
 
 Compliance verdict at Phase 0: **no blocked requirements**; 16 PLANNED, 8 HUMAN, 1 LIVE flag, 3 PARTIAL caveats (review rubric provenance, double-blind provenance, 2027 dates unknown).
+
+## Reconciliation (2026-12-10, C-31)
+
+Local guideline folder verified as `E:\project 1\Research Pepar Guied line` (5 PDFs listed and re-read; the Phase 0 record cited a wrong path but the same files). All binding rules re-confirmed unchanged (see guideline_summary.md section 11). Compliance deltas: none - the draft already complies (Cambria figures, 243-word abstract, 5 keywords, 9 verified Harvard references alphabetical, ~4.5 pp estimate vs the 6-page limit). The KDU full-paper format is signed (not double-blind): the final PDF pass must include author/affiliation placeholders and the author-biography section rather than anonymising. Submission artefact: MS Word .docx from the irc.kdu.ac.lk/2026 template.

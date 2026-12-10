@@ -29,6 +29,13 @@ coincides with the analytical model's own hoop-stress minimum at this radius: th
 under-penalises thin shells and the GA exploits it. Sweep values from
 `research/plausibility_check.md`.
 
+**Fig 7** (`fig7_rcs_comparison.png/.pdf`) — Post-hoc Hertzon RCS validation of the four arm
+winners (0/45/90°, all mesh-converged except the unseeded 45° solve, disclosed in §4). The
+evolved GA winners are 5-14 dB lower than the best historical aircraft (RQ-170) at 45°/90°
+(45°: 11.79 vs 6.62/6.63; 90°: 19.84 vs 6.91/6.02), despite stealth not being part of the
+fitness function — an observation for future stealth-aware optimization studies, not a
+fitness claim. Source: `results/posthoc_validation_*.json`.
+
 **Fig 6** (`fig6_diversity.png/.pdf`, optional) — Population diversity (mean per-gene RMS
 distance from the population centroid in gene space normalised to [0, 1] per gene, divided by
 √13; range [0, ~0.5]), 30-seed mean ± 95% CI, seeded vs unseeded GA. The seeded arm starts
