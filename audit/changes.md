@@ -96,6 +96,16 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Can it produce a false converged:true? No. The guard only EXCLUDES results from the cached-check and the baseline merge; it never sets or alters the converged flag. The residual risk runs the other way: a solve can be numerically converged on a degenerate field (zero-volume tets) and report converged:true with a clamped sigma - the noise-floor guard catches exactly that case by value. Both signals (flag AND magnitude) are recorded per solve.
 - 15 garbage results were excluded this way (3 aircraft x 5 angles); all 15 re-solved clean after the mesh rebuilds.
 
+## C-33 | 2026-12-10 | Inline DOI stripped + page math verified + photo insertion path
+
+- **Fix 1 (PART 1):** the inline `(DOI: 10.1145/3512290.3528867)` removed from the §A Related-Work EvoRobogami sentence (draft `59156651b27f6db1` → `3fe8c97db5c4d078`). The reviewer's quoted sentence differed slightly from the actual text (no arXiv link present; the parenthetical was DOI-only) — removed per the instruction's intent, sentence reads cleanly. **Remnant scan: none found** — no other inline DOIs/URLs/arXiv refs in the body (regex scan: doi/arXiv/http/www before ACKNOWLEDGEMENT).
+- **In-place .docx edit** (no rebuild): run-level replacement; first pass left an orphaned-space artifact ("extreme . Our") because the parenthetical was followed by '.' not ' ' — caught by the normalized-text check and fixed surgically ("extreme. Our"). Lesson recorded: the skill's normalize-whitespace rule applies to artifact detection too.
+- **Page math (PART 2, PyMuPDF geometry):** abstract block ends at y=391 pt on page 1 → 0.54 page of body on p.1; pages 2-5 full (4.0); page 6 content ends at y=254 → 0.27. **Body total ≈ 4.81 pages of the 6-page limit; headroom ≈ 1.19 pages.** No trimming needed.
+- **Re-export + verify:** 6 pages (unchanged); 100% Cambria spans (Cambria 19,022 / Italic 2,097 / Bold 743 / BoldItalic 10); DOI + arXiv absent; no double-spaces; sentence intact. Page 1 + Related-Work page (p.2) rasterized at 150 DPI and visually verified.
+- **Photo insertion path (PART 4):** human places the headshot at `research/assets/author_photo.jpg` (colour bust, ~3:4 or 1:1, JPG/PNG; renders at ~1.2 cm width). Insertion point: AUTHOR BIOGRAPHY section, above the bio text (single-author KDU layout: name, photo, bio — matches the template's author-biography section order).
+- Artefacts: docx `86b5dd9d1503`, pdf `26455be9fee5`, `related_work_page2.png` `88d8b1642569`; backup `audit/backups/rq1_doi_strip/`.
+- HARD STOP: placeholders belong to the human; no CMT submission, no KDU contact, no archive upload.
+
 ## C-32 | 2026-12-10 | .docx/.pdf production pass — KDU template build, author block, KDU references
 
 - **Build path: official template download succeeded** — `https://irc.kdu.ac.lk/2026/guidelines-submission.php` → `docs/Full-Paper-Template-KDU-IRC-2026.docx` (220,976 B) downloaded to `research/submission/`; content inserted into the template's own styles (IEEE Title/Author/Heading/Paragraph/Reference Item). No fallback needed.

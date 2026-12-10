@@ -84,7 +84,7 @@ GA with a static evaluation of the seed panel itself.
 EvoRobogami: Co-designing with Humans in Evolutionary Robotics Experiments (Huang, Wu,
 Howard and Sung, 2022), which injected human-designed robots into EA initial populations and
 found that **pure-human initialisation can hinder search**, with a random-plus-human mixture
-outperforming either extreme (DOI: 10.1145/3512290.3528867). Our study differs in scale (100
+outperforming either extreme. Our study differs in scale (100
 historical aircraft rather than a small human-design set), in the presence of a formal
 static-historical baseline arm, and in domain. To our knowledge the seeding-hurts finding has
 not previously been replicated outside robotics (§4, Finding 2).
