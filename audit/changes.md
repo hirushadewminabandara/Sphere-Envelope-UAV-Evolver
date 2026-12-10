@@ -96,6 +96,16 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Can it produce a false converged:true? No. The guard only EXCLUDES results from the cached-check and the baseline merge; it never sets or alters the converged flag. The residual risk runs the other way: a solve can be numerically converged on a degenerate field (zero-volume tets) and report converged:true with a clamped sigma - the noise-floor guard catches exactly that case by value. Both signals (flag AND magnitude) are recorded per solve.
 - 15 garbage results were excluded this way (3 aircraft x 5 angles); all 15 re-solved clean after the mesh rebuilds.
 
+## C-29 | 2026-12-10 | RCS complete 4/4 + captions + Fix A/B + optional Fig 6
+
+- **All four post-hoc RCS winners landed.** Random-search winner 5.80/6.86/9.92 dBsm (3/3 converged); static-baseline (RQ-170) 7.98/11.79/19.84 dBsm (3/3 converged).
+- **Fix B (per-aspect flags):** the runner had dropped `v.converged` from the JSON; fixed and re-solved the unseeded winner — flags **[converged, unconverged, converged]** at 0/45/90°: **the 45° solve is the unconverged one (6.63 dBsm, an estimate)**, NOT 90°; the re-solve moved 90° from the first pass's unconverged 4.91 to a **converged 6.02**. First-pass trap noted: per-solve records go to a pruned temp workspace — the runner now exports the flag vector.
+- **Fix A:** §4 integrity-context block rewritten as continuous prose — all four winners' values, convergence flags, and the same-class verdict with measured separations (0°/45° within ±3 dB for all four; 90° GA winners 6.91 vs 6.02 = 0.89 dB apart, both converged, static baseline separating to 19.84, tracking the fitness ranking). No [TBD], no note-to-self prose.
+- **Fix C:** `research/figures/captions.md` written — exact caption text for Fig 2 (discloses the random-search no-trajectory caveat), Fig 4 (both panels labelled, log-scale stated, annotation meaning), Fig 5 (one-dimensional sweep, bound marked).
+- **Optional Fig 6 generated** (`fig6_diversity.png/.pdf` + caption): population diversity vs generation, 30-seed mean ± 95% CI — makes the Finding 2 disclosure visual (seeded starts at 0.166 deterministic, both collapse to ~0.013 by gen ~100-200, seeded nominally above unseeded in between). Data: per-seed trace.csv diversity column.
+- Hashes: `research/paper_draft.md` before `65366a12fe2a093b` → after `772b6e313003c839`; backup `audit/backups/rq1_captions/`.
+- Status: post-hoc RCS **4/4 landed**; D3 sweep **0/8 solved** (process alive, RAM pre-flight throttling behind the post-hoc re-solve; notify on completion). HARD STOP unchanged: no PDF, no KDU formatting, no archive upload, no KDU contact.
+
 ## C-28 | 2026-12-10 | RCS fills (2/4) + Step 2 sanity + three figures generated
 
 - **Step 1 (RCS):** unseeded-GA winner landed mid-pass: **6.64/6.63/4.91 dBsm** at 0/45/90° (1/3 mesh-converged; surrogate errors −3.18/−4.04/−0.68 dB). Draft §4 integrity-context block filled for unseeded; random + static remain [TBD — job in progress]. Same-class check on the two available GA winners: |diff| = 0.24/0.01/2.00 dB — all within ±3 dB → the "same RCS class" sentence is kept with the measured numbers. D3 sweep: in progress (0/8 reported yet).

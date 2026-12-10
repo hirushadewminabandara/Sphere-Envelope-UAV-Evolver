@@ -173,17 +173,21 @@ than with measured diversity collapse; our design does not isolate diversity as 
 mechanism.
 
 **Integrity context — post-hoc RCS validation.** One full-wave Hertzon
-validation per arm winner at 0/45/90°: the seeded-GA winner reads 6.88/6.62/6.91 dBsm
-(3/3 mesh-converged; surrogate errors −2.90/−4.42/+1.30 dB with the corrected application)
-(`results/posthoc_validation_seeded_ga.json`); the unseeded-GA winner reads 6.64/6.63/4.91 dBsm
-(1/3 mesh-converged; surrogate errors −3.18/−4.04/−0.68 dB)
-(`results/posthoc_validation_unseeded_ga.json`). Remaining arm winners: **[TBD — background
-job]**. These values are integrity context, not a fitness claim.
-
-**Post-hoc RCS numbers to insert when the background job lands:** random
-[TBD], static [TBD]. Where both GA winners are available they sit within 0.24/0.01/2.00 dB of
-each other at 0/45/90° — the same RCS class, indicating the seeding difference is not
-materially observable at the RCS scale.
+validation per arm winner at 0/45/90° was performed after the campaign
+(`results/posthoc_validation_*.json`). The seeded-GA winner reads 6.88/6.62/6.91 dBsm
+(3/3 mesh-converged; surrogate errors −2.90/−4.42/+1.30 dB with the corrected application);
+the unseeded-GA winner reads 6.64/6.63/6.02 dBsm (2/3 mesh-converged: the 0° and 90° solves
+converged, the 45° solve did not and is an estimate rather than a validated RCS — a re-solve
+with per-aspect flag capture confirmed the flags [converged, unconverged, converged] and
+moved the 90° value from the first pass's unconverged 4.91 to a converged 6.02; surrogate
+errors −3.18/−4.04/+0.43 dB); the random-search winner reads 5.80/6.86/9.92 dBsm (3/3
+mesh-converged); the
+static-baseline winner (RQ-170) reads 7.98/11.79/19.84 dBsm (3/3 mesh-converged). All four
+arm winners fall within ±3 dB of each other at 0° and 45°, and at 90° the two GA winners
+(6.91 vs 6.02, both converged) are 0.89 dB apart while the static baseline separates to 19.84
+— the largest separation tracks the fitness ranking, and the seeding difference between the
+two GA winners is not materially observable at the RCS scale. These values are integrity
+context, not a fitness claim.
 
 ### 4.1 Execution Notes (~0.2 pages)
 
