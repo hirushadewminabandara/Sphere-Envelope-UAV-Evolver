@@ -104,7 +104,7 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - **Fix C:** `research/figures/captions.md` written — exact caption text for Fig 2 (discloses the random-search no-trajectory caveat), Fig 4 (both panels labelled, log-scale stated, annotation meaning), Fig 5 (one-dimensional sweep, bound marked).
 - **Optional Fig 6 generated** (`fig6_diversity.png/.pdf` + caption): population diversity vs generation, 30-seed mean ± 95% CI — makes the Finding 2 disclosure visual (seeded starts at 0.166 deterministic, both collapse to ~0.013 by gen ~100-200, seeded nominally above unseeded in between). Data: per-seed trace.csv diversity column.
 - Hashes: `research/paper_draft.md` before `65366a12fe2a093b` → after `772b6e313003c839`; backup `audit/backups/rq1_captions/`.
-- Status: post-hoc RCS **4/4 landed**; D3 sweep **0/8 solved** (process alive, RAM pre-flight throttling behind the post-hoc re-solve; notify on completion). HARD STOP unchanged: no PDF, no KDU formatting, no archive upload, no KDU contact.
+- Status: post-hoc RCS **4/4 landed**; D3 sweep **0/10 solved — deterministic EMerge geometry-import failure** ("Could not create line" on the regenerated job STLs, ~20 s each). Diagnosis: meshes structurally valid (no NaN/degenerate edges), .hzn identical to the successful trio's, EMerge version unchanged, git shows no mesh changes — full analysis + next steps in `audit/d3_sweep_diagnosis.md` (PARTIAL item; does not block the paper). HARD STOP unchanged: no PDF, no KDU formatting, no archive upload, no KDU contact.
 
 ## C-28 | 2026-12-10 | RCS fills (2/4) + Step 2 sanity + three figures generated
 
