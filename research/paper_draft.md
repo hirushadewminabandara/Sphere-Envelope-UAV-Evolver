@@ -34,7 +34,7 @@ quantifiable.
 
 ---
 
-## 1. Introduction (~0.5 pages)
+## I. INTRODUCTION
 
 Evolutionary algorithms are routinely applied to engineering design problems, and their
 evaluations are almost always comparative: an EA is measured against another EA, against a
@@ -62,7 +62,7 @@ historical seeding actively hurts relative to random initialisation (Finding 2);
 Plausibility Check of the winning designs (§4.2) discloses that they exploit a monotonic axis
 in the analytical model.
 
-## 2. Related Work (~0.7 pages)
+### A. Related Work
 
 **Seeding and warm-starting.** Incorporating known-good solutions into initial populations —
 "inoculation" — is established practice in evolutionary computation. Surry and Radcliffe
@@ -105,7 +105,7 @@ and it is what makes the seeding-harm result (Finding 2) visible and quantifiabl
 **What we do not claim.** No stealth optimization, no surrogate-based fitness, no novel
 geometry representation. Results are model-relative and stated as such.
 
-## 3. Methods (~0.7 pages)
+## II. METHODOLOGY AND EXPERIMENTAL DESIGN
 
 **Genome and fitness.** Designs are encoded as 13 real-valued genes describing a
 sphere-envelope abstraction (base radius, shell thickness, three axial scales, node layout,
@@ -138,7 +138,7 @@ NO); its application to the data is reported in §4 with a disclosed fourth outc
 bound-value genes, and the fitness is probed along suspect axes to detect monotonic
 exploitation (`research/plausibility_check.md`).
 
-## 4. Results (~0.5 pages)
+## III. RESULTS
 
 All numbers come from `results/stats_summary.csv`, per-seed `results/<arm>/seed*/result.json`,
 and `research/phase3_results.md`. Lower fitness is better. n = 30 seeds per GA/random arm.
@@ -190,7 +190,7 @@ uncertainty at 45° is insufficient to move the two values into different RCS cl
 largest separation — the static baseline at 90° (19.84 vs 4.91-6.91) — tracks the fitness
 ranking. These values are integrity context, not a fitness claim.
 
-### 4.1 Execution Notes (~0.2 pages)
+### A. Execution Notes
 
 Four disclosures. First, the first campaign pass ran the unseeded arm *seeded* due to a
 configuration default (`uav_config` populates `seedGenomes` with all blueprints unless
@@ -204,7 +204,7 @@ anticipated three branches; the data landed in a fourth combination — the seed
 and (c) but loses to (b) — which the rule resolves to NO via its "loses to (b)" clause; this
 is reported as a limitation of the pre-registration, not a reframing.
 
-### 4.2 Model Exploit (~0.2 pages)
+### B. Model Exploit
 
 The winning envelope is physically plausible at first inspection: 5.3 × 2.2 × 5.7 m,
 fineness 1.49, ~60 kg gross class, with a genuine interior optimum in base radius (fitness
@@ -219,7 +219,9 @@ seeded-vs-unseeded comparison (Finding 2), since both arms reach the same bound.
 analytical-model-as-fitness pipelines: audit the winning designs for boundary exploitation
 before trusting absolute performance claims.
 
-## 5. Discussion (~0.4 pages)
+## IV. DISCUSSION AND CONCLUSION
+
+### A. Discussion
 
 **What the findings mean.** The static-historical baseline converts "our EA works" into a
 measurable claim about search versus engineering inheritance — and the answer is two-sided.
@@ -254,7 +256,7 @@ multi-mission replication to test whether seeding harm is mission-dependent; phy
 constrained thickness models (manufacturability floors above the hoop minimum) to remove the
 exploit; the panel-size ablation.
 
-## 6. Conclusion (~0.1 pages)
+### B. Conclusion
 
 We framed "does EA beat history?" as a concrete four-arm comparison with a pre-registered
 decision rule. Evolution beat the best of 100 historical aircraft 30/30 (p = 1.7e-06) and
@@ -263,44 +265,52 @@ to random initialisation (p = 7.1e-04), replicating EvoRobogami outside robotics
 winning designs exploited a monotonic shell-thickness axis in the analytical model. History
 belongs in the comparison, not the population.
 
-## References (Harvard, alphabetical — all 9 entries verified against publisher/DOI sources)
+## ACKNOWLEDGEMENT
 
-- Bentley, P.J. (ed.) (1999) *Evolutionary Design by Computers*. San Francisco: Morgan
-  Kaufmann. ISBN 1-55860-605-X. [verified: Elsevier/AbeBooks listing]
-- Deb, K., Pratap, A., Agarwal, S. and Meyarivan, T. (2002) 'A fast and elitist multiobjective
-  genetic algorithm: NSGA-II', *IEEE Transactions on Evolutionary Computation*, 6(2),
-  pp. 182-197. doi: 10.1109/4235.996017. [verified: IEEE Xplore document 996017]
-- Dominique, S. and Trépanier, J.-Y. (2010) 'Optimization of a Gas Turbine Engine Rotor Disc
-  Using Case-Based Reasoning and the GATE Genetic Algorithm', in *Proceedings of ASME Turbo
-  Expo 2010: Power for Land, Sea and Air*, Glasgow, UK, 14-18 June. New York: ASME, pp. 875-887.
-  doi: 10.1115/GT2010-23011. [verified: ASME Digital Collection]
-- Forrester, A.I.J. and Keane, A.J. (2009) 'Recent advances in surrogate-based optimization',
-  *Progress in Aerospace Sciences*, 45(1-3), pp. 50-79. doi: 10.1016/j.paerosci.2008.11.001.
-  [verified: ScienceDirect/ADS]
-- Huang, Z., Wu, Q., Howard, D. and Sung, C. (2022) 'EvoRobogami: Co-designing with Humans in
-  Evolutionary Robotics Experiments', in *Proceedings of the Genetic and Evolutionary
-  Computation Conference (GECCO '22)*. New York: ACM. doi: 10.1145/3512290.3528867.
-  [verified: ACM DL author list]
-- Lukyanov, O., Hoang, V.H., Kurkin, E. and Quijada-Pioquinto, J.G. (2024) 'Atmospheric
-  Aircraft Conceptual Design Based on Multidisciplinary Optimization with Differential
-  Evolution Algorithm and Neural Networks', *Drones*, 8(8), 388. doi: 10.3390/drones8080388.
-  [verified: MDPI]
-- Oman, S. and Cunningham, P. (2001) 'Using Case Retrieval to Seed Genetic Algorithms',
-  *International Journal of Computational Intelligence and Applications*, 1(1), pp. 71-82.
-  doi: 10.1142/S1469026801000056. [verified: World Scientific]
-- Sóbester, A. and Forrester, A.I.J. (2014) *Aircraft Aerodynamic Design: Geometry and
-  Optimization*. Chichester: Wiley. ISBN 978-0-470-66257-1. doi: 10.1002/9781118534748.
-  [verified: Wiley Online Library]
-- Surry, P.D. and Radcliffe, N.J. (1996) 'Inoculation to Initialise Evolutionary Search', in
-  Fogarty, T.C. (ed.) *Evolutionary Computing: AISB Workshop, Brighton, UK, 1-2 April 1996,
-  Selected Papers*. Lecture Notes in Computer Science, vol. 1143. Berlin: Springer,
-  pp. 269-285. doi: 10.1007/BFb0032789. [verified: Springer Nature Link + dblp]
+[ACKNOWLEDGEMENT - 1-3 sentences; no persons by post/position per the KDU template]
 
-*Removed during verification (could not be fully verified: authors or venue):* Coello Coello
-survey (no specific survey selected/verified); a 2023 "thirty years of design optimization"
-survey chapter (authors unverified); the ASME ESDA 2006 case-based design paper (authors
-unverified after two searches). Per the no-fabrication rule these are removed rather than
-filled.
+## AUTHOR BIOGRAPHY
+
+**NRHD Bandara**
+
+[PHOTO - colour bust headshot, ~1.2 cm wide]
+
+[BIO - 50-75 words]
+
+## REFERENCES
+
+Bentley PJ, ed. (1999) Evolutionary Design by Computers, San Francisco: Morgan Kaufmann.
+
+Deb K, Pratap A, Agarwal S, Meyarivan T (2002) A fast and elitist multiobjective genetic
+algorithm: NSGA-II, IEEE Trans Evol Comput, 6, 182-197.
+
+Dominique S, Trépanier JY (2010) Optimization of a gas turbine engine rotor disc using
+case-based reasoning and the GATE genetic algorithm, in Proc ASME Turbo Expo 2010, Glasgow,
+New York: ASME, 875-887.
+
+Forrester AJ, Keane AJ (2009) Recent advances in surrogate-based optimization,
+Prog Aerosp Sci, 45, 50-79.
+
+Huang Z, Wu Q, Howard D, Sung C (2022) EvoRobogami: co-designing with humans in evolutionary
+robotics experiments, in Proc Genet Evol Comput Conf (GECCO 22), New York: ACM.
+
+Lukyanov O, Hoang VH, Kurkin E, Quijada-Pioquinto JG (2024) Atmospheric aircraft conceptual
+design based on multidisciplinary optimization with differential evolution algorithm and
+neural networks, Drones, 8, 388.
+
+Oman S, Cunningham P (2001) Using case retrieval to seed genetic algorithms,
+Int J Comput Intell Appl, 1, 71-82.
+
+Sóbester A, Forrester AJ (2014) Aircraft Aerodynamic Design: Geometry and Optimization,
+Chichester: Wiley.
+
+Surry PD, Radcliffe NJ (1996) Inoculation to initialise evolutionary search, in Evolutionary
+Computing: AISB Workshop Brighton, LNCS 1143, Berlin: Springer, 269-285.
+
+(KDU Harvard style per the template example; DOIs/ISBNs/verification tags omitted from the
+submission format - verification provenance retained in audit/changes.md C-27. Removed during
+verification, not filled: Coello Coello survey; 2023 thirty-years survey chapter; ASME ESDA
+2006 case-based design paper.)
 
 ## Artefact mapping (per plan §7)
 
