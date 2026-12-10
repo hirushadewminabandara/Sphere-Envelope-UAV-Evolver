@@ -54,12 +54,12 @@ designs.
 
 Our experimental design has four arms: a GA seeded with exactly the 100 historical
 blueprints (zero random individuals), an unseeded GA, uniform random search, and the static
-historical baseline (§4). Because the seeded GA's initial population contains the static
+historical baseline (§III). Because the seeded GA's initial population contains the static
 baseline by construction, the comparison directly measures evolution's marginal value over
-the best starting design (§3). The study yields two experimental findings and one disclosure,
-previewed here and stated separately in §4: both GA forms beat history by ~7× (Finding 1);
+the best starting design (§II). The study yields two experimental findings and one disclosure,
+previewed here and stated separately in §III: both GA forms beat history by ~7× (Finding 1);
 historical seeding actively hurts relative to random initialisation (Finding 2); and a
-Plausibility Check of the winning designs (§4.2) discloses that they exploit a monotonic axis
+Plausibility Check of the winning designs (§III.B) discloses that they exploit a monotonic axis
 in the analytical model.
 
 ### A. Related Work
@@ -87,7 +87,7 @@ found that **pure-human initialisation can hinder search**, with a random-plus-h
 outperforming either extreme. Our study differs in scale (100
 historical aircraft rather than a small human-design set), in the presence of a formal
 static-historical baseline arm, and in domain. To our knowledge the seeding-hurts finding has
-not previously been replicated outside robotics (§4, Finding 2).
+not previously been replicated outside robotics (§III, Finding 2).
 
 **Aircraft and UAV evolutionary design.** Evolutionary optimisation is well represented in
 aircraft conceptual design: Lukyanov, Hoang, Kurkin and Quijada-Pioquinto (2024) select
@@ -126,13 +126,13 @@ seeded GA whose initial population is exactly the 100 historical blueprints, zer
 individuals. Because (c) is in the treatment's initial population, improvements over (c) are
 attributable to selection, crossover, and mutation alone.
 
-**Statistics (pre-registered before the campaign; `research/paper_plan_rq1.md` §6).**
+**Statistics (pre-registered before the campaign; `research/paper_plan_rq1.md` §II).**
 Comparison against the deterministic baseline (c) uses a one-sample Wilcoxon signed-rank test
 of the 30 seeded-GA final bests against the (c) value, with the median difference, a 95%
 bootstrap CI (10,000 resamples), and the proportion of seeds exceeding (c) (Fix A). Pairwise
 arm comparisons use two-sample Wilcoxon rank-sum with Cliff's δ; the four arms are compared
 with Friedman. n = 30 per GA/random arm. The decision rule had three branches (YES / PARTIAL /
-NO); its application to the data is reported in §4 with a disclosed fourth outcome (§4.1).
+NO); its application to the data is reported in §III with a disclosed fourth outcome (§III.A).
 
 **Plausibility audit.** Winning genomes are decoded to physical parameters, audited for
 bound-value genes, and the fitness is probed along suspect axes to detect monotonic
@@ -199,7 +199,7 @@ with the EA's documented research-ablation path and all statistics use the corre
 Second, an earlier RCS post-processing bug (a dB-vs-log10 residual application error) was
 found by a known-truth regression and corrected before the post-hoc validation reported here
 (`audit/gate_v1_correction.md`). Third, a post-hoc Plausibility Check was added after Phase 3
-to inspect the winning designs for model exploitation (§4.2). Fourth, the pre-registered rule
+to inspect the winning designs for model exploitation (§III.B). Fourth, the pre-registered rule
 anticipated three branches; the data landed in a fourth combination — the seeded GA beats (a)
 and (c) but loses to (b) — which the rule resolves to NO via its "loses to (b)" clause; this
 is reported as a limitation of the pre-registration, not a reframing.
@@ -233,7 +233,7 @@ trade-off the seeding literature has documented since Surry and Radcliffe (1996)
 inoculation experiments already showed best-solution quality can deteriorate as initial
 populations become less random — and which EvoRobogami demonstrated for human-design seeding
 in robot co-design. Notably, our diversity traces do not support the naive mechanism — the
-seeded arm is nominally more diverse by generation 100 and equal thereafter (§4, Finding 2),
+seeded arm is nominally more diverse by generation 100 and equal thereafter (§III, Finding 2),
 so the fitness deficit is not explained by diversity collapse. The specific mechanism —
 whether early convergence to a worse basin in gene space, a stale-gene exploitation pattern,
 or something else — remains to be isolated by future work. The practical implication for
@@ -242,14 +242,14 @@ baselines that bound claims — rather than as the entire starting population.
 
 **A secondary observation.** The GA-evolved winners are 5-14 dB lower RCS at 45°/90° than the
 best historical aircraft (RQ-170) under post-hoc Hertzon validation, despite stealth playing
-no role in the fitness function (§4, integrity context). This is consistent with
+no role in the fitness function (§III, integrity context). This is consistent with
 mission-fitness-optimal geometry incidentally producing lower-RCS designs and is offered as
 an observation for future stealth-aware optimization studies, not as a fitness claim.
 
 **Limitations.** Results are relative to one analytical model and one mission profile; the
-thickness-axis exploit (§4.2) means absolute margins over history are partly model artifacts;
+thickness-axis exploit (§III.B) means absolute margins over history are partly model artifacts;
 the panel-size robustness ablation (20/50/100 seeds) was not run and is reserved; the
-pre-registration did not anticipate the realized outcome (§4.1).
+pre-registration did not anticipate the realized outcome (§III.A).
 
 **Future work.** Mixed seeding fractions (history + random fill) as a diversity dial;
 multi-mission replication to test whether seeding harm is mission-dependent; physically
