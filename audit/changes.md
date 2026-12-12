@@ -96,6 +96,14 @@ Session date: 2026-12-07/08. Base commit: `dfc1371` on `feat/100-aircraft-seed-r
 - Can it produce a false converged:true? No. The guard only EXCLUDES results from the cached-check and the baseline merge; it never sets or alters the converged flag. The residual risk runs the other way: a solve can be numerically converged on a degenerate field (zero-volume tets) and report converged:true with a clamped sigma - the noise-floor guard catches exactly that case by value. Both signals (flag AND magnitude) are recorded per solve.
 - 15 garbage results were excluded this way (3 aircraft x 5 angles); all 15 re-solved clean after the mesh rebuilds.
 
+## C-37 | 2026-12-10 | Pre-wipe backup: local archive + GitHub evidence branch
+
+- **Trigger:** user plans to delete all local files; asked to "push everything". Repo state verified: local HEAD = origin/feat/... = merged into origin/main via PR #4 (`88b9c37`) — all paper deliverables, results, figures, and the audit trail are on GitHub. `git ls-files --others --exclude-standard` = empty (nothing unpushed among tracked work).
+- **Gap found:** 11,067 gitignored files (~2.2 GB) exist only on disk: `blueprints/rcs/` solver work dirs (1.9 GB — per-job STLs, driver logs, convergence records incl. the D3 diagnostic evidence), `runs/` EA histories (136 MB), `node_modules`/`tools` (294 MB, re-installable).
+- **Option 2 (done):** `E:\Sphere-Envelope-evidence-2026-12-10.tar.gz` — 1.54 GB, `gzip -t` integrity OK, 11,085 entries. No external drive present (only C:/E:) — copy off-machine if wiping all drives.
+- **Option 3 (in progress at entry time):** orphan-branch push `evidence-backup` → `origin` (9,994 files: blueprints/rcs + runs; node_modules/tools excluded as re-installable). Built at `/e/evidence_repo_20261210` (commit `de537cd`); ~1.5 GB upload running as a background job (persist_on_release, notify on completion). Separate private repo remains available if preferred (needs the user to create it — no gh CLI, GCM token not exposed to API calls non-interactively).
+- HARD STOP: no CMT submission, no KDU contact, no archive upload.
+
 ## C-36 | 2026-12-10 | Final placeholder fill: email (43-ict-0042@kdu.ac.lk), acknowledgement, bio; photo left for human
 
 - **Filled (in-place .docx run edits, each exactly once):** email → `#<43-ict-0042@kdu.ac.lk>` (no space after #, angle brackets preserved); ACKNOWLEDGEMENT → the reviewer's exact 2-sentence text (no persons by post/position); AUTHOR BIOGRAPHY bio → the reviewer's exact text, **52 words** (reviewer estimated 56; actual count 52 — within the 50-75 target, no halt).
