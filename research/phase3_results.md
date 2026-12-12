@@ -94,3 +94,7 @@ as integrity context in the results prose (Flag 2), not as a fitness claim.
    run (optional per §5) and remains the reserved answer to "why 100 seeds?".
 4. The first-pass seeding bug (disclosed above) invalidated one arm mid-campaign; it was
    detected by the identical-distribution signature and fully re-run before statistics.
+
+## D3 sweep status (2026-12-10)
+
+The 3-GHz 234-aircraft panel sweep for neuron + me262a1 (10 jobs: 5 angles each) is **PARTIAL - 0/10 solved**: all jobs fail deterministically at EMerge geometry import ("Could not create line") on the regenerated job STLs. Full diagnosis in `audit/d3_sweep_diagnosis.md`. The paper is unaffected: all RCS values quoted here come from the four arm-winner validations (`results/posthoc_validation_*.json`), not the panel sweep. Deferred per review decision (infrastructure, not paper content).

@@ -167,18 +167,27 @@ excl. abstract ≤ 250 words, 3-5 keywords, Harvard references, double-blind)
 |---|---|---|---|---|---|
 | Fig 1 | ~~Example evolved geometry, 3D render~~ → **supplementary** (related work uses the page) | — | — | — | 0 |
 | Fig 2 | Convergence curves, all 4 arms (mean ± 95% CI) | 1 col | 30-seed histories | RQ1(a)(b) | ~0.40 |
-| Fig 3 | Box plot, final fitness across arms (30 seeds) | 1 col | final populations | RQ1 | ~0.35 |
+| Fig 3 | ~~Box plot~~ → **supplementary** (redundant with Fig 4 panel (b)) | — | — | — | 0 |
 | Fig 4 | **Two-panel money plot**: (a) "Does EA beat history?" both GAs vs (c), log-scale fitness; (b) seeded vs unseeded GA | 1 col ×2 | all arms + (c) | RQ1 — primary finding | ~0.55 |
 | Fig 5 | **NEW — fitness vs shell thickness at the winner**: the monotonic axis and the bound (the exploit) | 1 col | thickness sweep (Plausibility Check) | Plausibility finding | ~0.30 |
 | Table 1 | Statistical matrix: pairwise p-values, Cliff's delta, n | 1 col | §6 stats | RQ1 | ~0.40 |
 | Table 2 | Ablation results (seeding; operator rates) | 1 col | 10-seed runs | §5 | ~0.30 |
 | Table 3 | ~~Post-hoc RCS validation~~ — folded into results prose (Flag 2) | — | 1 Hertzon run per arm | integrity | 0 (freed) |
+| — | **Execution Notes** (text subsection, end of results) | text | the four disclosures (seeding bug, RCS post-processing bug, Plausibility Check addition, fourth-branch landing) | integrity | ~0.25 |
 
-Estimated total for figures/tables ≈ 2.2 pages; text ≈ 3.0 (intro ~0.7,
-**related ~0.9 (expanded per Flag 1: the literature pass confirmed 10+ anchors — EvoRobogami
-GECCO 2022 is the closest precedent)**, method ~0.9, results ~0.6, discussion/limitations
-~0.3); references ≈ 0.4 → **≈ 6.0 pages: at the limit. Cut order if overrun: Fig 1 (render)
-→ supplementary first, then Table 2 (ablations).**
+Estimated total for figures/tables ≈ 1.9 pages (Fig 3 → supplementary); text ≈ 3.0 (intro
+~0.5, **related ~0.7**, method ~0.7, results ~0.5 + Execution Notes ~0.2 + model-exploit ~0.2,
+**discussion ~0.5**, conclusion ~0.1); references ≈ 0.4 → **≈ 5.65 pages: 0.35 headroom.**
+**Manuscript contribution paragraph target (Constraint 2, one paragraph, ~100 words):**
+"This work makes three contributions. First, we establish the static-historical-baseline
+comparison as a concrete experimental arm and show that both seeded and unseeded GAs beat the
+best historical aircraft by ~7× under the analytical mission-fitness model. Second, we show
+that historical seeding actively harms search — the seeded GA significantly underperforms its
+unseeded counterpart — replicating EvoRobogami (GECCO 2022) in a new domain. Third, we
+disclose that the winning designs exploit a monotonic shell-thickness axis in the analytical
+fitness model, a cautionary finding for analytical-model-as-fitness-function pipelines. The
+seeding mechanism itself is standard practice and is credited as such; the contribution is
+the comparison design and the three findings it surfaces."
 
 - **Table 3 folded into prose (Flag 2):** a 4-winner × 3-aspect table conveys little that
   two sentences cannot ("post-hoc Hertzon validation of the four arm winners read X/Y/Z dBsm

@@ -4,11 +4,11 @@ Sources read (read-only, nothing in the folder was modified):
 
 | # | File | What it is |
 |---|:---|:---|
-| S1 | `E:\project 1\Guied line\Full-Paper-Template-KDU-IRC-2026.pdf` | 2026 full-paper template (19th IRC 2026) |
-| S2 | `E:\project 1\Guied line\AbstractFormat_IRC2026.pdf` | 2026 abstract + extended-abstract template |
-| S3 | `E:\project 1\Guied line\Format of the Camera Ready Abstract - B5 - IRC 2026 - June25.pdf` | 2026 camera-ready abstract template (B5 variant) |
-| S4 | `E:\project 1\Guied line\Author-Consent-Form-KDUIRC2026.pdf` | Author consent form |
-| S5 | `E:\project 1\Guied line\Correction-report.pdf` | Camera-ready correction report form |
+| S1 | `E:\project 1\Research Pepar Guied line\Full-Paper-Template-KDU-IRC-2026.pdf` | 2026 full-paper template (19th IRC 2026) |
+| S2 | `E:\project 1\Research Pepar Guied line\AbstractFormat_IRC2026.pdf` | 2026 abstract + extended-abstract template |
+| S3 | `E:\project 1\Research Pepar Guied line\Format of the Camera Ready Abstract - B5 - IRC 2026 - June25.pdf` | 2026 camera-ready abstract template (B5 variant) |
+| S4 | `E:\project 1\Research Pepar Guied line\Author-Consent-Form-KDUIRC2026.pdf` | Author consent form |
+| S5 | `E:\project 1\Research Pepar Guied line\Correction-report.pdf` | Camera-ready correction report form |
 | S6 | `https://www.kdu.ac.lk/wp-content/uploads/2026/01/SOP-for-IRC-KDU.pdf` (downloaded copy: scratch `sop_irc_kdu.pdf`) | KDU IRC Standard Operating Procedure, first edition 01.11.2025 (18th IRC 2025 cycle) |
 | S7 | Live web check, 2026-12-08: kdu.ac.lk IRC pages + IRC-KDU social announcements | Edition/deadline verification |
 
@@ -94,3 +94,17 @@ No guideline requirement found conflicts with the locked software spec or the lo
 ## 10. GUIDELINE-MISSING flag
 
 Not triggered: the folder is readable and contains paper-specific guidance (S1-S5). Partially applicable caveats carried forward: no paper-review rubric found locally (section 5), no double-blind rule found locally (section 6), no 2027 call yet (section 1). These three items should be re-verified against the live 20th IRC 2027 site when it appears, before Phase 3 artefacts are finalised.
+
+## 11. Reconciliation note (2026-12-10, C-31)
+
+The Phase 0 sources were recorded as `E:\project 1\Guied line\...`; the actual folder is
+**`E:\project 1\Research Pepar Guied line`** (the old path does not exist). A fresh read of
+all five files on 2026-12-10 confirms the rules above unchanged: Cambria full paper, A4, all
+margins 20 mm, two-column 4.00 mm gutter, 13 pt line spacing, 9 pt captions/references,
+6 pages excluding the abstract, abstract <= 250 words, 3-5 keywords, Harvard alphabetical
+unnumbered 9 pt, author biography with colour photo, title 16 pt centered (not
+every-word-capitalised). Two additions from the fresh read: the full-paper template is
+distributed as an **MS Word file** (`https://irc.kdu.ac.lk/2026`) - the submission artefact
+must be a .docx built from that template, not LaTeX; and the Author-Consent-Form PDF is
+image-only (needs OCR for any automated check). The camera-ready-abstract (B5, Cambria) and
+abstract-submission (TNR) templates govern their own stages only; the full paper is Cambria.
