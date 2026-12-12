@@ -1,0 +1,19 @@
+{
+ "Infinite Sphere1": [
+  {
+   "pass": 1,
+   "freq": [
+    3000000000.0
+   ],
+   "MonostaticRCSTheta": [
+    0.004782203290932196
+   ],
+   "MonostaticRCSPhi": [
+    7.049552267546103e-05
+   ],
+   "MonostaticRCSTotal": [
+    0.004852698813607658
+   ]
+  }
+ ]
+}

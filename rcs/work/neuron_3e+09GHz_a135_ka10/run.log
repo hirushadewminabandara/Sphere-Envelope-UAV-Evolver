@@ -1,0 +1,9 @@
+
+Traceback (most recent call last):
+  File "E:\project 1\Sphere-Envelope UAV Evolver\matlab\rcs\uav_rcs_mesh.py", line 267, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "E:\project 1\Sphere-Envelope UAV Evolver\matlab\rcs\uav_rcs_mesh.py", line 258, in main
+    f"sigma={rec['sigma_m2'][-1]:.4g} m^2", flush=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: unsupported format string passed to NoneType.__format__

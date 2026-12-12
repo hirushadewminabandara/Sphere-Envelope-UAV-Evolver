@@ -1,0 +1,18 @@
+{
+ "template": "E:\\project 1\\Sphere-Envelope UAV Evolver\\matlab\\rcs\\SphereRCS.hzn",
+ "frequency_GHz": 0.2,
+ "kaModel": 15.25,
+ "maxPasses": 2,
+ "workDir": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\work\\p38_0.2GHz_a45_ka15.25",
+ "resultFile": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\p38_0.2GHz_a45_ka15.25.json",
+ "timeout_s": 3600,
+ "samples": [
+  {
+   "id": "p38",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\p38\\model_rcs.stl",
+   "angles_deg": [
+    45.0
+   ]
+  }
+ ]
+}

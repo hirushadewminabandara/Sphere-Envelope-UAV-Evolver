@@ -1,0 +1,25 @@
+{
+ "passes": [
+  {
+   "pass": 1,
+   "tets": 51298,
+   "time": 58.94977355003357
+  },
+  {
+   "pass": 2,
+   "tets": 64538,
+   "time": 60.0175256729126,
+   "delta_tets": 25.809973098366413,
+   "delta_s": 0.08570761012433566,
+   "passed": false
+  }
+ ],
+ "converged": false,
+ "max_delta_s": 0.005,
+ "quantity": "Delta Energy",
+ "plane_wave": true,
+ "final_tets": 64538,
+ "frequencies": [
+  3000000000.0
+ ]
+}

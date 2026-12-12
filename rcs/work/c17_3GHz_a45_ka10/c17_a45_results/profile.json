@@ -1,0 +1,26 @@
+[
+ {
+  "task": "Geometry",
+  "elapsed": 20.864070653915405,
+  "total": 31.754921913146973,
+  "memory": 286.265625
+ },
+ {
+  "task": "Boundary setup",
+  "elapsed": 121.3668692111969,
+  "total": 153.1243658065796,
+  "memory": 339.44140625
+ },
+ {
+  "task": "Initial meshing",
+  "elapsed": 134.46885418891907,
+  "total": 287.5943818092346,
+  "memory": 539.390625
+ },
+ {
+  "task": "Plane wave solution",
+  "elapsed": 34.59994029998779,
+  "total": 322.19522881507874,
+  "memory": 5741.52734375
+ }
+]

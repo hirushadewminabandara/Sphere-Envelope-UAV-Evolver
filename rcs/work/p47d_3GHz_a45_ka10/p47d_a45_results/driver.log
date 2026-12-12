@@ -1,0 +1,131 @@
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: Python process running for 1.8 s"}
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: EMerge loaded in 6.4 s"}
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: patches applied in 1.4 s"}
+@@HZN {"type": "progress", "value": 1, "text": "Starting EMerge"}
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: EMerge simulation ready in 2.0 s"}
+@@HZN {"type": "log", "level": "info", "msg": "Using 12 core(s)"}
+@@HZN {"type": "progress", "value": 3, "text": "Building geometry"}
+@@HZN {"type": "log", "level": "info", "msg": "Auto open: Radiation boundary, padding 99.9 mm (lambda_low = 99.93 mm)"}
+@@HZN {"type": "emerge", "msg": "  Generating default boundary conditions."}
+@@HZN {"type": "emerge", "msg": "Adding PEC to surface tags [2779, 2780, 2781, 2782, 2783, 2784](dim = 2)"}
+@@HZN {"type": "progress", "value": 8, "text": "Mapping boundaries to the solver model"}
+@@HZN {"type": "emerge", "msg": "Setting frequency as 3000000000.0Hz."}
+@@HZN {"type": "log", "level": "warning", "msg": "Resolutions greater than 0.5 cannot yield accurate results, capping resolution to 0.4"}
+@@HZN {"type": "emerge", "msg": "Adding ScatteredField to surface tags [2779, 2780, 2781, 2782, 2783, 2784](dim = 2)"}
+@@HZN {"type": "log", "level": "info", "msg": "Incident plane wave k = (-0.707, -0.707, 0), E0 = (0, 0, 1), zero phase at (0, 0, 0) mm"}
+@@HZN {"type": "log", "level": "info", "msg": "Excitation 'IncPWave1' (incident plane wave, scattered-field formulation)"}
+@@HZN {"type": "log", "level": "info", "msg": "Matrix solver (Auto): PARDISO"}
+@@HZN {"type": "log", "level": "info", "msg": "Order of basis functions: Second Order"}
+@@HZN {"type": "progress", "value": 10, "text": "Initial mesh (lambda refinement)"}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 1.85e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee54000, \u25b2109510)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh has 1 tetrahedra without volume; meshing again with another seed (1 of 5)"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 1.85e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee53980, \u25b2109470)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh has 1 tetrahedra without volume; meshing again with another seed (2 of 5)"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 1.85e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee54043, \u25b2109596)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh has 1 tetrahedra without volume; meshing again with another seed (3 of 5)"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 1.85e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee54050, \u25b2109610)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh has 1 tetrahedra without volume; meshing again with another seed (4 of 5)"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 1.85e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee54016, \u25b2109542)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh has 1 tetrahedra without volume; meshing again with another seed (5 of 5)"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 1.85e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee54011, \u25b2109532)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh still has 1 tetrahedra without volume; optimizing it with gmsh"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 1.85e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee51481, \u25b2104472)"}
+@@HZN {"type": "log", "level": "info", "msg": "Initial mesh: 51481 tetrahedra"}
+@@HZN {"type": "progress", "value": 12.0, "text": "Adaptive pass 1 of max 2"}
+@@HZN {"type": "log", "level": "warning", "msg": "Pass 1: solving 51481 tetrahedra needs about 3.4 GB of memory, 3.5 GB are free. The operating system may end the solver for lack of memory; lower 'Maximum Refinement', use a coarser initial mesh or close other programs."}
+@@HZN {"type": "emerge", "msg": "Setting frequency as 3000000000.0Hz."}
+@@HZN {"type": "emerge", "msg": "Starting frequency domain simulation (#tets = 51,481)"}
+@@HZN {"type": "emerge", "msg": "Using 2nd Order Complete (Volakis) basis functions."}
+@@HZN {"type": "emerge", "msg": "Precomputing group 0."}
+@@HZN {"type": "emerge", "msg": "Starting serial solve of 1 jobs."}
+@@HZN {"type": "emerge", "msg": "[p00/t00-j001] Calling Pardiso Solver"}
+@@HZN {"type": "emerge", "msg": "[p00/t00-j001] PARDISO LDLT (symmetric): symbolic 14.266s, numeric 91.026s, solve 6.650s"}
+@@HZN {"type": "emerge", "msg": "[p00/t00-j001] Elapsed time taken: 112.416 seconds"}
+@@HZN {"type": "emerge", "msg": "Solving complete"}
+@@HZN {"type": "emerge", "msg": "Post processing Scattered Field solutions"}
+@@HZN {"type": "emerge", "msg": "Post Processing simulation frequency = 3.000 GHz"}
+@@HZN {"type": "emerge", "msg": "Simulation Complete!"}
+@@HZN {"type": "emerge", "msg": "Elapsed time = 137.75 seconds."}
+@@HZN {"type": "emerge", "msg": "Interpolating 51481 field points"}
+@@HZN {"type": "emerge", "msg": "Interpolating 51481 field points"}
+@@HZN {"type": "pass", "pass": 1, "tets": 51481, "time": 139.4590311050415, "energy": true}
+@@HZN {"type": "log", "level": "info", "msg": "Pass 1: 51481 tetrahedra"}
+@@HZN {"type": "log", "level": "info", "msg": "Mesh statistics: 51481 tetrahedra, 9502 nodes"}
+@@HZN {"type": "emerge", "msg": "Interpolating 23904 field points"}
+@@HZN {"type": "log", "level": "info", "msg": "Far field 'Infinite Sphere1' computed"}
+@@HZN {"type": "passdata", "step": 1}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "log", "level": "info", "msg": "Pass 1: hzAURA refinement -> 66822 tetrahedra (+29.8%), min. quality 0.050, 17.37 s"}
+@@HZN {"type": "log", "level": "info", "msg": "Pass 2: mesh refined to 66822 tetrahedra (+29.8%)"}
+@@HZN {"type": "progress", "value": 32.0, "text": "Adaptive pass 2 of max 2"}
+@@HZN {"type": "emerge", "msg": "Setting frequency as 3000000000.0Hz."}
+@@HZN {"type": "emerge", "msg": "Starting frequency domain simulation (#tets = 66,822)"}
+@@HZN {"type": "emerge", "msg": "Using 2nd Order Complete (Volakis) basis functions."}
+@@HZN {"type": "emerge", "msg": "Precomputing group 0."}
+@@HZN {"type": "emerge", "msg": "Starting serial solve of 1 jobs."}
+@@HZN {"type": "emerge", "msg": "[p00/t00-j001] Calling Pardiso Solver"}
+@@HZN {"type": "emerge", "msg": "[p00/t00-j001] PARDISO LDLT (symmetric): symbolic 37.711s, numeric 279.482s, solve 115.874s"}
+@@HZN {"type": "emerge", "msg": "[p00/t00-j001] Elapsed time taken: 433.289 seconds"}
+@@HZN {"type": "emerge", "msg": "Solving complete"}
+@@HZN {"type": "emerge", "msg": "Post processing Scattered Field solutions"}
+@@HZN {"type": "emerge", "msg": "Post Processing simulation frequency = 3.000 GHz"}
+@@HZN {"type": "emerge", "msg": "Simulation Complete!"}
+@@HZN {"type": "emerge", "msg": "Elapsed time = 480.77 seconds."}
+@@HZN {"type": "emerge", "msg": "Interpolating 66822 field points"}
+@@HZN {"type": "emerge", "msg": "Interpolating 66822 field points"}
+@@HZN {"type": "pass", "pass": 2, "tets": 66822, "time": 483.54759097099304, "delta_tets": 29.79934344709698, "delta_s": 0.06528432655714461, "passed": false, "energy": true}
+@@HZN {"type": "log", "level": "info", "msg": "Pass 2: 66822 tetrahedra, Delta Energy = 0.06528"}
+@@HZN {"type": "log", "level": "info", "msg": "Mesh statistics: 66822 tetrahedra, 12659 nodes"}
+@@HZN {"type": "emerge", "msg": "Interpolating 23904 field points"}
+@@HZN {"type": "log", "level": "info", "msg": "Far field 'Infinite Sphere1' computed"}
+@@HZN {"type": "passdata", "step": 2}
+@@HZN {"type": "log", "level": "info", "msg": "Mesh statistics: 66822 tetrahedra, 12659 nodes"}
+@@HZN {"type": "emerge", "msg": "Interpolating 23904 field points"}
+@@HZN {"type": "log", "level": "info", "msg": "Far field 'Infinite Sphere1' computed"}
+@@HZN {"type": "convergence", "passes": [{"pass": 1, "tets": 51481, "time": 139.4590311050415}, {"pass": 2, "tets": 66822, "time": 483.54759097099304, "delta_tets": 29.79934344709698, "delta_s": 0.06528432655714461, "passed": false}], "converged": false, "max_delta_s": 0.005, "quantity": "Delta Energy", "plane_wave": true, "final_tets": 66822, "frequencies": [3000000000.0]}
+@@HZN {"type": "progress", "value": 100, "text": "Solution complete"}
+@@HZN {"type": "done", "elapsed": 1055.5641684532166}
+
+[32m2026-12-08 04:13:01.946 +05:30[0m | [1mINFO    [0m | [36memerge[0m:[36m<module>[0m:[36m60[0m - [1mEMerge v3.0.6.post202611281136[0m
+[32m2026-12-08 04:13:01.948 +05:30[0m | [1mINFO    [0m | [36memerge[0m:[36m<module>[0m:[36m61[0m - [1mImporting modules[0m

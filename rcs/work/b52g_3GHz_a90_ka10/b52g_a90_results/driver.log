@@ -1,0 +1,113 @@
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: Python process running for 2.6 s"}
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: EMerge loaded in 11.2 s"}
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: patches applied in 1.7 s"}
+@@HZN {"type": "progress", "value": 1, "text": "Starting EMerge"}
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: EMerge simulation ready in 2.3 s"}
+@@HZN {"type": "log", "level": "info", "msg": "Using 12 core(s)"}
+@@HZN {"type": "progress", "value": 3, "text": "Building geometry"}
+@@HZN {"type": "log", "level": "info", "msg": "Auto open: Radiation boundary, padding 99.9 mm (lambda_low = 99.93 mm)"}
+@@HZN {"type": "emerge", "msg": "  Generating default boundary conditions."}
+@@HZN {"type": "emerge", "msg": "Adding PEC to surface tags [2488, 2489, 2490, 2491, 2492, 2493](dim = 2)"}
+@@HZN {"type": "progress", "value": 8, "text": "Mapping boundaries to the solver model"}
+@@HZN {"type": "emerge", "msg": "Setting frequency as 3000000000.0Hz."}
+@@HZN {"type": "log", "level": "warning", "msg": "Resolutions greater than 0.5 cannot yield accurate results, capping resolution to 0.4"}
+@@HZN {"type": "emerge", "msg": "Adding ScatteredField to surface tags [2488, 2489, 2490, 2491, 2492, 2493](dim = 2)"}
+@@HZN {"type": "log", "level": "info", "msg": "Incident plane wave k = (-6.12e-17, -1, 0), E0 = (0, 0, 1), zero phase at (0, 0, 0) mm"}
+@@HZN {"type": "log", "level": "info", "msg": "Excitation 'IncPWave1' (incident plane wave, scattered-field formulation)"}
+@@HZN {"type": "log", "level": "info", "msg": "Matrix solver (Auto): PARDISO"}
+@@HZN {"type": "log", "level": "info", "msg": "Order of basis functions: Second Order"}
+@@HZN {"type": "progress", "value": 10, "text": "Initial mesh (lambda refinement)"}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 2.03e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee51437, \u25b2104466)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh has 2 tetrahedra without volume; meshing again with another seed (1 of 5)"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 2.03e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee51423, \u25b2104438)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh has 1 tetrahedra without volume; meshing again with another seed (2 of 5)"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 2.03e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee51399, \u25b2104390)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh has 1 tetrahedra without volume; meshing again with another seed (3 of 5)"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 2.03e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee51474, \u25b2104540)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh has 1 tetrahedra without volume; meshing again with another seed (4 of 5)"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 2.03e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee51461, \u25b2104514)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh has 1 tetrahedra without volume; meshing again with another seed (5 of 5)"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 2.03e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee51413, \u25b2104418)"}
+@@HZN {"type": "log", "level": "warning", "msg": "The mesh still has 1 tetrahedra without volume; optimizing it with gmsh"}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "emerge", "msg": "Starting mesh generation phase."}
+@@HZN {"type": "emerge", "msg": "Global maximum mesh size: 2.03e+05 um (physical)"}
+@@HZN {"type": "emerge", "msg": "Calling GMSH mesher"}
+@@HZN {"type": "emerge", "msg": "Generating internal mesh data."}
+@@HZN {"type": "emerge", "msg": "Finalized mesh data generation!"}
+@@HZN {"type": "emerge", "msg": "GMSH Meshing complete! (\u25ee48996, \u25b299584)"}
+@@HZN {"type": "log", "level": "info", "msg": "Initial mesh: 48996 tetrahedra"}
+@@HZN {"type": "progress", "value": 12.0, "text": "Adaptive pass 1 of max 2"}
+@@HZN {"type": "emerge", "msg": "Setting frequency as 3000000000.0Hz."}
+@@HZN {"type": "emerge", "msg": "Starting frequency domain simulation (#tets = 48,996)"}
+@@HZN {"type": "emerge", "msg": "Using 2nd Order Complete (Volakis) basis functions."}
+@@HZN {"type": "emerge", "msg": "Precomputing group 0."}
+@@HZN {"type": "emerge", "msg": "Starting serial solve of 1 jobs."}
+@@HZN {"type": "emerge", "msg": "[p00/t00-j001] Calling Pardiso Solver"}
+@@HZN {"type": "emerge", "msg": "[p00/t00-j001] PARDISO LDLT (symmetric): symbolic 6.045s, numeric 59.664s, solve 6.103s"}
+@@HZN {"type": "emerge", "msg": "[p00/t00-j001] Elapsed time taken: 71.878 seconds"}
+@@HZN {"type": "emerge", "msg": "Solving complete"}
+@@HZN {"type": "emerge", "msg": "Post processing Scattered Field solutions"}
+@@HZN {"type": "emerge", "msg": "Post Processing simulation frequency = 3.000 GHz"}
+@@HZN {"type": "emerge", "msg": "Simulation Complete!"}
+@@HZN {"type": "emerge", "msg": "Elapsed time = 83.79 seconds."}
+@@HZN {"type": "emerge", "msg": "Interpolating 48996 field points"}
+@@HZN {"type": "emerge", "msg": "Interpolating 48996 field points"}
+@@HZN {"type": "pass", "pass": 1, "tets": 48996, "time": 84.21087098121643, "energy": true}
+@@HZN {"type": "log", "level": "info", "msg": "Pass 1: 48996 tetrahedra"}
+@@HZN {"type": "log", "level": "info", "msg": "Mesh statistics: 48996 tetrahedra, 9122 nodes"}
+@@HZN {"type": "emerge", "msg": "Interpolating 27520 field points"}
+@@HZN {"type": "log", "level": "info", "msg": "Far field 'Infinite Sphere1' computed"}
+@@HZN {"type": "passdata", "step": 1}
+@@HZN {"type": "emerge", "msg": "Reset boundary condition states."}
+@@HZN {"type": "log", "level": "info", "msg": "Pass 1: hzAURA refinement -> 63586 tetrahedra (+29.8%), min. quality 0.046, 11.65 s"}
+@@HZN {"type": "log", "level": "info", "msg": "Pass 2: mesh refined to 63586 tetrahedra (+29.8%)"}
+@@HZN {"type": "progress", "value": 32.0, "text": "Adaptive pass 2 of max 2"}
+@@HZN {"type": "emerge", "msg": "Setting frequency as 3000000000.0Hz."}
+@@HZN {"type": "emerge", "msg": "Starting frequency domain simulation (#tets = 63,586)"}
+@@HZN {"type": "emerge", "msg": "Using 2nd Order Complete (Volakis) basis functions."}
+@@HZN {"type": "emerge", "msg": "Precomputing group 0."}
+@@HZN {"type": "emerge", "msg": "Starting serial solve of 1 jobs."}
+@@HZN {"type": "emerge", "msg": "[p00/t00-j001] Calling Pardiso Solver"}
+@@HZN {"type": "log", "level": "error", "msg": "[p00/t00-j001] PARDISO numeric factorization failed with error code -2: Not enough memory."}
+@@HZN {"type": "log", "level": "error", "msg": "SimulationError: [p00/t00-j001] PARDISO numeric factorization terminated with error code -2 (in step 'Adaptive pass 2 of max 2')"}
+@@HZN {"type": "traceback", "text": "Traceback (most recent call last):\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 4854, in run\n    Bridge(proj, des, st, Path(out_dir)).run()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 273, in run\n    self._run_in(m)\n    ~~~~~~~~~~~~^^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 301, in _run_in\n    self.solve()\n    ~~~~~~~~~~^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 363, in solve\n    self._solve()\n    ~~~~~~~~~~~^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 495, in _solve\n    self.run_plane_wave()\n    ~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 1716, in run_plane_wave\n    conv = self.plane_wave_adaptive(fa)\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 1784, in plane_wave_adaptive\n    fields = self.solve_scattered(fa)\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 1880, in solve_scattered\n    data = m.mw.run_scattered()\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\.venv\\Lib\\site-packages\\emerge\\_emerge\\physics\\microwave\\microwave_3d.py\", line 2901, in run_scattered\n    return self._run_scattered(**opts)\n           ~~~~~~~~~~~~~~~~~~~^^^^^^^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\.venv\\Lib\\site-packages\\emerge\\_emerge\\physics\\microwave\\microwave_3d.py\", line 2983, in _run_scattered\n    results, material_set = self._run_frequency_domain(\n                            ~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        self.assembler.assemble_scattering_matrix,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<7 lines>...\n        nthreads,\n        ^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\.venv\\Lib\\site-packages\\emerge\\_emerge\\physics\\microwave\\microwave_3d.py\", line 1779, in _run_frequency_domain\n    group_results = self._dispatch_jobs(\n        jobs, parallel, multi_processing, n_workers, pool=pool, nthreads=nthreads\n    )\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\.venv\\Lib\\site-packages\\emerge\\_emerge\\physics\\microwave\\microwave_3d.py\", line 1622, in _dispatch_jobs\n    return [run_job_single(job) for job in jobs]\n            ~~~~~~~~~~~~~~^^^^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\.venv\\Lib\\site-packages\\emerge\\_emerge\\physics\\microwave\\microwave_3d.py\", line 1612, in run_job_single\n    solution, report = self.solveroutine.solve(\n                       ~~~~~~~~~~~~~~~~~~~~~~~^\n        A, bmat, ids, matrix_type=job.mtype, id=job.id, precon_dataset=job._precon, k0=job.k0, direct=self._direct,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        nthreads=nthreads,\n        ^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\hybrid_sweep.py\", line 140, in solve\n    return orig(self, A, b, solve_ids, *a, **kw)\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\.venv\\Lib\\site-packages\\emerge\\_emerge\\solveroutine.py\", line 581, in solve\n    x, report, sorter, precon, Asorted = self._solve_with(solver, Asel, bsel, matrix_type, id, nthreads)\n                                         ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\.venv\\Lib\\site-packages\\emerge\\_emerge\\solveroutine.py\", line 492, in _solve_with\n    x_solved, report = solver.solve(Asorted, bsorted, self.precon, id=id)\n                       ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\mt_pardiso.py\", line 67, in pardiso_solve\n    return solve(self, A, b, precon, id)\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\fast_assembly.py\", line 111, in solve\n    out = orig(self, A, b, precon, id)\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\.venv\\Lib\\site-packages\\emerge\\_emerge\\solvers\\pardiso.py\", line 705, in solve\n    self._check(self.solver.numeric(A), id, \"numeric factorization\")\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\.venv\\Lib\\site-packages\\emerge\\_emerge\\solvers\\pardiso.py\", line 685, in _check\n    raise SimulationError(\n        f\"{_pfx(self.pre, id)} PARDISO {phase} terminated with error code {error}\"\n    )\nemerge._emerge.solvers.solver_base.SimulationError: [p00/t00-j001] PARDISO numeric factorization terminated with error code -2\n"}
+@@HZN {"type": "failed", "error": "[p00/t00-j001] PARDISO numeric factorization terminated with error code -2 (in step 'Adaptive pass 2 of max 2')"}
+
+[32m2026-12-07 07:00:07.486 +05:30[0m | [1mINFO    [0m | [36memerge[0m:[36m<module>[0m:[36m60[0m - [1mEMerge v3.0.6.post202611281136[0m
+[32m2026-12-07 07:00:07.486 +05:30[0m | [1mINFO    [0m | [36memerge[0m:[36m<module>[0m:[36m61[0m - [1mImporting modules[0m

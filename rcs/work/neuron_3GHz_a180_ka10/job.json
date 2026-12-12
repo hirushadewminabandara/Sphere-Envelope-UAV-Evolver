@@ -1,0 +1,18 @@
+{
+ "template": "E:\\project 1\\Sphere-Envelope UAV Evolver\\matlab\\rcs\\SphereRCS.hzn",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "maxPasses": 2,
+ "workDir": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\work\\neuron_3GHz_a180_ka10",
+ "resultFile": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\neuron_3GHz_a180_ka10.json",
+ "timeout_s": 3600,
+ "samples": [
+  {
+   "id": "neuron",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\neuron\\model_rcs.stl",
+   "angles_deg": [
+    180.0
+   ]
+  }
+ ]
+}

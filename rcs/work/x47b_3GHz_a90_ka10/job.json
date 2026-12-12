@@ -1,0 +1,18 @@
+{
+ "template": "E:\\project 1\\Sphere-Envelope UAV Evolver\\matlab\\rcs\\SphereRCS.hzn",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "maxPasses": 2,
+ "workDir": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\work\\x47b_3GHz_a90_ka10",
+ "resultFile": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\x47b_3GHz_a90_ka10.json",
+ "timeout_s": 3600,
+ "samples": [
+  {
+   "id": "x47b",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\x47b\\model_rcs.stl",
+   "angles_deg": [
+    90.0
+   ]
+  }
+ ]
+}

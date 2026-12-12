@@ -1,0 +1,18 @@
+{
+ "template": "E:\\project 1\\Sphere-Envelope UAV Evolver\\matlab\\rcs\\SphereRCS.hzn",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "maxPasses": 2,
+ "workDir": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\work\\su35s_3GHz_a135_ka10",
+ "resultFile": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\su35s_3GHz_a135_ka10.json",
+ "timeout_s": 3600,
+ "samples": [
+  {
+   "id": "su35s",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\su35s\\model_rcs.stl",
+   "angles_deg": [
+    135.0
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: Python process running for 1.0 s"}
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: EMerge loaded in 4.1 s"}
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: patches applied in 0.7 s"}
+@@HZN {"type": "progress", "value": 1, "text": "Starting EMerge"}
+@@HZN {"type": "log", "level": "info", "msg": "Solver start: EMerge simulation ready in 0.8 s"}
+@@HZN {"type": "log", "level": "info", "msg": "Using 12 core(s)"}
+@@HZN {"type": "progress", "value": 3, "text": "Building geometry"}
+@@HZN {"type": "log", "level": "warning", "msg": "Object 'Airframe': Cannot import 'E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\work\\neuron_3e+09GHz_a135_ka10\\neuron_ka10_3e+09.stl': Could not create line"}
+@@HZN {"type": "log", "level": "error", "msg": "RuntimeError: Geometry error in 'Airframe': Cannot import 'E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\work\\neuron_3e+09GHz_a135_ka10\\neuron_ka10_3e+09.stl': Could not create line (in step 'Building geometry')"}
+@@HZN {"type": "traceback", "text": "Traceback (most recent call last):\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 4854, in run\n    Bridge(proj, des, st, Path(out_dir)).run()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 273, in run\n    self._run_in(m)\n    ~~~~~~~~~~~~^^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 285, in _run_in\n    self.prepare(m)\n    ~~~~~~~~~~~~^^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 328, in prepare\n    self.build_model()\n    ~~~~~~~~~~~~~~~~^^\n  File \"C:\\Users\\ACER\\AppData\\Local\\Programs\\Hertzon\\hertzon\\solver\\bridge.py\", line 599, in build_model\n    raise RuntimeError(f\"Geometry error in '{n}': {e}\")\nRuntimeError: Geometry error in 'Airframe': Cannot import 'E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\work\\neuron_3e+09GHz_a135_ka10\\neuron_ka10_3e+09.stl': Could not create line\n"}
+@@HZN {"type": "failed", "error": "Geometry error in 'Airframe': Cannot import 'E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\work\\neuron_3e+09GHz_a135_ka10\\neuron_ka10_3e+09.stl': Could not create line (in step 'Building geometry')"}
+
+[32m2026-12-10 05:25:02.011 +05:30[0m | [1mINFO    [0m | [36memerge[0m:[36m<module>[0m:[36m60[0m - [1mEMerge v3.0.6.post202611281136[0m
+[32m2026-12-10 05:25:02.011 +05:30[0m | [1mINFO    [0m | [36memerge[0m:[36m<module>[0m:[36m61[0m - [1mImporting modules[0m

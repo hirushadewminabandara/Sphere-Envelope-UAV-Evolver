@@ -1,0 +1,20 @@
+{
+ "template": "E:\\project 1\\Sphere-Envelope UAV Evolver\\matlab\\rcs\\SphereRCS.hzn",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "maxPasses": 4,
+ "workDir": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\work\\spitfire_3GHz_a45_ka10",
+ "resultFile": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\spitfire_3GHz_a45_ka10.json",
+ "timeout_s": 3600,
+ "samples": [
+  {
+   "id": "spitfire",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\spitfire\\model_rcs.stl",
+   "angles_deg": [
+    45.0
+   ]
+  }
+ ],
+ "lambdaTarget": 0.33,
+ "maxRefinement": 100000
+}

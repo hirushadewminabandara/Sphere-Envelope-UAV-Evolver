@@ -1,0 +1,18 @@
+{
+ "template": "E:\\project 1\\Sphere-Envelope UAV Evolver\\matlab\\rcs\\SphereRCS.hzn",
+ "frequency_GHz": 3.0,
+ "kaModel": 10.0,
+ "maxPasses": 2,
+ "workDir": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\work\\a4e_3GHz_a0_ka10",
+ "resultFile": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\rcs\\a4e_3GHz_a0_ka10.json",
+ "timeout_s": 3600,
+ "samples": [
+  {
+   "id": "a4e",
+   "stl": "E:\\project 1\\Sphere-Envelope UAV Evolver\\blueprints\\a4e\\model_rcs.stl",
+   "angles_deg": [
+    0.0
+   ]
+  }
+ ]
+}
