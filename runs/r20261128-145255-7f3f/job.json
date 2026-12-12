@@ -1,0 +1,11 @@
+{
+ "name": "bad rates",
+ "createdUtc": "2026-11-28T14:52:55.290Z",
+ "config": {
+  "ea": {
+   "crossoverPct": 70,
+   "replicationPct": 10,
+   "mutationPct": 15
+  }
+ }
+}

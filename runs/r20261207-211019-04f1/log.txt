@@ -1,0 +1,9 @@
+ERROR: More seed designs (100) than population size (20).
+{Error using uav_config (line 118)
+More seed designs (100) than population size (20).
+
+Error in uav_bridge_run (line 23)
+    if isfield(job, 'config'), cfg = uav_config(job.config); else, cfg = uav_config(); end
+                                     ^^^^^^^^^^^^^^^^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

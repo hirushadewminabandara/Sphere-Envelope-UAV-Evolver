@@ -1,0 +1,125 @@
+{
+ "name": "fixed-wing UI check [fast]",
+ "createdUtc": "2026-11-28T16:15:59.120Z",
+ "config": {
+  "ea": {
+   "popSize": 40,
+   "generations": 100,
+   "crossoverPct": 70,
+   "replicationPct": 10,
+   "mutationPct": 20,
+   "seed": 42,
+   "tournamentSize": 3,
+   "sbxEta": 15,
+   "mutationSigma": 0.1,
+   "mutationGeneProb": 0.3,
+   "liveDelayMs": 0,
+   "checkpointEvery": 25
+  },
+  "vehicleModel": "fixedwing",
+  "mission": {
+   "altitude_m": 15240,
+   "range_km": 15000,
+   "speed_ms": 102.9,
+   "payload_kg": 500,
+   "endurance_h": 30,
+   "windSpeed_ms": 8,
+   "minThrustToWeight": 0.2,
+   "maxGrossMass_kg": 8000,
+   "minStabilityMargin": 0.05
+  },
+  "weights": {
+   "altitude": 1,
+   "range": 1,
+   "speed": 1,
+   "payload": 1.5,
+   "endurance": 1
+  },
+  "fitness": {
+   "overshootFactor": 0,
+   "penaltyWeight": 10
+  },
+  "genes": [
+   {
+    "name": "radius",
+    "lb": 0.2,
+    "ub": 1.5
+   },
+   {
+    "name": "thickness",
+    "lb": 0.5,
+    "ub": 5
+   },
+   {
+    "name": "rx",
+    "lb": 2,
+    "ub": 12
+   },
+   {
+    "name": "ry",
+    "lb": 0.6,
+    "ub": 1.6
+   },
+   {
+    "name": "rz",
+    "lb": 0.6,
+    "ub": 1.6
+   },
+   {
+    "name": "nNodes",
+    "lb": 1,
+    "ub": 4
+   },
+   {
+    "name": "nodeLat",
+    "lb": -60,
+    "ub": 60
+   },
+   {
+    "name": "nodePhase",
+    "lb": 0,
+    "ub": 1
+   },
+   {
+    "name": "nodePower",
+    "lb": 20000,
+    "ub": 400000
+   },
+   {
+    "name": "fuelFrac",
+    "lb": 0.05,
+    "ub": 0.65
+   },
+   {
+    "name": "wingSpan",
+    "lb": 5,
+    "ub": 45
+   },
+   {
+    "name": "aspectRatio",
+    "lb": 6,
+    "ub": 30
+   },
+   {
+    "name": "turboAlt",
+    "lb": 0,
+    "ub": 16000
+   },
+   {
+    "name": "cgX",
+    "lb": -0.1,
+    "ub": 0.1
+   },
+   {
+    "name": "cgY",
+    "lb": -0.1,
+    "ub": 0.1
+   },
+   {
+    "name": "cgZ",
+    "lb": -0.3,
+    "ub": 0.3
+   }
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+ERROR: Crossover + replication + mutation must sum to 100% (got 95).
+{Error using uav_config>validate (line 47)
+Crossover + replication + mutation must sum to 100% (got 95).
+
+Error in uav_config (line 33)
+validate(cfg);
+^^^^^^^^^^^^^
+Error in uav_bridge_run (line 20)
+    if isfield(job, 'config'), cfg = uav_config(job.config); else, cfg = uav_config(); end
+                                     ^^^^^^^^^^^^^^^^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

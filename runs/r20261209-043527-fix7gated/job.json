@@ -1,0 +1,19 @@
+{
+ "name": "gated-surrogate 1000-gen demo",
+ "createdUtc": "2026-12-08T23:05:27Z",
+ "config": {
+  "ea": {
+   "popSize": 100,
+   "generations": 1000,
+   "seed": 42,
+   "liveDelayMs": 0,
+   "checkpointEvery": 25
+  },
+  "stealth": {
+   "validateBest": true
+  },
+  "seedBlueprints": [
+   "all"
+  ]
+ }
+}

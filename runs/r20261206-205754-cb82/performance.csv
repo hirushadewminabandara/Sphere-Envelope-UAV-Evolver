@@ -1,0 +1,13 @@
+metric,unit,kind,requested,achieved,ok
+altitude,m,target,3000,2999.99999662394,1
+range,km,target,290,290.382896139075,1
+speed,m/s,target,14,39.8672757070559,1
+payload,kg,target,25,24.9999997735776,1
+endurance,h,target,10,2.15262974471296,0
+thrustToWeight,-,min,0.2,0.299453908253344,1
+grossMass,kg,max,600,2132.60357113887,0
+stabilityMargin,frac MAC,min,0.08,0.321336402699191,1
+RCS 0°,dBsm,max,0,-80,1
+RCS 45°,dBsm,max,0,-8.21924706600507,1
+RCS 90°,dBsm,max,0,9.25305376789004,0
+RCS 180°,dBsm,max,0,10.2318119587465,0

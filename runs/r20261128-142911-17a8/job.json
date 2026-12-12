@@ -1,0 +1,12 @@
+{
+ "name": "crash test",
+ "createdUtc": "2026-11-28T14:29:11.783Z",
+ "config": {
+  "ea": {
+   "popSize": 30,
+   "generations": 120,
+   "liveDelayMs": 100,
+   "checkpointEvery": 10
+  }
+ }
+}

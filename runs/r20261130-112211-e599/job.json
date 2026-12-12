@@ -1,0 +1,141 @@
+{
+ "name": "Stealth blueprint smoke",
+ "createdUtc": "2026-11-30T11:22:11.732Z",
+ "config": {
+  "ea": {
+   "popSize": 30,
+   "generations": 12,
+   "crossoverPct": 70,
+   "replicationPct": 10,
+   "mutationPct": 20,
+   "seed": 42,
+   "tournamentSize": 3,
+   "sbxEta": 15,
+   "mutationSigma": 0.1,
+   "mutationGeneProb": 0.3,
+   "liveDelayMs": 0,
+   "checkpointEvery": 25
+  },
+  "fastMode": {
+   "popSize": 40,
+   "generations": 100
+  },
+  "mission": {
+   "altitude_m": 3000,
+   "range_km": 290,
+   "speed_ms": 14,
+   "payload_kg": 25,
+   "endurance_h": 10,
+   "windSpeed_ms": 8,
+   "minThrustToWeight": 0.2,
+   "maxGrossMass_kg": 600,
+   "minStabilityMargin": 0.08
+  },
+  "weights": {
+   "altitude": 1,
+   "range": 1,
+   "speed": 1,
+   "payload": 1.5,
+   "endurance": 1
+  },
+  "fitness": {
+   "overshootFactor": 1,
+   "penaltyWeight": 10,
+   "massWeight": 0
+  },
+  "stealth": {
+   "enabled": true,
+   "frequency_GHz": 3,
+   "band": "S",
+   "aspectAngles_deg": [
+    0,
+    45,
+    90
+   ],
+   "aspectLabels": [
+    "nose-on",
+    "45 deg",
+    "beam"
+   ],
+   "weight": 0.3,
+   "targetRCS_dBsm": 0,
+   "surrogateFile": "models/rcs_surrogate.mat",
+   "doeSamples": 12,
+   "kaModel": 8,
+   "useHertzon": true,
+   "validateBest": true
+  },
+  "vehicleModel": "airship",
+  "genes": [
+   {
+    "name": "radius",
+    "lb": 0.5,
+    "ub": 5
+   },
+   {
+    "name": "thickness",
+    "lb": 0.05,
+    "ub": 2
+   },
+   {
+    "name": "rx",
+    "lb": 0.6,
+    "ub": 2.5
+   },
+   {
+    "name": "ry",
+    "lb": 0.6,
+    "ub": 1.6
+   },
+   {
+    "name": "rz",
+    "lb": 0.6,
+    "ub": 1.6
+   },
+   {
+    "name": "nNodes",
+    "lb": 3,
+    "ub": 12
+   },
+   {
+    "name": "nodeLat",
+    "lb": -60,
+    "ub": 60
+   },
+   {
+    "name": "nodePhase",
+    "lb": 0,
+    "ub": 1
+   },
+   {
+    "name": "nodePower",
+    "lb": 50,
+    "ub": 3000
+   },
+   {
+    "name": "battFrac",
+    "lb": 0.05,
+    "ub": 0.9
+   },
+   {
+    "name": "cgX",
+    "lb": -0.3,
+    "ub": 0.3
+   },
+   {
+    "name": "cgY",
+    "lb": -0.3,
+    "ub": 0.3
+   },
+   {
+    "name": "cgZ",
+    "lb": -0.6,
+    "ub": 0.3
+   }
+  ],
+  "blueprint": {
+   "file": "E:\\project 1\\Sphere-Envelope UAV Evolver\\uploads\\1796037712233-ff7e48.json",
+   "label": "airship_demo_blueprint.json"
+  }
+ }
+}

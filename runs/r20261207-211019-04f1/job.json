@@ -1,0 +1,14 @@
+{
+ "name": "bridge test",
+ "createdUtc": "2026-12-07T21:10:19.458Z",
+ "config": {
+  "ea": {
+   "popSize": 20,
+   "generations": 200,
+   "liveDelayMs": 100
+  },
+  "stealth": {
+   "validateBest": false
+  }
+ }
+}

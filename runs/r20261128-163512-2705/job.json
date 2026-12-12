@@ -1,0 +1,110 @@
+{
+ "name": "demo airship default seed 42",
+ "createdUtc": "2026-11-28T16:35:12.230Z",
+ "config": {
+  "ea": {
+   "popSize": 100,
+   "generations": 1000,
+   "crossoverPct": 70,
+   "replicationPct": 10,
+   "mutationPct": 20,
+   "seed": 42,
+   "tournamentSize": 3,
+   "sbxEta": 15,
+   "mutationSigma": 0.1,
+   "mutationGeneProb": 0.3,
+   "liveDelayMs": 10,
+   "checkpointEvery": 25
+  },
+  "vehicleModel": "airship",
+  "mission": {
+   "altitude_m": 3000,
+   "range_km": 290,
+   "speed_ms": 14,
+   "payload_kg": 25,
+   "endurance_h": 10,
+   "windSpeed_ms": 8,
+   "minThrustToWeight": 0.2,
+   "maxGrossMass_kg": 600,
+   "minStabilityMargin": 0.08
+  },
+  "weights": {
+   "altitude": 1,
+   "range": 1,
+   "speed": 1,
+   "payload": 1.5,
+   "endurance": 1
+  },
+  "fitness": {
+   "overshootFactor": 1,
+   "penaltyWeight": 10
+  },
+  "genes": [
+   {
+    "name": "radius",
+    "lb": 0.5,
+    "ub": 5
+   },
+   {
+    "name": "thickness",
+    "lb": 0.05,
+    "ub": 2
+   },
+   {
+    "name": "rx",
+    "lb": 0.6,
+    "ub": 2.5
+   },
+   {
+    "name": "ry",
+    "lb": 0.6,
+    "ub": 1.6
+   },
+   {
+    "name": "rz",
+    "lb": 0.6,
+    "ub": 1.6
+   },
+   {
+    "name": "nNodes",
+    "lb": 3,
+    "ub": 12
+   },
+   {
+    "name": "nodeLat",
+    "lb": -60,
+    "ub": 60
+   },
+   {
+    "name": "nodePhase",
+    "lb": 0,
+    "ub": 1
+   },
+   {
+    "name": "nodePower",
+    "lb": 50,
+    "ub": 3000
+   },
+   {
+    "name": "battFrac",
+    "lb": 0.05,
+    "ub": 0.9
+   },
+   {
+    "name": "cgX",
+    "lb": -0.3,
+    "ub": 0.3
+   },
+   {
+    "name": "cgY",
+    "lb": -0.3,
+    "ub": 0.3
+   },
+   {
+    "name": "cgZ",
+    "lb": -0.6,
+    "ub": 0.3
+   }
+  ]
+ }
+}

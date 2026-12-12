@@ -1,0 +1,23 @@
+EA: pop=20 gens=200 rates=70/10/20 seed=42
+[gen     1] best=16.7902 mean=53.6436 std=24.78 div=0.2898
+[gen     2] best=6.34634 mean=34.8162 std=18.35 div=0.2585
+[gen     3] best=4.32215 mean=15.074 std=8.635 div=0.1395
+[gen     4] best=4.3211 mean=8.3846 std=4.544 div=0.0380
+[gen     5] best=2.73424 mean=7.30382 std=5.083 div=0.0514
+[gen     6] best=2.73407 mean=5.2542 std=2.913 div=0.0444
+[gen     7] best=2.56711 mean=3.39583 std=0.7842 div=0.0395
+[gen     8] best=2.16982 mean=2.67783 std=0.2322 div=0.0220
+[gen     9] best=1.98862 mean=2.40614 std=0.2941 div=0.0449
+[gen    10] best=1.51224 mean=2.44956 std=1.205 div=0.0255
+Paused at generation 10
+Resumed at generation 10
+[gen    11] best=1.50425 mean=2.28641 std=1.383 div=0.0393
+[gen    12] best=1.50397 mean=2.00083 std=1.13 div=0.0452
+[gen    13] best=1.41458 mean=1.66494 std=0.6775 div=0.0172
+[gen    14] best=1.40541 mean=1.52223 std=0.1073 div=0.0155
+[gen    15] best=1.28303 mean=1.50532 std=0.2039 div=0.0239
+[gen    16] best=1.16438 mean=1.39651 std=0.1321 div=0.0206
+[gen    17] best=1.15916 mean=1.39216 std=0.2874 div=0.0312
+[gen    18] best=1.15913 mean=1.34181 std=0.4273 div=0.0336
+Stop requested at generation 18
+Done: stopped after 18 generations, best fitness 1.15913

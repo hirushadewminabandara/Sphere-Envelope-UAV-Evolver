@@ -1,0 +1,27 @@
+EA: pop=30 gens=600 rates=70/10/20 seed=42
+[gen     1] best=2.85156 mean=45.6269 std=31.43 div=0.2888
+[gen     2] best=2.85156 mean=20.5058 std=17.74 div=0.2635
+[gen     3] best=2.1805 mean=6.63093 std=5.696 div=0.2400
+[gen     4] best=2.16763 mean=3.55157 std=1.327 div=0.1744
+[gen     5] best=2.13336 mean=2.61643 std=0.4638 div=0.0361
+[gen     6] best=2.11218 mean=2.38914 std=0.5304 div=0.0289
+[gen     7] best=1.95154 mean=2.95545 std=4.396 div=0.0213
+[gen     8] best=1.92082 mean=2.64969 std=2.555 div=0.0365
+[gen     9] best=1.91473 mean=2.31496 std=0.6286 div=0.0589
+[gen    10] best=1.91473 mean=2.11376 std=0.3603 div=0.0543
+[gen    11] best=1.91473 mean=2.11541 std=0.5261 div=0.0310
+[gen    12] best=1.91473 mean=2.08885 std=0.3524 div=0.0210
+[gen    13] best=1.91195 mean=2.5215 std=2.946 div=0.0137
+[gen    14] best=1.91184 mean=2.13476 std=0.5082 div=0.0149
+[gen    15] best=1.91184 mean=2.6596 std=2.87 div=0.0178
+[gen    16] best=1.91166 mean=2.09521 std=0.4967 div=0.0156
+[gen    17] best=1.91166 mean=2.88692 std=4.23 div=0.0129
+[gen    18] best=1.91163 mean=2.22794 std=1.313 div=0.0143
+[gen    19] best=1.91163 mean=2.12135 std=0.5839 div=0.0159
+[gen    20] best=1.91163 mean=2.04594 std=0.3964 div=0.0160
+[gen    21] best=1.91163 mean=2.12466 std=0.4632 div=0.0182
+[gen    22] best=1.91161 mean=3.13322 std=4.236 div=0.0135
+[gen    23] best=1.91161 mean=2.5444 std=3.052 div=0.0128
+[gen    24] best=1.91161 mean=2.00788 std=0.2132 div=0.0129
+[gen    25] best=1.91161 mean=2.08567 std=0.4057 div=0.0142
+[gen    26] best=1.91161 mean=2.96934 std=3.929 div=0.0162

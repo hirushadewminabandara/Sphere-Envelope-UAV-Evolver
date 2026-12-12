@@ -1,0 +1,12 @@
+{
+ "name": "reattach test 2",
+ "createdUtc": "2026-11-28T14:45:53.165Z",
+ "config": {
+  "ea": {
+   "popSize": 30,
+   "generations": 600,
+   "liveDelayMs": 150,
+   "checkpointEvery": 10
+  }
+ }
+}

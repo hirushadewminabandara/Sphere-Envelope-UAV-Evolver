@@ -1,0 +1,32 @@
+EA: pop=20 gens=200 rates=70/10/20 seed=42
+Seed design 1: Lockheed P-38L Lightning (clipped to bounds: ry, rz)
+Seed design 2: Supermarine Spitfire Mk Vb (clipped to bounds: ry, rz, cgX)
+Seed design 3: Boeing B-17G Flying Fortress (clipped to bounds: radius, ry, rz, nNodes, cgX)
+Seed design 4: Mikoyan-Gurevich MiG-15bis (clipped to bounds: rz, cgX)
+Seed design 5: Lockheed F-104G Starfighter (clipped to bounds: rx, rz)
+Seed design 6: General Dynamics F-16C Block 50 (clipped to bounds: rz)
+Seed design 7: Lockheed Martin RQ-170 Sentinel (clipped to bounds: ry, rz)
+[gen     1] best=17.8348 mean=51.4913 std=28.25 div=0.2759
+[gen     2] best=14.1417 mean=32.628 std=17.09 div=0.2216
+[gen     3] best=8.38109 mean=18.1756 std=4.609 div=0.1210
+[gen     4] best=7.26646 mean=13.3562 std=3.783 div=0.0457
+[gen     5] best=5.78649 mean=11.0678 std=4.465 div=0.0559
+[gen     6] best=5.78649 mean=8.58845 std=2.19 div=0.0546
+[gen     7] best=5.58362 mean=8.12793 std=4.675 div=0.0466
+[gen     8] best=5.27508 mean=5.80105 std=0.3328 div=0.0162
+[gen     9] best=4.65603 mean=5.45241 std=0.2678 div=0.0357
+[gen    10] best=4.65603 mean=5.35232 std=0.366 div=0.0267
+[gen    11] best=4.65603 mean=5.68627 std=2.363 div=0.0459
+[gen    12] best=4.65602 mean=5.51453 std=2.404 div=0.0471
+Paused at generation 12
+Resumed at generation 12
+[gen    13] best=4.65598 mean=6.34511 std=6.236 div=0.0196
+[gen    14] best=4.65598 mean=4.83457 std=0.6944 div=0.0111
+[gen    15] best=4.65598 mean=4.81718 std=0.3781 div=0.0137
+[gen    16] best=4.55051 mean=4.77236 std=0.4399 div=0.0080
+[gen    17] best=4.45954 mean=4.81783 std=0.7774 div=0.0158
+[gen    18] best=4.45834 mean=4.71946 std=0.5328 div=0.0175
+[gen    19] best=4.45263 mean=4.81849 std=0.8617 div=0.0286
+[gen    20] best=4.45225 mean=6.2743 std=5.021 div=0.0253
+Stop requested at generation 20
+Done: stopped after 20 generations, best fitness 4.45225

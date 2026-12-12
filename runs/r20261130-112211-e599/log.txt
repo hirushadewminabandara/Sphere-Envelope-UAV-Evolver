@@ -1,0 +1,28 @@
+EA: pop=30 gens=12 rates=70/10/20 seed=42
+Seed design 1: airship_demo_blueprint.json
+[gen     1] best=7.24193 mean=54.5292 std=30.33 div=0.2866
+[gen     2] best=7.20986 mean=28.8995 std=20.24 div=0.2575
+[gen     3] best=7.17389 mean=13.2732 std=6.787 div=0.2097
+[gen     4] best=5.19278 mean=9.04154 std=2.433 div=0.1891
+[gen     5] best=5.19274 mean=7.46726 std=2.414 div=0.0464
+[gen     6] best=5.15519 mean=6.9303 std=3.552 div=0.0420
+[gen     7] best=5.14845 mean=6.49581 std=4.793 div=0.0380
+[gen     8] best=5.07896 mean=5.60077 std=1.068 div=0.0217
+[gen     9] best=5.07881 mean=5.45934 std=0.8537 div=0.0150
+[gen    10] best=5.07881 mean=5.30746 std=0.5314 div=0.0156
+[gen    11] best=5.07639 mean=5.94756 std=3.705 div=0.0118
+[gen    12] best=4.94981 mean=5.25862 std=0.5603 div=0.0157
+ERROR: Unrecognized field name "payload_kg".
+{Unrecognized field name "payload_kg".
+
+Error in uav_export_results>seed_report (line 120)
+    pubPay = cfg.seedInfo(k).published.payload_kg;
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error in uav_export_results (line 9)
+seedReport = seed_report(result, cfg);
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+Error in uav_bridge_run (line 43)
+    uav_export_results(result, cfg, runDir);
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

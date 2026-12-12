@@ -1,0 +1,19 @@
+{
+ "name": "100-seed full demo",
+ "createdUtc": "2026-12-07T19:16:41.339Z",
+ "config": {
+  "ea": {
+   "popSize": 100,
+   "generations": 1000,
+   "seed": 42,
+   "liveDelayMs": 0,
+   "checkpointEvery": 25
+  },
+  "stealth": {
+   "validateBest": true
+  },
+  "seedBlueprints": [
+   "all"
+  ]
+ }
+}

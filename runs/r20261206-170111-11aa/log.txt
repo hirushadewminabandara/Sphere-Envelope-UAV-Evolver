@@ -1,0 +1,111 @@
+EA: pop=40 gens=100 rates=70/10/20 seed=42
+Seed design 1: Lockheed P-38L Lightning (clipped to bounds: ry, rz)
+Seed design 2: Supermarine Spitfire Mk Vb (clipped to bounds: ry, rz, cgX)
+Seed design 3: Boeing B-17G Flying Fortress (clipped to bounds: radius, ry, rz, nNodes, cgX)
+Seed design 4: Mikoyan-Gurevich MiG-15bis (clipped to bounds: rz, cgX)
+Seed design 5: Lockheed F-104G Starfighter (clipped to bounds: rx, rz)
+Seed design 6: General Dynamics F-16C Block 50 (clipped to bounds: rz)
+Seed design 7: Lockheed Martin RQ-170 Sentinel (clipped to bounds: ry, rz)
+[gen     1] best=7.74945 mean=59.9214 std=48.61 div=0.2886
+[gen     2] best=7.74945 mean=29.0493 std=14.73 div=0.2537
+[gen     3] best=7.53178 mean=18.0128 std=10.04 div=0.2257
+[gen     4] best=6.74545 mean=11.0864 std=3.711 div=0.2008
+[gen     5] best=6.48722 mean=8.35358 std=2.023 div=0.0535
+[gen     6] best=6.47637 mean=7.5351 std=0.9249 div=0.0383
+[gen     7] best=6.42937 mean=7.81891 std=3.399 div=0.0438
+[gen     8] best=6.41586 mean=7.2508 std=3.223 div=0.0432
+[gen     9] best=5.27112 mean=6.57339 std=0.3901 div=0.0514
+[gen    10] best=5.26406 mean=7.15551 std=3.274 div=0.0577
+[gen    11] best=5.25386 mean=6.53185 std=2.184 div=0.0595
+[gen    12] best=5.11171 mean=5.74312 std=0.5548 div=0.0521
+[gen    13] best=5.11169 mean=5.39661 std=0.3433 div=0.0340
+[gen    14] best=5.10143 mean=5.77775 std=2.848 div=0.0275
+[gen    15] best=5.10143 mean=5.19972 std=0.203 div=0.0197
+[gen    16] best=5.09648 mean=5.64042 std=2.113 div=0.0192
+[gen    17] best=5.06918 mean=5.71511 std=2.987 div=0.0292
+[gen    18] best=5.0649 mean=5.59099 std=2.373 div=0.0253
+[gen    19] best=5.04706 mean=5.21428 std=0.4137 div=0.0235
+[gen    20] best=5.04629 mean=5.29456 std=0.6987 div=0.0209
+[gen    21] best=5.04619 mean=5.21708 std=0.4847 div=0.0134
+[gen    22] best=5.04619 mean=5.43665 std=1.333 div=0.0105
+[gen    23] best=5.04619 mean=5.15021 std=0.2863 div=0.0106
+[gen    24] best=5.04619 mean=5.695 std=2.919 div=0.0128
+[gen    25] best=5.04619 mean=6.0271 std=3.854 div=0.0143
+[gen    26] best=5.01174 mean=5.2941 std=1.092 div=0.0113
+[gen    27] best=4.61824 mean=5.6429 std=3.452 div=0.0173
+[gen    28] best=4.61824 mean=5.48759 std=2.211 div=0.0302
+[gen    29] best=4.61719 mean=5.17474 std=0.5303 div=0.0355
+[gen    30] best=4.47487 mean=4.98302 std=0.4508 div=0.0384
+[gen    31] best=4.4726 mean=5.79414 std=3.454 div=0.0373
+[gen    32] best=4.46442 mean=4.94164 std=2.166 div=0.0286
+[gen    33] best=4.45415 mean=4.85362 std=1.15 div=0.0272
+[gen    34] best=4.37565 mean=4.92662 std=2.391 div=0.0191
+[gen    35] best=4.23943 mean=4.50774 std=0.2753 div=0.0203
+[gen    36] best=4.23943 mean=5.72176 std=7.768 div=0.0380
+[gen    37] best=4.21734 mean=4.7522 std=2.184 div=0.0394
+[gen    38] best=4.14345 mean=4.43376 std=0.379 div=0.0434
+[gen    39] best=4.13363 mean=4.80258 std=2.321 div=0.0361
+[gen    40] best=4.13212 mean=6.29872 std=12.22 div=0.0229
+[gen    41] best=4.10209 mean=4.27962 std=0.3412 div=0.0175
+[gen    42] best=4.10153 mean=6.99103 std=15.03 div=0.0273
+[gen    43] best=4.09974 mean=4.27214 std=0.3853 div=0.0346
+[gen    44] best=4.09681 mean=4.32318 std=0.6227 div=0.0377
+[gen    45] best=4.09618 mean=4.40371 std=1.383 div=0.0338
+[gen    46] best=4.09586 mean=4.48854 std=1.706 div=0.0289
+[gen    47] best=4.09568 mean=4.67265 std=2.388 div=0.0182
+[gen    48] best=4.0956 mean=4.60934 std=1.954 div=0.0129
+[gen    49] best=4.0956 mean=4.6465 std=2.593 div=0.0127
+[gen    50] best=4.0956 mean=4.28987 std=0.5583 div=0.0106
+[gen    51] best=4.09559 mean=4.47823 std=1.312 div=0.0129
+[gen    52] best=4.09559 mean=4.96976 std=3.405 div=0.0114
+[gen    53] best=4.09558 mean=4.71484 std=2.744 div=0.0134
+[gen    54] best=4.09558 mean=5.13168 std=5.394 div=0.0131
+Paused at generation 54
+Resumed at generation 54
+[gen    55] best=4.09348 mean=4.33318 std=0.6694 div=0.0085
+[gen    56] best=4.09348 mean=4.28753 std=0.5883 div=0.0126
+[gen    57] best=4.09347 mean=4.34249 std=0.8276 div=0.0127
+[gen    58] best=4.09347 mean=4.28061 std=0.5171 div=0.0146
+[gen    59] best=4.09347 mean=4.3332 std=0.7921 div=0.0140
+[gen    60] best=4.09347 mean=7.33785 std=18.2 div=0.0170
+[gen    61] best=4.09347 mean=4.35944 std=0.8872 div=0.0129
+[gen    62] best=4.09347 mean=4.7046 std=2.552 div=0.0152
+[gen    63] best=4.09347 mean=4.62003 std=2.216 div=0.0147
+[gen    64] best=4.09347 mean=4.54542 std=2.109 div=0.0119
+[gen    65] best=4.09347 mean=4.60326 std=2.26 div=0.0127
+[gen    66] best=4.09347 mean=4.27782 std=0.6058 div=0.0124
+[gen    67] best=4.09347 mean=4.21762 std=0.3707 div=0.0153
+[gen    68] best=4.09347 mean=4.57648 std=2.097 div=0.0162
+[gen    69] best=4.09347 mean=5.16556 std=3.129 div=0.0129
+[gen    70] best=4.09347 mean=4.37506 std=0.6612 div=0.0143
+[gen    71] best=4.09347 mean=4.22151 std=0.3772 div=0.0116
+[gen    72] best=4.09347 mean=4.58169 std=2.424 div=0.0123
+[gen    73] best=4.09347 mean=4.68485 std=3.003 div=0.0133
+[gen    74] best=4.09347 mean=4.62738 std=2.021 div=0.0099
+[gen    75] best=4.09347 mean=4.62105 std=2.438 div=0.0113
+[gen    76] best=4.09347 mean=4.40635 std=1.234 div=0.0125
+[gen    77] best=4.09347 mean=4.59355 std=2.413 div=0.0144
+[gen    78] best=4.09347 mean=4.2708 std=0.4683 div=0.0101
+[gen    79] best=4.09347 mean=4.5023 std=1.156 div=0.0159
+[gen    80] best=4.09347 mean=4.77335 std=2.845 div=0.0147
+[gen    81] best=4.09347 mean=4.63218 std=2.378 div=0.0155
+[gen    82] best=4.09347 mean=5.18598 std=4.176 div=0.0165
+[gen    83] best=4.09347 mean=4.29303 std=0.5493 div=0.0154
+[gen    84] best=4.09347 mean=4.32814 std=0.5588 div=0.0129
+[gen    85] best=4.09347 mean=4.6342 std=2.188 div=0.0158
+[gen    86] best=4.09347 mean=5.50467 std=7.374 div=0.0129
+[gen    87] best=4.09347 mean=4.94239 std=4.218 div=0.0143
+[gen    88] best=4.09347 mean=5.52793 std=5.1 div=0.0143
+[gen    89] best=4.09347 mean=4.45203 std=0.9639 div=0.0124
+[gen    90] best=4.08969 mean=4.94493 std=3.423 div=0.0114
+[gen    91] best=4.08937 mean=4.61322 std=2.155 div=0.0213
+[gen    92] best=4.08937 mean=4.63693 std=2.564 div=0.0351
+[gen    93] best=4.08931 mean=4.33934 std=0.6218 div=0.0245
+[gen    94] best=4.08931 mean=4.58467 std=2.402 div=0.0152
+[gen    95] best=4.08931 mean=4.16255 std=0.2524 div=0.0146
+[gen    96] best=4.08931 mean=4.37316 std=0.9488 div=0.0132
+[gen    97] best=4.08931 mean=4.63151 std=2.411 div=0.0167
+[gen    98] best=4.0893 mean=4.60328 std=1.66 div=0.0138
+[gen    99] best=4.0893 mean=4.77989 std=2.245 div=0.0161
+[gen   100] best=4.0893 mean=4.28453 std=0.5385 div=0.0143
+Done: completed after 100 generations, best fitness 4.0893
